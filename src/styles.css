@@ -94,8 +94,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .answer-toggle[aria-expanded='true'] { background: var(--accent); color: var(--on-accent); }
 .no-answer { margin-top: 12px; font-size: .875rem; color: var(--muted); }
 .answer { margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: var(--answer-bg); color: var(--answer); }
-.answer section + section { margin-top: 14px; }
+.answer-part section + section { margin-top: 14px; }
 .answer h4 { font-size: .9rem; }
+.answer h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.answer-part + .answer-part { margin-top: 18px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--answer) 30%, transparent); }
 .answer-source { font-size: .8125rem; margin-bottom: 8px; }
 .illegible { background: var(--mark); color: var(--ink); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
 figure { margin: 14px 0; text-align: center; }
