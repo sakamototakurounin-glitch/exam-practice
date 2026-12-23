@@ -6,8 +6,8 @@ unit: 勾配・発散・回転・ラプラシアン
 session: 9
 course: 物理数学1B
 title: 第9週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 6
-pdf: 解答 | mathematical-physics/mp1b.pdf | 16-17
+pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=6@4.5-42.6
+pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=16@44.5-95.1, 宿題=17@4.8-42.2
 answers: pdf
 important: q3 q4
 ---

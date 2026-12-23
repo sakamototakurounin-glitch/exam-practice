@@ -6,8 +6,8 @@ unit: ベクトルの微分・曲率
 session: 2
 course: 物理数学1B
 title: 第2回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 8
-pdf: 解答 | mathematical-physics/mp1b.pdf | 20
+pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=8@23.9-31.9
+pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=20@31.1-52.0
 answers: pdf
 important: q1 q2
 ---

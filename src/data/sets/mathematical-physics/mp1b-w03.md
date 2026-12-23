@@ -6,8 +6,8 @@ unit: 平面極座標
 session: 3
 course: 物理数学1B
 title: 第3週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 3
-pdf: 解答 | mathematical-physics/mp1b.pdf | 11
+pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=3@72.9-88.2
+pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=11@36.3-83.1
 answers: pdf
 important: q2
 ---

@@ -6,8 +6,8 @@ unit: グリーン・ガウス・ストークスの定理
 session: 12
 course: 物理数学1B
 title: 第12回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 9
-pdf: 解答 | mathematical-physics/mp1b.pdf | 22
+pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=9@56.4-68.6
+pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=22@58.1-79.5
 answers: pdf
 important: q1 q2
 ---

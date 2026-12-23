@@ -30,17 +30,6 @@ export interface Filter { query: string; group: string; sub: string; status: Sta
 export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.course ?? 'その他');
 export const subOf = (s: ProblemSet) => (s.category === 'past' ? s.exam : s.kind);
 
-/** まとまった元のPDF（重複なし）。過去問は試験名、演習は資料名で示し、問題と解答が別のPDFなら種類も添える */
-export function originalPdfs(sets: ProblemSet[]): SourcePdf[] {
-  const files = new Map<string, SourcePdf>();
-  for (const s of sets) for (const { file, label } of s.sources ?? []) {
-    const name = s.category === 'past' ? s.title : s.course ?? s.title;
-    const separate = new Set(s.sources!.map((x) => x.file)).size > 1;
-    if (!files.has(file)) files.set(file, { file, label: separate ? `${name} ${label}` : name });
-  }
-  return [...files.values()];
-}
-
 /** 演習は授業回、なければ元のPDFに出てくる順 */
 export function sortSets(sets: ProblemSet[]): ProblemSet[] {
   return [...sets].sort((a, b) => {
@@ -51,18 +40,37 @@ export function sortSets(sets: ProblemSet[]): ProblemSet[] {
   });
 }
 
+/** 同じ資料・同じ授業回の演習（宿題と小テストなど）は、1つにまとめて見せる。set と同じ回のものを順に返す */
+export function lessonOf(set: ProblemSet, sets: ProblemSet[]): ProblemSet[] {
+  if (set.category !== 'exercise' || set.session === undefined) return [set];
+  return sortSets(sets.filter((s) => s.category === 'exercise' && s.subject === set.subject && s.course === set.course && s.session === set.session));
+}
+export const lessonTitle = (lesson: ProblemSet[]) => (lesson.length > 1 ? `第${(lesson[0] as ExerciseSet).session}回` : lesson[0].title);
+
+/** まとめた分の PDF。同じ種類（問題・解答）で同じファイルなら、表示する部分をつなげて1つにする */
+export function lessonPdfs(lesson: ProblemSet[]): SourcePdf[] {
+  const pdfs: SourcePdf[] = [];
+  for (const s of lesson.flatMap((x) => x.sources ?? [])) {
+    const same = pdfs.find((x) => x.label === s.label && x.file === s.file);
+    if (!same) pdfs.push({ ...s });
+    else same.parts = same.parts && s.parts && [...same.parts, ...s.parts];
+  }
+  return pdfs;
+}
+
 /** 大問が、学習状況と重要度の条件に合うか */
 export const fits = (setId: string, p: Problem, f: Pick<Filter, 'status' | 'stars'>, done: ReadonlySet<string>) =>
   (!f.stars || String(p.stars) === f.stars) && (f.status === 'all' || done.has(progressKey(setId, p.id)) === (f.status === 'done'));
 
-/** 条件を問題ページへ引き継ぐ URL の後ろの部分と、その読み取り */
-export function narrowQuery({ status, stars }: Pick<Filter, 'status' | 'stars'>, target?: string): string {
-  const q = new URLSearchParams({ ...(target && { p: target }), ...(stars && { stars }), ...(status !== 'all' && { status }) }).toString();
+/** 条件を問題ページへ引き継ぐ URL の後ろの部分と、その読み取り。種別は演習だけ */
+export type Narrow = Pick<Filter, 'status' | 'stars'> & { kind: string };
+export function narrowQuery({ status, stars, kind }: Narrow, target?: string): string {
+  const q = new URLSearchParams({ ...(target && { p: target }), ...(kind && { kind }), ...(stars && { stars }), ...(status !== 'all' && { status }) }).toString();
   return q && `?${q}`;
 }
-export function readNarrow(params: URLSearchParams): Pick<Filter, 'status' | 'stars'> {
+export function readNarrow(params: URLSearchParams): Narrow {
   const stars = params.get('stars'), status = params.get('status');
-  return { stars: stars === '1' || stars === '2' ? stars : '', status: status === 'todo' || status === 'done' ? status : 'all' };
+  return { kind: params.get('kind') ?? '', stars: stars === '1' || stars === '2' ? stars : '', status: status === 'todo' || status === 'done' ? status : 'all' };
 }
 
 export interface Hit { set: ProblemSet; problems: Problem[] }
@@ -73,7 +81,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
   return sortSets(sets)
     .filter((s) => (!f.group || groupOf(s) === f.group) && (!f.sub || subOf(s) === f.sub))
     .map((set) => {
-      const head = `${set.title} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
+      const head = `${set.title} ${lessonTitle(lessonOf(set, sets))} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
       const problems = set.problems.filter((p) => {
         const text = normalize(`${head} ${problemText(p)}`);
         return words.every((w) => text.includes(w)) && fits(set.id, p, f, done);
@@ -83,8 +91,8 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
     .filter((h) => h.problems.length > 0);
 }
 
-export const setSubtitle = (s: ProblemSet) =>
-  [s.course, ...(s.category === 'past' ? [groupOf(s), s.exam] : [s.unit, s.kind])].filter(Boolean).join(' / ');
+export const setSubtitle = (s: ProblemSet, merged = false) =>
+  [s.course, ...(s.category === 'past' ? [groupOf(s), s.exam] : [s.unit, !merged && s.kind])].filter(Boolean).join(' / ');
 
 /** 大問の「11/18 参考問題1」を日付ごとにまとめる。続く同じ種類は番号だけにする（11/18 参考問題1・3・課題） */
 export function givenDates(set: ProblemSet): string[] {

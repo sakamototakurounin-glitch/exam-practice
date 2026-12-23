@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
-import { filterSets, givenDates, migrateProgress, narrowQuery, originalPdfs, readNarrow, setKeys, sortSets, type Filter } from '../src/lib/problems';
+import { filterSets, givenDates, lessonOf, lessonPdfs, lessonTitle, migrateProgress, narrowQuery, readNarrow, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet, pdfParts } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
@@ -46,13 +46,16 @@ const all: Filter = { query: '', group: '', sub: '', status: 'all', stars: '' };
 
 describe('整理と絞り込み', () => {
   it('過去問は新しい年度から並べる', () => expect(sortSets(sets).map((s) => s.id)).toEqual(['b', 'a']));
-  it('演習は授業回、なければ元のPDFのページ順に並べ、同じPDFは1つにまとめる', () => {
-    const ex = (id: string, page: number, session?: number): ProblemSet => ({ id, subject: 'calculus', category: 'exercise', kind: '授業演習', course: '資料', session, title: id, sources: [{ label: '問題', file: 'a.pdf', page }], problems: [] });
-    const list = [ex('p3', 3), ex('p1', 1), ex('s2', 9, 2)];
-    expect(sortSets(list).map((s) => s.id)).toEqual(['s2', 'p1', 'p3']);
-    expect(originalPdfs(list)).toEqual([{ file: 'a.pdf', label: '資料' }]);
-    list[0].sources!.push({ label: '解答', file: 'b.pdf' });
-    expect(originalPdfs(list.slice(0, 1))).toEqual([{ file: 'a.pdf', label: '資料 問題' }, { file: 'b.pdf', label: '資料 解答' }]);
+  const ex = (id: string, page: number, more: object = {}): ProblemSet => ({ id, subject: 'calculus', category: 'exercise', kind: '宿題', course: '資料', title: id, sources: [{ label: '問題', file: 'a.pdf', page, parts: [{ page }] }], problems: [{ id: 'q1', label: '大問1', body: ['本文'] }], ...more });
+  it('演習は授業回、なければ元のPDFのページ順に並べる', () => expect(sortSets([ex('p3', 3), ex('p1', 1), ex('s2', 9, { session: 2 })]).map((s) => s.id)).toEqual(['s2', 'p1', 'p3']));
+  it('同じ資料・同じ授業回の宿題と小テストを1つにまとめ、PDFの範囲もつなげる', () => {
+    const quiz = ex('quiz', 8, { session: 1, kind: '小テスト' }), home = ex('home', 3, { session: 1 });
+    const list = [quiz, home, ex('next', 4, { session: 2 }), ex('other', 1, { session: 1, course: '別の資料' }), ex('none', 5), ex('none2', 6)];
+    expect(list.map((s) => lessonOf(s, list).map((x) => x.id))).toEqual([['home', 'quiz'], ['home', 'quiz'], ['next'], ['other'], ['none'], ['none2']]);
+    expect([lessonTitle([home, quiz]), lessonTitle([list[2]])]).toEqual(['第1回', 'next']);
+    expect(lessonPdfs([home, quiz])).toEqual([{ label: '問題', file: 'a.pdf', page: 3, parts: [{ page: 3 }, { page: 8 }] }]);
+    expect(home.sources![0].parts).toHaveLength(1);
+    expect(filterSets(list, { ...all, query: '第1回' }, new Set()).map((h) => h.set.id)).toEqual(['home', 'quiz']);
   });
   it('学習チェックの単位は大問', () => expect(setKeys(sets[0])).toEqual(['a/q1', 'a/q2']));
   it('全角・半角の違いを無視して大問を探す', () => {
@@ -74,10 +77,10 @@ describe('整理と絞り込み', () => {
     expect([f(''), f('1'), f('2')]).toEqual([['q1', 'q2'], ['q1'], ['q2']]);
   });
   it('絞った条件を URL で問題ページへ引き継ぐ', () => {
-    expect(narrowQuery(all)).toBe('');
-    expect(narrowQuery({ ...all, stars: '2', status: 'todo' }, 'q1')).toBe('?p=q1&stars=2&status=todo');
-    expect(readNarrow(new URLSearchParams('stars=2&status=todo'))).toEqual({ stars: '2', status: 'todo' });
-    expect(readNarrow(new URLSearchParams('stars=9&status=x'))).toEqual({ stars: '', status: 'all' });
+    expect(narrowQuery({ ...all, kind: '' })).toBe('');
+    expect(narrowQuery({ kind: '宿題', stars: '2', status: 'todo' }, 'q1')).toBe(`?p=q1&kind=${encodeURIComponent('宿題')}&stars=2&status=todo`);
+    expect(readNarrow(new URLSearchParams('kind=宿題&stars=2&status=todo'))).toEqual({ kind: '宿題', stars: '2', status: 'todo' });
+    expect(readNarrow(new URLSearchParams('stars=9&status=x'))).toEqual({ kind: '', stars: '', status: 'all' });
   });
   it('学習状況で絞る', () => {
     const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys)).flatMap((h) => h.problems.map((p) => p.id));

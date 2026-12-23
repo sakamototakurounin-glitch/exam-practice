@@ -42,7 +42,7 @@ const Body = ({ p, lead }: { p: Problem; lead?: ReactNode }) => (
 
 /** 小問。番号と問題文を横に並べ、短いものどうしは同じ行に並ぶ */
 const Part = ({ p }: { p: Problem }) => (
-  <article className={p.parts?.length || p.topic || p.info ? 'part wide' : 'part'} id={`p-${p.id}`} data-problem={p.id}>
+  <article className={p.parts?.length || p.topic || p.info ? 'part wide' : 'part'} data-problem={p.id}>
     <Heading p={p} level="h3" />
     <div className="part-body"><Body p={p} /></div>
   </article>
@@ -58,7 +58,7 @@ function MainProblem({ setId, p }: { setId: string; p: Problem }) {
   const heading = <Heading p={p} level="h2" />;
   const inline = !p.topic && !p.info; // 番号だけの見出しは問題文と同じ行に置く
   return (
-    <article className="problem" id={`p-${p.id}`} data-problem={p.id}>
+    <article className="problem" id={`p-${setId}-${p.id}`} data-problem={p.id}>
       {inline ? <Body p={p} lead={heading} /> : <>{heading}<Body p={p} /></>}
       <div className="actions">
         {list.some((e) => e.answer)

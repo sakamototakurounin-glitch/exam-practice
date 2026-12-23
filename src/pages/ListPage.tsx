@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Layout, Progress } from '../components/Layout';
 import { Stars } from '../components/ProblemView';
-import { PdfButton } from '../components/PdfButton';
 import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
-import { filterSets, givenDates, groupOf, narrowQuery, originalPdfs, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
+import { filterSets, givenDates, groupOf, lessonOf, lessonTitle, narrowQuery, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
@@ -21,8 +20,13 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
 
   const sets = sortSets(setsOf(subject.id, category));
   const hits = filterSets(sets, f, done);
-  const groups = new Map<string, Hit[]>();
-  hits.forEach((h) => { const g = groupOf(h.set); groups.set(g, [...(groups.get(g) ?? []), h]); });
+  // 資料ごとに分け、その中で同じ授業回のもの（宿題と小テストなど）を1つにまとめる
+  const groups = new Map<string, Map<string, { lesson: ProblemSet[]; hits: Hit[] }>>();
+  for (const h of hits) {
+    const g = groupOf(h.set), lesson = lessonOf(h.set, sets), cards = groups.get(g) ?? new Map();
+    groups.set(g, cards);
+    cards.set(lesson[0].id, { lesson, hits: [...(cards.get(lesson[0].id)?.hits ?? []), h] });
+  }
   // 選択肢が1つしかない絞り込みは出さない
   const select = (label: string, of: typeof groupOf, name: 'group' | 'sub') => {
     const options = [...new Set(sets.map(of))];
@@ -35,6 +39,7 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
   const searching = f.query.trim() !== '';
   // 学習状況か重要度で絞っているときは、問題数も問題ページも、条件に合う大問だけにする
   const narrowed = f.status !== 'all' || f.stars !== '';
+  const narrow = { ...f, kind: category === 'exercise' ? f.sub : '' };
   const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
 
   return (
@@ -53,26 +58,26 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           {filtered && <button type="button" className="text-button" onClick={() => update(EMPTY)}>条件を消す</button>}
         </p>
         {hits.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
-        {[...groups].map(([g, list]) => <section key={g} className="group">
+        {[...groups].map(([g, cards]) => <section key={g} className="group">
           <h2>{g}</h2>
-          <div className="pdf-buttons">{originalPdfs(list.map((h) => h.set)).map((s, _, all) =>
-            <PdfButton key={s.file} source={s} text={all.length > 1 ? `${s.label.replace(`${g} `, '')}のPDF` : '元のPDFを見る'} />)}</div>
-          {list.map(({ set, problems }) => {
-            const keys = narrowed ? problems.map((p) => progressKey(set.id, p.id)) : setKeys(set);
-            return <div className="set-card" key={set.id}>
-              <a className="set-head" href={href('s', subject.id, 'set', set.id) + narrowQuery(f)}>
-                <span className="set-title"><strong>{set.title}</strong><span>{notes.map((of) => of(set)).filter((x) => x && !set.title.includes(x)).join(' / ')}</span>
+          {[...cards.values()].map(({ lesson, hits }) => {
+            const title = lessonTitle(lesson), [{ id }] = lesson;
+            const shown = lesson.filter((s) => !narrow.kind || subOf(s) === narrow.kind);
+            const keys = narrowed ? hits.flatMap((h) => h.problems.map((p) => progressKey(h.set.id, p.id))) : shown.flatMap(setKeys);
+            return <div className="set-card" key={id}>
+              <a className="set-head" href={href('s', subject.id, 'set', id) + narrowQuery(narrow)}>
+                <span className="set-title"><strong>{title}</strong>{lesson.length === 1 && <span>{notes.map((of) => of(lesson[0])).filter((x) => x && !title.includes(x)).join(' / ')}</span>}
                   {/* いつの何の問題か。大問を並べているときは、そちらに出る */}
-                  {subject.id === 'classical-mechanics' && !searching && <small>{givenDates(narrowed ? { ...set, problems } : set).map((d) => <span key={d}>{d}</span>)}</small>}
+                  {subject.id === 'classical-mechanics' && !searching && <small>{givenDates(narrowed ? { ...hits[0].set, problems: hits[0].problems } : hits[0].set).map((d) => <span key={d}>{d}</span>)}</small>}
                 </span>
                 <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
               </a>
-              {searching && <ul className="set-problems">{problems.map((p) => {
-                const finished = done.has(progressKey(set.id, p.id));
-                return <li key={p.id}><a href={href('s', subject.id, 'set', set.id) + narrowQuery(f, p.id)}>
-                  <span>{p.label}</span><Stars of={p} />{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
+              {searching && <ul className="set-problems">{hits.flatMap(({ set, problems }) => problems.map((p) => {
+                const key = progressKey(set.id, p.id);
+                return <li key={key}><a href={href('s', subject.id, 'set', set.id) + narrowQuery(narrow, p.id)}>
+                  <span>{lesson.length > 1 && `${subOf(set)} `}{p.label}</span><Stars of={p} />{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{done.has(key) && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
                 </a></li>;
-              })}</ul>}
+              }))}</ul>}
             </div>;
           })}
         </section>)}

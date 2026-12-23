@@ -4,30 +4,42 @@ import { ProblemList } from '../components/ProblemView';
 import { PdfButton } from '../components/PdfButton';
 import { Blocks } from '../components/RichText';
 import type { ProblemSet, Subject } from '../data/types';
-import { fits, progressKey, readNarrow, setSubtitle } from '../lib/problems';
+import { setsOf } from '../data';
+import { fits, lessonOf, lessonPdfs, lessonTitle, progressKey, readNarrow, setSubtitle, subOf } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 import { categoryName } from './ListPage';
 
+/** 1回分の問題。同じ授業回の宿題と小テストは、このページに続けて出す */
 export function SetPage({ subject, set, params }: { subject: Subject; set: ProblemSet; params: URLSearchParams }) {
   const done = useDone();
   const target = params.get('p');
   // 一覧で絞った条件に合う大問だけを出す。開いた時点で決め、学習済みを付けてもその場では消さない
-  const [problems] = useState(() => { const f = readNarrow(params); return set.problems.filter((p) => fits(set.id, p, f, done)); });
-  const keys = problems.map((p) => progressKey(set.id, p.id));
-  useEffect(() => { if (target) document.getElementById(`p-${target}`)?.scrollIntoView(); }, [set.id, target]);
+  const [{ lesson, sections, pdfs }] = useState(() => {
+    const f = readNarrow(params), lesson = lessonOf(set, setsOf(subject.id, set.category));
+    const shown = lesson.filter((s) => !f.kind || subOf(s) === f.kind);
+    const sections = shown.map((s) => ({ set: s, problems: s.problems.filter((p) => fits(s.id, p, f, done)) })).filter((s) => s.problems.length > 0);
+    return { lesson, sections, pdfs: lessonPdfs(shown) };
+  });
+  const title = lessonTitle(lesson), merged = lesson.length > 1;
+  const keys = sections.flatMap(({ set: s, problems }) => problems.map((p) => progressKey(s.id, p.id)));
+  const total = lesson.reduce((n, s) => n + s.problems.length, 0);
+  useEffect(() => { if (target) document.getElementById(`p-${set.id}-${target}`)?.scrollIntoView(); }, [set.id, target]);
   return (
-    <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[set.category], to: href('s', subject.id, set.category) }, { label: set.title }]}>
-      <h1>{set.title}</h1>
+    <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[set.category], to: href('s', subject.id, set.category) }, { label: title }]}>
+      <h1>{title}</h1>
       <div className="set-meta">
-        <span>{setSubtitle(set)}</span>
+        <span>{setSubtitle(set, merged)}</span>
         <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
-        {problems.length < set.problems.length && <a className="show-all" href={href('s', subject.id, 'set', set.id)}>全{set.problems.length}題を表示</a>}
+        {keys.length < total && <a className="show-all" href={href('s', subject.id, 'set', set.id)}>全{total}題を表示</a>}
       </div>
-      {!!set.sources?.length && <div className="pdf-buttons">{set.sources.map((s) => <PdfButton key={s.file + s.label} source={s} text={`${s.label}のPDF`} />)}</div>}
-      {set.preface && <div className="preface"><Blocks blocks={set.preface} /></div>}
-      {problems.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
-      <ProblemList key={set.id} setId={set.id} problems={problems} />
+      {pdfs.length > 0 && <div className="pdf-buttons">{pdfs.map((s) => <PdfButton key={s.file + s.label} source={s} text={`${s.label}のPDF`} />)}</div>}
+      {sections.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
+      {sections.map(({ set: s, problems }) => <section key={s.id} className="kind" data-set={s.id}>
+        {merged && <h2>{subOf(s)}</h2>}
+        {s.preface && <div className="preface"><Blocks blocks={s.preface} /></div>}
+        <ProblemList setId={s.id} problems={problems} />
+      </section>)}
     </Layout>
   );
 }

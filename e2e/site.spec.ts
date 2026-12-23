@@ -81,21 +81,43 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   await expect.poll(() => page.locator('figure img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('まとまった元のPDFを一覧から開ける。科目ページには出さない', async ({ page, request }) => {
-  for (const [path, count] of [['#/s/mathematical-physics/past', 3], ['#/s/mathematical-physics/exercise', 1]] as const) {
-    await page.goto(`/${path}`);
-    const links = page.locator('.group .pdf-button');
-    await expect(links).toHaveCount(count);
-    for (const link of await links.all()) {
-      const href = (await link.getAttribute('href'))!;
-      expect(href).not.toContain('#page');
-      expect((await request.get(new URL(href, page.url()).href)).headers()['content-type']).toContain('application/pdf');
-    }
+test('PDFのボタンは、問題のページと公式一覧だけに出す', async ({ page }) => {
+  for (const path of ['', '/past', '/exercise']) {
+    await page.goto(`/#/s/mathematical-physics${path}`);
+    await expect(page.locator(path ? '.set-card' : '.menu').first()).toBeVisible();
+    await expect(page.locator('.pdf-button')).toHaveCount(0);
   }
-  await expect(page.locator('.group > h2')).toHaveText(['物理数学1B']);
-  await page.goto('/#/s/mathematical-physics');
-  await expect(page.locator('.menu')).toHaveCount(3);
-  await expect(page.locator('.pdf-button')).toHaveCount(0);
+  await page.locator('.set-card').first().getByRole('link').click();
+  await expect(page.locator('.pdf-button')).toHaveText(['問題のPDF', '解答のPDF']);
+});
+
+test('同じ回の宿題と小テストを1つにまとめ、PDFもその回の範囲だけにする', async ({ page }) => {
+  await page.goto('/#/s/mathematical-physics/exercise');
+  await expect(page.locator('.set-title strong')).toHaveText(Array.from({ length: 12 }, (_, i) => `第${i + 1}回`));
+  const card = page.locator('.set-card').first();
+  await expect(card.locator('.progress-label')).toHaveText('0 / 10 題');
+  await card.getByRole('link').click();
+  await expect(page.locator('h1')).toHaveText('第1回');
+  await expect(page.locator('.kind > h2')).toHaveText(['宿題', '小テスト']);
+  await expect(page.locator('.problem')).toHaveCount(10);
+  await page.locator('[data-set="mp1b-q01"] [data-problem="q1"]').getByRole('checkbox').check();
+  await expect(page.locator('[data-set="mp1b-w01"] [data-problem="q1"]').getByRole('checkbox')).not.toBeChecked();
+  await fits(page);
+  await page.getByRole('link', { name: '問題のPDF' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
+  await expect(page.locator('.pdf-label')).toHaveText(['宿題', '小テスト']);
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
+  // 種別で絞ると、問題ページもその種別だけになる
+  await page.getByLabel('種別').selectOption('小テスト');
+  await expect(card.locator('.progress-label')).toHaveText('1 / 5 題');
+  await card.getByRole('link').click();
+  await expect(page.locator('.kind > h2')).toHaveText(['小テスト']);
+  await expect(page.getByRole('link', { name: '全10題を表示' })).toBeVisible();
+  // まとめる前の URL も、同じページになる
+  await page.goto('/#/s/mathematical-physics/set/mp1b-q12?p=q2');
+  await expect(page.locator('h1')).toHaveText('第12回');
+  await expect(page.locator('[data-set="mp1b-q12"] [data-problem="q2"]')).toBeInViewport();
 });
 
 test('PDFを、いまのページの上に重ねて表示し、閉じると元の場所に戻る', async ({ page }) => {
