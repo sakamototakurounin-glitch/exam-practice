@@ -3,7 +3,7 @@ subject: calculus
 category: exercise
 kind: 授業演習
 session: 5
-course: 微分積分学演習2（2026年度後期）
+course: 微積演習
 title: 第5回 多変数関数の極限・連続性
 pdf: 問題 | calculus/calc2-enshu.pdf | 9
 pdf: 解答 | calculus/calc2-enshu.pdf | 34

@@ -3,7 +3,7 @@ subject: calculus
 category: exercise
 kind: 授業演習
 session: 2
-course: 微分積分学演習2（2026年度後期）
+course: 微積演習
 title: 第2回 正項級数の収束判定
 pdf: 問題 | calculus/calc2-enshu.pdf | 3
 pdf: 解答 | calculus/calc2-enshu.pdf | 31

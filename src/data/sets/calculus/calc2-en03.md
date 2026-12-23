@@ -3,7 +3,7 @@ subject: calculus
 category: exercise
 kind: 授業演習
 session: 3
-course: 微分積分学演習2（2026年度後期）
+course: 微積演習
 title: 第3回 絶対収束・一様収束
 pdf: 問題 | calculus/calc2-enshu.pdf | 5
 pdf: 解答 | calculus/calc2-enshu.pdf | 32

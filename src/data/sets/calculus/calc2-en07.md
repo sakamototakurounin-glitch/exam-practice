@@ -3,7 +3,7 @@ subject: calculus
 category: exercise
 kind: 授業演習
 session: 7
-course: 微分積分学演習2（2026年度後期）
+course: 微積演習
 title: 第7回 合成関数の微分
 pdf: 問題 | calculus/calc2-enshu.pdf | 13
 pdf: 解答 | calculus/calc2-enshu.pdf | 36

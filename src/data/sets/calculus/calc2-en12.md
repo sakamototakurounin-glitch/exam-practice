@@ -3,7 +3,7 @@ subject: calculus
 category: exercise
 kind: 授業演習
 session: 12
-course: 微分積分学演習2（2026年度後期）
+course: 微積演習
 title: 第12回 積分順序の変更
 pdf: 問題 | calculus/calc2-enshu.pdf | 23
 pdf: 解答 | calculus/calc2-enshu.pdf | 40
