@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
-import { filterSets, migrateProgress, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
+import { filterSets, givenDates, migrateProgress, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet, pdfParts } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
@@ -83,4 +83,11 @@ it('PDFの表示するページを読む', () => {
   expect(pdfParts('3')).toEqual([{ page: 3 }]);
   expect(pdfParts('例題1.1=2@14.1-36, 5-6')).toEqual([{ page: 2, top: 14.1, bottom: 36, label: '例題1.1' }, { page: 5 }, { page: 6 }]);
   for (const bad of ['0', '6-5', '2@50-40', '2@0-101', '2@', 'x', '1,']) expect(pdfParts(bad), bad).toBeUndefined();
+});
+
+it('大問の日付をまとめる', () => {
+  const dates = (...info: (string | undefined)[]) => givenDates({ id: 'x', subject: 'classical-mechanics', category: 'exercise', kind: '授業演習', title: 'x', problems: info.map((i, n) => ({ id: `q${n}`, label: 'A', info: i, body: [] })) });
+  expect(dates('11/16 課題', '11/18 参考問題1', '11/18 参考問題3')).toEqual(['11/16 課題', '11/18 参考問題1・3']);
+  expect(dates('11/23 参考問題1〜4', '11/23 参考問題5・課題1（統合）', '11/23 課題2')).toEqual(['11/23 参考問題1〜4・5・課題1・2']);
+  expect(dates(undefined, '30点')).toEqual([]);
 });

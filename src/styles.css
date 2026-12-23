@@ -66,7 +66,8 @@ progress::-moz-progress-bar { background: var(--accent); }
 .set-head .progress, .set-meta .progress { margin: 0; }
 .set-head progress, .set-meta progress { flex: none; width: 72px; }
 .set-title strong { font-size: 1.05rem; }
-.set-title span:not(:empty) { margin-left: 10px; }
+.set-title > span:not(:empty) { margin-left: 10px; }
+.set-title small { display: flex; flex-wrap: wrap; column-gap: 12px; line-height: 1.4; }
 .set-title span { color: var(--muted); font-size: .8125rem; }
 .set-problems { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
 .set-problems a { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: 6px; min-height: 36px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: .9rem; text-decoration: none; }

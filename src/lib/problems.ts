@@ -73,3 +73,14 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
 
 export const setSubtitle = (s: ProblemSet) =>
   [s.course, ...(s.category === 'past' ? [groupOf(s), s.exam] : [s.unit, s.kind])].filter(Boolean).join(' / ');
+
+/** 大問の「11/18 参考問題1」を日付ごとにまとめる。続く同じ種類は番号だけにする（11/18 参考問題1・3・課題） */
+export function givenDates(set: ProblemSet): string[] {
+  const days = new Map<string, string[]>();
+  for (const p of set.problems) {
+    const [, day, rest] = p.info?.match(/^(\d+\/\d+)\s+(.+)$/) ?? [];
+    if (day) days.set(day, [...(days.get(day) ?? []), ...rest.replace('（統合）', '').split('・')]);
+  }
+  const kind = (s?: string) => s?.replace(/[\d〜]+$/, '');
+  return [...days].map(([day, items]) => `${day} ${items.map((x, i) => i && /\d$/.test(x) && kind(x) === kind(items[i - 1]) ? x.slice(kind(x)!.length) : x).join('・')}`);
+}
