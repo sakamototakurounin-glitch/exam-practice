@@ -45,7 +45,7 @@ describe('問題データ', () => {
     expect(set.title).toBeTruthy();
     expect(['past', 'exercise']).toContain(set.category);
     if (set.category === 'past') {
-      expect(set.year).toBeGreaterThan(1900);
+      if (set.year !== undefined) expect(set.year).toBeGreaterThan(1900);
       expect(set.exam).toBeTruthy();
     } else {
       expect(EXERCISE_KINDS).toContain(set.kind);

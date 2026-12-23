@@ -18,12 +18,12 @@ export type Status = 'all' | 'todo' | 'done';
 export interface Filter { query: string; group: string; sub: string; status: Status }
 
 /** 絞り込みの1段目・2段目：過去問は年度・試験区分、演習は単元・種別 */
-export const groupOf = (s: ProblemSet) => (s.category === 'past' ? `${s.year}年度` : s.unit);
+export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.unit);
 export const subOf = (s: ProblemSet) => (s.category === 'past' ? s.exam : s.kind);
 
 export function sortSets(sets: ProblemSet[]): ProblemSet[] {
   return [...sets].sort((a, b) => {
-    if (a.category === 'past' && b.category === 'past') return b.year - a.year || a.exam.localeCompare(b.exam, 'ja');
+    if (a.category === 'past' && b.category === 'past') return (b.year ?? 0) - (a.year ?? 0) || a.exam.localeCompare(b.exam, 'ja');
     const x = a as ExerciseSet, y = b as ExerciseSet;
     return x.unitOrder - y.unitOrder || (x.session ?? Infinity) - (y.session ?? Infinity) || EXERCISE_KINDS.indexOf(x.kind) - EXERCISE_KINDS.indexOf(y.kind) || a.title.localeCompare(b.title, 'ja');
   });
@@ -51,4 +51,4 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
 }
 
 export const setSubtitle = (s: ProblemSet) =>
-  [s.course, ...(s.category === 'past' ? [`${s.year}年度`, s.exam] : [s.unit, s.kind])].filter(Boolean).join(' / ');
+  [s.course, ...(s.category === 'past' ? [groupOf(s), s.exam] : [s.unit, s.kind])].filter(Boolean).join(' / ');

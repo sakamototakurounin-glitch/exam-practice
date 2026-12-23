@@ -59,7 +59,7 @@ interface SetBase {
   problems: Problem[];
   sample?: boolean;
 }
-export interface PastSet extends SetBase { category: 'past'; year: number; /** 試験区分 */ exam: string }
+export interface PastSet extends SetBase { category: 'past'; /** 資料に年度がなければ省略 */ year?: number; /** 試験区分 */ exam: string }
 export const EXERCISE_KINDS = ['宿題', '小テスト', '授業演習', '参考問題'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 export interface ExerciseSet extends SetBase {
