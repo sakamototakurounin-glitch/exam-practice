@@ -9,6 +9,7 @@ const units: FormulaUnit[] = [
   { unit: 'エネルギー・運動量・角運動量', formulas: [
     { name: '力学的エネルギーの保存', tex: r`\frac12mv^2+U(\boldsymbol r)=E`, vars: [['U', '位置エネルギー'], ['E', '力学的エネルギー（一定）']], condition: r`保存力のみが仕事をし、$U$ が時間によらない。` },
     { name: '運動量と力積', tex: r`\boldsymbol p(t_2)-\boldsymbol p(t_1)=\int_{t_1}^{t_2}\boldsymbol F\,dt`, vars: [[r`\boldsymbol p=m\boldsymbol v`, '運動量'], [r`\boldsymbol F`, '合力']], condition: '外力の合計が 0 の質点系では、全運動量が保存する。' },
+    { name: '質量が変わる物体', tex: r`\frac{d}{dt}(Mv)=F`, vars: [['M', '動いている部分の質量'], ['F', '外力']], condition: '静止している物質を取り込みながら動く場合（水滴、床から持ち上げるロープなど）。' },
     { name: '角運動量と力のモーメント', tex: r`\frac{d\boldsymbol L}{dt}=\boldsymbol N,\qquad \boldsymbol L=\boldsymbol r\times\boldsymbol p,\quad \boldsymbol N=\boldsymbol r\times\boldsymbol F`, vars: [[r`\boldsymbol L`, '角運動量'], [r`\boldsymbol N`, '力のモーメント']], condition: r`慣性系の固定点まわり（または重心まわり）。$\boldsymbol N=\boldsymbol 0$ なら $\boldsymbol L$ は保存。` },
   ] },
   { unit: '質点系・衝突', source: { label: '元の資料', file: 'classical-mechanics/cm1-exercises.pdf', page: 10 }, formulas: [
@@ -28,7 +29,9 @@ const units: FormulaUnit[] = [
   ] },
   { unit: '中心力と非慣性系', formulas: [
     { name: '有効ポテンシャル', tex: r`E=\frac12m\dot r^2+U_{\rm eff}(r),\quad U_{\rm eff}=U(r)+\frac{L^2}{2mr^2}`, vars: [['L', '角運動量の大きさ（一定）'], ['U(r)', '中心力のポテンシャル']], condition: r`中心力 $\boldsymbol F=f(r)\boldsymbol e_r$ のもとでの運動。` },
-    { name: '回転座標系の運動方程式', tex: r`m\boldsymbol a'=\boldsymbol F-2m\boldsymbol\omega\times\boldsymbol v'-m\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol r')-m\dot{\boldsymbol\omega}\times\boldsymbol r'`, vars: [[r`\boldsymbol\omega`, '座標系の角速度'], [r`\boldsymbol r',\boldsymbol v',\boldsymbol a'`, '回転系で見た位置・速度・加速度']], condition: '原点は慣性系に固定。右辺第2項がコリオリ力、第3項が遠心力。' },
+    { name: '加速する座標系での見かけの力', tex: r`m\boldsymbol a'=\boldsymbol F-m\boldsymbol a_0`, vars: [[r`\boldsymbol a_0`, '座標系の原点の加速度'], [r`\boldsymbol a'`, 'その座標系で見た加速度']], condition: '座標軸が慣性系と平行なまま動く場合（エレベーター、台車など）。' },
+    { name: '回転座標系での時間微分', tex: r`\frac{d\boldsymbol A}{dt}=\frac{d^*\boldsymbol A}{dt}+\boldsymbol\omega\times\boldsymbol A`, vars: [['d^*/dt', '回転系で見た時間微分'], [r`\boldsymbol\omega`, '座標系の角速度']], condition: r`任意のベクトル $\boldsymbol A$ で成り立つ。` },
+    { name: '回転座標系の運動方程式', tex: r`m\boldsymbol a'=\boldsymbol F-2m\boldsymbol\omega\times\boldsymbol v'-m\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol r')-m\dot{\boldsymbol\omega}\times\boldsymbol r'`, vars: [[r`\boldsymbol\omega`, '座標系の角速度'], [r`\boldsymbol r',\boldsymbol v',\boldsymbol a'`, '回転系で見た位置・速度・加速度']], condition: r`原点は慣性系に固定（原点も加速するときは $-m\ddot{\boldsymbol r}_0$ が加わる）。右辺第2項がコリオリ力、第3項が遠心力。` },
   ] },
   { unit: '地球の自転の影響', source: { label: '元の資料', file: 'classical-mechanics/cm1-exercises.pdf', page: 21 }, formulas: [
     { name: '地表の局所座標での運動方程式', tex: r`\begin{aligned}m\ddot x&=X+2m\omega\sin\lambda\,\dot y\\m\ddot y&=Y-2m\omega(\sin\lambda\,\dot x+\cos\lambda\,\dot z)\\m\ddot z&=Z-mg+2m\omega\cos\lambda\,\dot y\end{aligned}`, vars: [[r`x,\ y,\ z`, '南・東・上向きの座標'], [r`\lambda`, '緯度'], [r`\omega`, '地球の自転角速度'], ['X,Y,Z', '重力以外の外力']], condition: r`遠心力は $g$ に含める。` },
