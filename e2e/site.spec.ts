@@ -21,7 +21,7 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await page.getByRole('link', { name: /線形代数/ }).click();
   await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '公式一覧']);
   await page.locator('.menu', { hasText: '過去問' }).click();
-  await expect(page.locator('.group > h2')).toHaveText(['2000年度', '年度不明']);
+  await expect(page.locator('.group > h2')).toHaveText(['2025年度', '2000年度']);
   await page.getByRole('link', { name: /大問3/ }).click();
   await expect(problem(page, 'q3')).toBeInViewport();
 });
