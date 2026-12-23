@@ -185,8 +185,8 @@ test('公式を単元別に表示し、検索できる', async ({ page }) => {
     await expect(page.locator('.katex-error')).toHaveCount(0);
     await fits(page);
   }
-  await page.getByRole('searchbox').fill('留数定理');
-  await expect(page.locator('.formula h3')).toHaveText(['留数定理']);
+  await page.getByRole('searchbox').fill('グラフの曲率');
+  await expect(page.locator('.formula h3')).toHaveText(['グラフの曲率']);
 });
 
 for (const list of ['classical-mechanics/past', 'classical-mechanics/exercise', 'linear-algebra/past', 'linear-algebra/exercise', 'calculus/past', 'calculus/exercise', 'mathematical-physics/past', 'mathematical-physics/exercise']) {
