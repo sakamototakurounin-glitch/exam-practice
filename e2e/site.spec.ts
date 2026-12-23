@@ -22,7 +22,10 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '公式一覧']);
   await page.locator('.menu', { hasText: '過去問' }).click();
   await expect(page.locator('.group > h2')).toHaveText(['2025年度', '2000年度']);
-  await page.getByRole('link', { name: /大問3/ }).click();
+  // 一覧には大問を並べず、検索したときだけ該当する大問へ直接移動できる
+  await expect(page.locator('.set-problems')).toHaveCount(0);
+  await page.getByRole('searchbox').fill('大問3');
+  await page.getByRole('link', { name: /^大問3/ }).click();
   await expect(problem(page, 'q3')).toBeInViewport();
 });
 
@@ -132,7 +135,7 @@ for (const list of ['classical-mechanics/past', 'classical-mechanics/exercise', 
     test.setTimeout(120_000);
     await page.goto(`/#/s/${list}`);
     await expect(page.locator('.set-title').first()).toBeVisible();
-    const links = await page.locator('.set-title').evaluateAll((a) => a.map((e) => e.getAttribute('href')!).filter((h) => !h.includes('/sample-')));
+    const links = await page.locator('.set-head').evaluateAll((a) => a.map((e) => e.getAttribute('href')!).filter((h) => !h.includes('/sample-')));
     await fits(page);
     for (const link of links) {
       await page.goto(`/${link}`);
