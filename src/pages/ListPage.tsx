@@ -1,0 +1,63 @@
+import { useState } from 'react';
+import { Layout, Progress } from '../components/Layout';
+import { setsOf } from '../data';
+import type { Category, Subject } from '../data/types';
+import { filterSets, groupOf, problemKeys, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
+import { href } from '../lib/router';
+import { useDone } from '../lib/store';
+
+export const categoryName = { past: '過去問', exercise: '授業演習・参考問題' } as const;
+const EMPTY: Filter = { query: '', group: '', sub: '', status: 'all' };
+// 問題を開いて戻ったときに条件が消えないよう、画面を離れても覚えておく
+const remembered = new Map<string, Filter>();
+
+export function ListPage({ subject, category }: { subject: Subject; category: Category }) {
+  const done = useDone();
+  const key = `${subject.id}/${category}`;
+  const [f, setF] = useState<Filter>(() => remembered.get(key) ?? EMPTY);
+  const update = (patch: Partial<Filter>) => { const next = { ...f, ...patch }; remembered.set(key, next); setF(next); };
+
+  const sets = sortSets(setsOf(subject.id, category));
+  const hits = filterSets(sets, f, done);
+  const groups = new Map<string, Hit[]>();
+  hits.forEach((h) => { const g = groupOf(h.set); groups.set(g, [...(groups.get(g) ?? []), h]); });
+  const options = (of: typeof groupOf) => [...new Set(sets.map(of))].map((o) => <option key={o}>{o}</option>);
+  const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
+
+  return (
+    <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[category] }]}>
+      <h1>{categoryName[category]}</h1>
+      {sets.length === 0 ? <p className="empty">まだ登録されていません。PDF を追加すると、ここに並びます。</p> : <>
+        <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
+          <label className="wide">検索<input type="search" value={f.query} placeholder="問題文・分野" onChange={(e) => update({ query: e.target.value })} /></label>
+          <label>{category === 'past' ? '年度' : '単元'}<select value={f.group} onChange={(e) => update({ group: e.target.value })}><option value="">すべて</option>{options(groupOf)}</select></label>
+          <label>{category === 'past' ? '試験区分' : '種別'}<select value={f.sub} onChange={(e) => update({ sub: e.target.value })}><option value="">すべて</option>{options(subOf)}</select></label>
+          <label>学習状況<select value={f.status} onChange={(e) => update({ status: e.target.value as Status })}><option value="all">すべて</option><option value="todo">未学習あり</option><option value="done">学習済み</option></select></label>
+        </form>
+        <p className="result-count" role="status">
+          大問 {hits.reduce((n, h) => n + h.problems.length, 0)} 件
+          {filtered && <button type="button" className="text-button" onClick={() => update(EMPTY)}>条件を消す</button>}
+        </p>
+        {hits.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
+        {[...groups].map(([g, list]) => <section key={g} className="group">
+          <h2>{g}</h2>
+          {list.map(({ set, problems }) => {
+            const keys = setKeys(set);
+            return <div className="set-card" key={set.id}>
+              <a className="set-title" href={href('s', subject.id, 'set', set.id)}>
+                <strong>{set.title}</strong><span>{[set.course, subOf(set)].filter(Boolean).join(' / ')}</span>
+              </a>
+              <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
+              <ul className="set-problems">{problems.map((p) => {
+                const finished = problemKeys(set.id, p).every((k) => done.has(k));
+                return <li key={p.id}><a href={`${href('s', subject.id, 'set', set.id)}?p=${encodeURIComponent(p.id)}`}>
+                  <span>{p.label}</span>{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark">学習済み</span>}
+                </a></li>;
+              })}</ul>
+            </div>;
+          })}
+        </section>)}
+      </>}
+    </Layout>
+  );
+}

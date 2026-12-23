@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" font-family="serif" font-size="20" font-style="italic">
+  <path d="M30 170H320V50Z" fill="#eee" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M85 170A55 55 0 0 0 81 149" fill="none" stroke="#222" stroke-width="1.5"/>
+  <text x="94" y="163">θ</text>
+  <circle cx="201" cy="87" r="12" fill="#fff" stroke="#222" stroke-width="2"/><text x="196" y="66">m</text>
+</svg>

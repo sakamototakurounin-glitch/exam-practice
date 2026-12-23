@@ -1,0 +1,125 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const PAST = '#/s/linear-algebra/set/sample-linear-algebra-past';
+const EXERCISE = '#/s/classical-mechanics/set/sample-classical-mechanics-exercise';
+const problem = (page: Page, id: string) => page.locator(`[data-problem="${id}"]`);
+const fits = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+let errors: string[];
+test.beforeEach(({ page }) => {
+  errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+});
+test.afterEach(() => expect(errors).toEqual([]));
+
+test('科目から3つのページへ移動できる', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.subject h2')).toHaveText(['古典力学', '線形代数', '微分積分学', '物理数学']);
+  await page.getByRole('link', { name: /線形代数/ }).click();
+  await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '公式一覧']);
+  await page.getByRole('link', { name: /過去問/ }).click();
+  await expect(page.locator('.group > h2')).toHaveText(['2000年度']);
+  await page.getByRole('link', { name: /大問3/ }).click();
+  await expect(problem(page, 'q3')).toBeInViewport();
+});
+
+test('解答は初期状態で隠れ、対応する問題の直下に赤で出て、もう一度押すと消える', async ({ page }) => {
+  await page.goto(`/${PAST}`);
+  await expect(page.locator('.answer')).toHaveCount(0);
+  const second = problem(page, 'q1-2');
+  await second.getByRole('button', { name: '解答を見る' }).click();
+  await expect(page.locator('.answer')).toHaveCount(1);
+  const answer = second.locator('.answer');
+  await expect(answer.locator('h4')).toHaveText(['解答', '途中式', '解説']);
+  const [red, green, blue] = (await answer.evaluate((e) => getComputedStyle(e).color)).match(/\d+/g)!.map(Number);
+  expect(red).toBeGreaterThan(150);
+  expect(red).toBeGreaterThan(2 * Math.max(green, blue));
+  expect(await answer.locator('.katex').first().evaluate((e) => getComputedStyle(e).color)).toBe(await answer.evaluate((e) => getComputedStyle(e).color));
+  await second.getByRole('button', { name: '解答を隠す' }).click();
+  await expect(page.locator('.answer')).toHaveCount(0);
+
+  await problem(page, 'q1').getByRole('button', { name: '解答をまとめて見る' }).click();
+  await expect(problem(page, 'q1-1').locator('.answer')).toHaveCount(1);
+  await expect(second.locator('.answer')).toHaveCount(1);
+  await expect(problem(page, 'q3')).toContainText('解答は未登録です');
+});
+
+test('数式・図・判読不能・元のPDFを表示できる', async ({ page, request }) => {
+  await page.goto(`/${PAST}`);
+  expect(await page.locator('.katex').count()).toBeGreaterThan(3);
+  await expect(page.locator('.katex-error')).toHaveCount(0);
+  await expect(page.locator('.illegible')).toContainText('判読不能');
+  const pdf = await page.getByRole('link', { name: /元のPDFを見る/ }).getAttribute('href');
+  const res = await request.get(new URL(pdf!, page.url()).href);
+  expect(res.headers()['content-type']).toContain('application/pdf');
+  await page.goto(`/${EXERCISE}`);
+  await expect.poll(() => page.locator('figure img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('学習済みの記録が残り、進捗と絞り込みに反映される', async ({ page }) => {
+  await page.goto(`/${PAST}`);
+  await problem(page, 'q2').getByRole('checkbox').check();
+  await page.reload();
+  await expect(problem(page, 'q2').getByRole('checkbox')).toBeChecked();
+  await expect(page.locator('main > .progress .progress-label')).toHaveText('1 / 4 問');
+  await page.goto('/#/s/linear-algebra/past');
+  await page.getByLabel('学習状況').selectOption('done');
+  await expect(page.locator('.set-problems li')).toHaveCount(1);
+  await expect(page.locator('.set-problems li')).toContainText('大問2');
+  await page.getByRole('button', { name: '条件を消す' }).click();
+  await page.getByRole('searchbox').fill('固有値');
+  await expect(page.locator('.set-problems li')).toHaveCount(1);
+  await expect(page.locator('.set-problems li')).toContainText('大問1');
+  await page.getByRole('searchbox').fill('存在しない語');
+  await expect(page.getByText('条件に合う問題はありません')).toBeVisible();
+});
+
+test('公式を単元別に表示し、検索できる', async ({ page }) => {
+  for (const s of ['classical-mechanics', 'linear-algebra', 'calculus', 'mathematical-physics']) {
+    await page.goto(`/#/s/${s}/formulas`);
+    expect(await page.locator('.formula').count()).toBeGreaterThan(10);
+    await expect(page.locator('.katex-error')).toHaveCount(0);
+    await fits(page);
+  }
+  await page.getByRole('searchbox').fill('留数定理');
+  await expect(page.locator('.formula h3')).toHaveText(['留数定理']);
+});
+
+test('登録済みの全セットで、数式と図が崩れず、横にはみ出さない', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const s of ['linear-algebra', 'calculus', 'mathematical-physics']) {
+    await page.goto(`/#/s/${s}/exercise`);
+    await expect(page.locator('.set-title').first()).toBeVisible();
+    const links = await page.locator('.set-title').evaluateAll((a) => a.map((e) => e.getAttribute('href')!));
+    await fits(page);
+    for (const link of links) {
+      await page.goto(`/${link}`);
+      const toggles = page.locator('.answer-toggle');
+      await expect(toggles.first()).toBeVisible();
+      await toggles.evaluateAll((all) => all.forEach((b) => (b as HTMLElement).click()));
+      await expect(page.locator('.answer')).toHaveCount(await page.locator('.answer-toggle[aria-controls]').count());
+      await expect(page.locator('.katex-error')).toHaveCount(0);
+      await expect(page.getByText('解答は未登録です')).toHaveCount(0);
+      await expect.poll(() => page.locator('figure img').evaluateAll((a) => a.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+      await fits(page);
+    }
+  }
+});
+
+test('横にはみ出さず、ダーク表示を切り替えて保存できる', async ({ page }) => {
+  for (const path of ['', '#/s/linear-algebra', '#/s/linear-algebra/past', PAST, EXERCISE]) {
+    await page.goto(`/${path}`);
+    await expect(page.locator('h1')).toBeVisible();
+    const closed = page.locator('.answer-toggle[aria-expanded="false"]');
+    while (await closed.count()) await closed.first().click();
+    await fits(page);
+  }
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = await bg();
+  await page.getByRole('button', { name: 'ダーク表示' }).click();
+  const dark = await bg();
+  expect(dark).not.toBe(light);
+  await page.reload();
+  expect(await bg()).toBe(dark);
+});

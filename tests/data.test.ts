@@ -1,0 +1,100 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname } from 'node:path';
+import katex from 'katex';
+import { describe, expect, it } from 'vitest';
+import { formulas } from '../src/data';
+import { subjects } from '../src/data/subjects';
+import { EXERCISE_KINDS, type Block, type Problem } from '../src/data/types';
+import { parseSet } from '../src/lib/parse';
+import { splitFormula, TEX_MACROS, tokenize } from '../src/lib/richtext';
+
+const files = (dir: string) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f}`);
+const paths = [...files('src/data/sets'), ...files('src/data/samples')];
+const sets = paths.map((path) => ({ path, set: parseSet(basename(path, '.md'), readFileSync(path, 'utf8')) }));
+const checkTex = (tex: string) => katex.renderToString(tex, { throwOnError: true, strict: 'ignore', macros: TEX_MACROS });
+
+function checkText(src: string, where: string) {
+  expect(typeof src === 'string' && src.trim() !== '', `${where}: 空の文章`).toBe(true);
+  for (const t of tokenize(src)) {
+    if (t.type === 'inline' || t.type === 'display') expect(() => checkTex(t.value), `${where}: ${t.value}`).not.toThrow();
+    // 数式や印の閉じ忘れは、ただの文字として残るので検出できる
+    if (t.type === 'text') expect(t.value, `${where}: $ または [[ の閉じ忘れ`).not.toMatch(/\$|\[\[|\]\]|\\[a-zA-Z]|!\[/);
+  }
+}
+function checkBlocks(blocks: Block[] | undefined, where: string) {
+  for (const b of blocks ?? []) {
+    if (typeof b === 'string') { checkText(b, where); continue; }
+    expect(existsSync(`public/figures/${b.figure}`), `${where}: 図がない ${b.figure}`).toBe(true);
+    expect(b.alt, `${where}: 図の説明がない`).toBeTruthy();
+  }
+}
+
+describe('問題データ', () => {
+  it('セットIDが重複していない', () => {
+    const ids = sets.map((s) => s.set.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each(sets)('$path', ({ path, set }) => {
+    expect(set.id).toMatch(/^[a-z0-9-]+$/);
+    expect(subjects.map((s) => s.id)).toContain(set.subject);
+    if (path.startsWith('src/data/sets/')) {
+      expect(basename(dirname(path)), '科目フォルダ').toBe(set.subject);
+      expect(set.sample, 'サンプルは samples/ に置く').toBeFalsy();
+    } else expect(set.sample).toBe(true);
+    expect(set.title).toBeTruthy();
+    expect(['past', 'exercise']).toContain(set.category);
+    if (set.category === 'past') {
+      expect(set.year).toBeGreaterThan(1900);
+      expect(set.exam).toBeTruthy();
+    } else {
+      expect(EXERCISE_KINDS).toContain(set.kind);
+      expect(set.unit).toBeTruthy();
+      expect(Number.isFinite(set.unitOrder)).toBe(true);
+    }
+    for (const s of set.sources ?? []) {
+      expect(existsSync(`public/pdfs/${s.file}`), `PDFがない ${s.file}`).toBe(true);
+      expect(s.page === undefined || s.page >= 1, `ページ番号 ${s.label}`).toBe(true);
+    }
+    checkBlocks(set.preface, '前文');
+
+    const seen = new Set<string>();
+    const visit = (p: Problem) => {
+      expect(p.id).toMatch(/^[a-z0-9-]+$/);
+      expect(seen.has(p.id), `IDの重複 ${p.id}`).toBe(false);
+      seen.add(p.id);
+      expect(p.label).toBeTruthy();
+      expect(Array.isArray(p.body)).toBe(true);
+      expect(p.body.length + (p.parts?.length ?? 0), `${p.id}: 問題文がない`).toBeGreaterThan(0);
+      checkBlocks(p.body, p.id);
+      checkBlocks(p.remark, `${p.id} の注記`);
+      if (p.answer) {
+        const { source, result, steps, note } = p.answer;
+        expect(['pdf', 'supplement']).toContain(source);
+        expect((result?.length ?? 0) + (steps?.length ?? 0) + (note?.length ?? 0), `${p.id}: 解答が空`).toBeGreaterThan(0);
+        [result, steps, note].forEach((b) => checkBlocks(b, `${p.id} の解答`));
+      }
+      p.parts?.forEach(visit);
+    };
+    expect(set.problems.length).toBeGreaterThan(0);
+    set.problems.forEach(visit);
+  });
+});
+
+describe('公式データ', () => {
+  it.each(subjects)('$name', ({ id }) => {
+    expect(formulas[id].length).toBeGreaterThan(0);
+    for (const u of formulas[id]) {
+      if (u.source) expect(existsSync(`public/pdfs/${u.source.file}`), u.source.file).toBe(true);
+      const names = u.formulas.map((f) => f.name);
+      expect(new Set(names).size).toBe(names.length);
+      for (const f of u.formulas) {
+        for (const t of splitFormula(f.tex)) expect(() => checkTex(t), `${f.name}: ${t}`).not.toThrow();
+        expect(f.vars.length, f.name).toBeGreaterThan(0);
+        expect(new Set(f.vars.map((v) => v[0])).size, f.name).toBe(f.vars.length);
+        for (const [symbol, meaning] of f.vars) { expect(() => checkTex(symbol), f.name).not.toThrow(); checkText(meaning, f.name); }
+        checkText(f.condition, f.name);
+      }
+    }
+  });
+});
