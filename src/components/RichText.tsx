@@ -1,13 +1,9 @@
 import katex from 'katex';
 import { Fragment, memo, useLayoutEffect, useRef, type ReactNode } from 'react';
-import type { Block, SourcePdf } from '../data/types';
+import type { Block } from '../data/types';
 import { TEX_MACROS, tokenize, type Token } from '../lib/richtext';
 
-const asset = (dir: 'figures' | 'pdfs', path: string) =>
-  `./${dir}/${path.split('/').map(encodeURIComponent).join('/')}`;
-export const PdfLink = ({ source: { file, label, page }, text }: { source: SourcePdf; text?: string }) => (
-  <a href={asset('pdfs', file) + (page ? `#page=${page}` : '')} target="_blank" rel="noreferrer">{text ?? `元のPDFを見る（${label}${page ? ` ${page}ページ` : ''}）`}</a>
-);
+const figure = (path: string) => `./figures/${path.split('/').map(encodeURIComponent).join('/')}`;
 
 /** 幅に収まらない別行数式を、読める大きさまで縮める。それでも長いものは横スクロールになる。 */
 const MIN_SCALE = 0.62;
@@ -73,7 +69,7 @@ export const Blocks = ({ blocks, lead }: { blocks: Block[]; lead?: ReactNode }) 
     {blocks.map((b, i) => typeof b === 'string'
       ? <div key={i} className="para">{i === 0 && lead}<Text src={b} /></div>
       : <figure key={i}>
-          <img src={asset('figures', b.figure)} alt={b.alt} loading="lazy" />
+          <img src={figure(b.figure)} alt={b.alt} loading="lazy" />
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>)}
   </>

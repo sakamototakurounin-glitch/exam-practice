@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Layout, Progress } from '../components/Layout';
-import { PdfLink } from '../components/RichText';
+import { PdfButton } from '../components/PdfButton';
 import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
 import { filterSets, groupOf, originalPdfs, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
@@ -51,7 +51,8 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
         {hits.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
         {[...groups].map(([g, list]) => <section key={g} className="group">
           <h2>{g}</h2>
-          <p className="pdf-links">{originalPdfs(list.map((h) => h.set)).map((s, _, all) => <PdfLink key={s.file} source={all.length > 1 ? s : { ...s, label: '全ページ' }} />)}</p>
+          <div className="pdf-buttons">{originalPdfs(list.map((h) => h.set)).map((s, _, all) =>
+            <PdfButton key={s.file} source={s} text={all.length > 1 ? `${s.label.replace(`${g} `, '')}のPDF` : '元のPDFを見る'} />)}</div>
           {list.map(({ set, problems }) => {
             const keys = setKeys(set);
             return <div className="set-card" key={set.id}>

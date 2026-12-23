@@ -1,5 +1,5 @@
 import { Layout, Progress } from '../components/Layout';
-import { PdfLink } from '../components/RichText';
+import { PdfButton } from '../components/PdfButton';
 import { formulas, setsOf } from '../data';
 import type { Subject } from '../data/types';
 import { originalPdfs, setKeys, sortSets } from '../lib/problems';
@@ -29,7 +29,7 @@ export function SubjectPage({ subject }: { subject: Subject }) {
       </div>
       {pdfs.length > 0 && <section className="group">
         <h2>元のPDF（全ページ）</h2>
-        <ul className="pdf-list">{pdfs.map((s) => <li key={s.file}><PdfLink source={s} text={s.label} /></li>)}</ul>
+        <div className="pdf-buttons">{pdfs.map((s) => <PdfButton key={s.file} source={s} text={s.label} />)}</div>
       </section>}
     </Layout>
   );

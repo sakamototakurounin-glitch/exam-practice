@@ -54,7 +54,7 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   expect(await page.locator('.katex').count()).toBeGreaterThan(3);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   await expect(page.locator('.illegible')).toContainText('判読不能');
-  const pdf = await page.getByRole('link', { name: /^PDF（/ }).getAttribute('href');
+  const pdf = await page.locator('.pdf-button').first().getAttribute('href');
   const res = await request.get(new URL(pdf!, page.url()).href);
   expect(res.headers()['content-type']).toContain('application/pdf');
   await page.goto(`/${EXERCISE}`);
@@ -64,7 +64,7 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
 test('まとまった元のPDFを、科目ページと一覧から開ける', async ({ page, request }) => {
   for (const [path, count] of [['#/s/mathematical-physics', 4], ['#/s/mathematical-physics/exercise', 1]] as const) {
     await page.goto(`/${path}`);
-    const links = page.locator('.group .pdf-links a, .pdf-list a');
+    const links = page.locator('.group .pdf-button');
     await expect(links).toHaveCount(count);
     for (const link of await links.all()) {
       const href = (await link.getAttribute('href'))!;
@@ -73,6 +73,38 @@ test('まとまった元のPDFを、科目ページと一覧から開ける', as
     }
   }
   await expect(page.locator('.group > h2')).toHaveText(['物理数学1B']);
+});
+
+test('PDFを、いまのページの上に重ねて表示し、閉じると元の場所に戻る', async ({ page }) => {
+  const drawn = (n: number) => page.locator(`.pdf-page[data-page="${n}"] canvas`).evaluate((c: HTMLCanvasElement) => {
+    const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
+    let dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 100) dark++;
+    return dark;
+  });
+  await page.goto('/#/s/calculus/set/calc2-en03');
+  const url = page.url();
+  await page.getByRole('link', { name: '解答のPDF' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('32 / 43');
+  await expect(page.locator('.pdf-page[data-page="32"]')).toBeInViewport();
+  await expect.poll(() => drawn(32), { timeout: 15_000 }).toBeGreaterThan(1000);
+  expect(await page.locator('.pdf-page canvas').count()).toBeLessThan(10);
+  await expect(page.locator('h1')).toHaveText('第3回 絶対収束・一様収束');
+  const width = () => page.locator('.pdf-page[data-page="32"]').evaluate((e) => e.clientWidth);
+  const before = await width();
+  await page.getByRole('button', { name: '拡大' }).click();
+  expect(await width()).toBeGreaterThan(before * 1.4);
+  await expect(page.locator('.pdf-count')).toHaveText('32 / 43');
+  await fits(page);
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await expect(page.locator('.pdf-dialog')).toHaveCount(0);
+  await page.getByRole('link', { name: '問題のPDF' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('5 / 43');
+  await page.goBack();
+  await expect(page.locator('.pdf-dialog')).toHaveCount(0);
+  expect(page.url()).toBe(url);
+  await expect(page.locator('.problem').first()).toBeVisible();
+  expect(page.context().pages()).toHaveLength(1);
 });
 
 test('学習済みの記録が残り、進捗と絞り込みに反映される', async ({ page }) => {
