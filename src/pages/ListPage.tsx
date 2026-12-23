@@ -4,7 +4,7 @@ import { Stars } from '../components/ProblemView';
 import { PdfButton } from '../components/PdfButton';
 import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
-import { filterSets, givenDates, groupOf, originalPdfs, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
+import { filterSets, givenDates, groupOf, narrowQuery, originalPdfs, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
@@ -31,8 +31,10 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
   // どの行も同じになる科目名・種別は出さない
   const varies = (of: (s: ProblemSet) => string | undefined) => new Set(sets.map(of)).size > 1;
   const notes = [category === 'past' && varies((s) => s.course) && ((s: ProblemSet) => s.course), varies(subOf) && subOf].filter((x) => !!x);
-  // 大問は、検索や学習状況・重要度で探しているときだけ並べる
-  const searching = f.query.trim() !== '' || f.status !== 'all' || f.stars !== '';
+  // 大問は、検索しているときだけ並べる
+  const searching = f.query.trim() !== '';
+  // 学習状況か重要度で絞っているときは、問題数も問題ページも、条件に合う大問だけにする
+  const narrowed = f.status !== 'all' || f.stars !== '';
   const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
 
   return (
@@ -56,18 +58,18 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           <div className="pdf-buttons">{originalPdfs(list.map((h) => h.set)).map((s, _, all) =>
             <PdfButton key={s.file} source={s} text={all.length > 1 ? `${s.label.replace(`${g} `, '')}のPDF` : '元のPDFを見る'} />)}</div>
           {list.map(({ set, problems }) => {
-            const keys = setKeys(set);
+            const keys = narrowed ? problems.map((p) => progressKey(set.id, p.id)) : setKeys(set);
             return <div className="set-card" key={set.id}>
-              <a className="set-head" href={href('s', subject.id, 'set', set.id)}>
+              <a className="set-head" href={href('s', subject.id, 'set', set.id) + narrowQuery(f)}>
                 <span className="set-title"><strong>{set.title}</strong><span>{notes.map((of) => of(set)).filter((x) => x && !set.title.includes(x)).join(' / ')}</span>
                   {/* いつの何の問題か。大問を並べているときは、そちらに出る */}
-                  {subject.id === 'classical-mechanics' && !searching && <small>{givenDates(set).map((d) => <span key={d}>{d}</span>)}</small>}
+                  {subject.id === 'classical-mechanics' && !searching && <small>{givenDates(narrowed ? { ...set, problems } : set).map((d) => <span key={d}>{d}</span>)}</small>}
                 </span>
                 <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
               </a>
               {searching && <ul className="set-problems">{problems.map((p) => {
                 const finished = done.has(progressKey(set.id, p.id));
-                return <li key={p.id}><a href={`${href('s', subject.id, 'set', set.id)}?p=${encodeURIComponent(p.id)}`}>
+                return <li key={p.id}><a href={href('s', subject.id, 'set', set.id) + narrowQuery(f, p.id)}>
                   <span>{p.label}</span><Stars of={p} />{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
                 </a></li>;
               })}</ul>}

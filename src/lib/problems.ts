@@ -51,6 +51,20 @@ export function sortSets(sets: ProblemSet[]): ProblemSet[] {
   });
 }
 
+/** 大問が、学習状況と重要度の条件に合うか */
+export const fits = (setId: string, p: Problem, f: Pick<Filter, 'status' | 'stars'>, done: ReadonlySet<string>) =>
+  (!f.stars || String(p.stars) === f.stars) && (f.status === 'all' || done.has(progressKey(setId, p.id)) === (f.status === 'done'));
+
+/** 条件を問題ページへ引き継ぐ URL の後ろの部分と、その読み取り */
+export function narrowQuery({ status, stars }: Pick<Filter, 'status' | 'stars'>, target?: string): string {
+  const q = new URLSearchParams({ ...(target && { p: target }), ...(stars && { stars }), ...(status !== 'all' && { status }) }).toString();
+  return q && `?${q}`;
+}
+export function readNarrow(params: URLSearchParams): Pick<Filter, 'status' | 'stars'> {
+  const stars = params.get('stars'), status = params.get('status');
+  return { stars: stars === '1' || stars === '2' ? stars : '', status: status === 'todo' || status === 'done' ? status : 'all' };
+}
+
 export interface Hit { set: ProblemSet; problems: Problem[] }
 
 /** 検索はセット名か大問の本文に全語が含まれるものを残す。解答の文章は対象にしない。 */
@@ -62,10 +76,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
       const head = `${set.title} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
       const problems = set.problems.filter((p) => {
         const text = normalize(`${head} ${problemText(p)}`);
-        if (!words.every((w) => text.includes(w))) return false;
-        if (f.stars && String(p.stars) !== f.stars) return false;
-        if (f.status === 'all') return true;
-        return done.has(progressKey(set.id, p.id)) === (f.status === 'done');
+        return words.every((w) => text.includes(w)) && fits(set.id, p, f, done);
       });
       return { set, problems };
     })

@@ -138,13 +138,32 @@ test('演習の大問に重要度の星が付き、絞り込める', async ({ pa
   await page.goto('/#/s/linear-algebra/past');
   await expect(page.getByRole('combobox', { name: '重要度' })).toHaveCount(0);
   await page.goto('/#/s/linear-algebra/exercise');
-  const stars = page.locator('.set-problems .stars');
-  const count = async (value: string) => { await page.getByRole('combobox', { name: '重要度' }).selectOption(value); return stars.allTextContents(); };
-  const two = await count('2'), one = await count('1');
-  expect(new Set(two)).toEqual(new Set(['★★']));
-  expect(new Set(one)).toEqual(new Set(['★☆']));
-  expect(one.length).toBeGreaterThan(two.length);
+  const pick = (value: string) => page.getByRole('combobox', { name: '重要度' }).selectOption(value);
+  const total = async () => Number((await page.locator('.result-count').textContent())!.match(/(\d+) 題/)![1]);
+  const card = page.locator('.set-card', { hasText: '演習2' });
+  await pick('1');
+  const one = await total();
+  await pick('2');
+  expect(one).toBeGreaterThan(await total());
+  // 大問は並べず、問題数は条件に合うものだけを数える
+  await expect(page.locator('.set-problems')).toHaveCount(0);
+  await expect(card.locator('.progress-label')).toHaveText('0 / 3 題');
   await fits(page);
+  // 問題ページにも、条件に合う大問だけが出る
+  await card.getByRole('link').click();
+  await expect(page.locator('.problem h2 .stars')).toHaveText(['★★', '★★', '★★']);
+  await expect(page.locator('.set-meta .progress-label')).toHaveText('0 / 3 題');
+  await page.getByRole('link', { name: '全5題を表示' }).click();
+  await expect(page.locator('.problem')).toHaveCount(5);
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
+  // 未学習で絞って開いたとき、学習済みを付けてもその場では消えない
+  await page.getByLabel('学習状況').selectOption('todo');
+  await card.getByRole('link').click();
+  await problem(page, 'q3').getByRole('checkbox').check();
+  await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 題');
+  await expect(page.locator('.problem')).toHaveCount(3);
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
+  await expect(card.locator('.progress-label')).toHaveText('0 / 2 題');
   await page.goto('/#/s/linear-algebra/set/lm2-ex3');
   await expect(page.locator('.problem h2 .stars')).toHaveText(['★★', '★★', '★★', '★★', '★☆']);
 });
@@ -157,8 +176,10 @@ test('学習済みの記録が残り、進捗と絞り込みに反映される',
   await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 題');
   await page.goto('/#/s/linear-algebra/past');
   await page.getByLabel('学習状況').selectOption('done');
-  await expect(page.locator('.set-problems li')).toHaveCount(1);
-  await expect(page.locator('.set-problems li')).toContainText('大問2');
+  await expect(page.locator('.set-card')).toHaveCount(1);
+  await page.locator('.set-card').getByRole('link').click();
+  await expect(page.locator('.problem h2')).toHaveText([/^大問2/]);
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
   await page.getByRole('button', { name: '条件を消す' }).click();
   await page.getByRole('searchbox').fill('サンプル 固有値');
   await expect(page.locator('.set-problems li')).toHaveCount(1);

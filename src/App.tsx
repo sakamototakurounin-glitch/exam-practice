@@ -23,7 +23,7 @@ export function App() {
     if (page === 'past' || page === 'exercise') return <ListPage key={where} subject={subject} category={page} />;
     if (page === 'formulas') return <FormulaPage key={where} subject={subject} />;
     const set = page === 'set' ? findSet(path[3] ?? '') : undefined;
-    if (set && set.subject === subject.id) return <SetPage subject={subject} set={set} target={target} />;
+    if (set && set.subject === subject.id) return <SetPage key={`${where}?${params}`} subject={subject} set={set} params={params} />;
   }
   return <Layout><h1>ページが見つかりません</h1><p><a href={href()}>科目一覧へ戻る</a></p></Layout>;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
-import { filterSets, givenDates, migrateProgress, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
+import { filterSets, givenDates, migrateProgress, narrowQuery, originalPdfs, readNarrow, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet, pdfParts } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
@@ -72,6 +72,12 @@ describe('整理と絞り込み', () => {
     const set = { ...sets[0], problems: sets[0].problems.map((p, i) => ({ ...p, stars: (i + 1) as 1 | 2 })) };
     const f = (stars: Filter['stars']) => filterSets([set], { ...all, stars }, new Set()).flatMap((h) => h.problems.map((p) => p.id));
     expect([f(''), f('1'), f('2')]).toEqual([['q1', 'q2'], ['q1'], ['q2']]);
+  });
+  it('絞った条件を URL で問題ページへ引き継ぐ', () => {
+    expect(narrowQuery(all)).toBe('');
+    expect(narrowQuery({ ...all, stars: '2', status: 'todo' }, 'q1')).toBe('?p=q1&stars=2&status=todo');
+    expect(readNarrow(new URLSearchParams('stars=2&status=todo'))).toEqual({ stars: '2', status: 'todo' });
+    expect(readNarrow(new URLSearchParams('stars=9&status=x'))).toEqual({ stars: '', status: 'all' });
   });
   it('学習状況で絞る', () => {
     const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys)).flatMap((h) => h.problems.map((p) => p.id));
