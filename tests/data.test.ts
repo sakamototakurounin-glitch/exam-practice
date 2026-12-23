@@ -124,3 +124,23 @@ it('PDFはページの切り抜きを使わず、実際にあるページだけ�
     }
   }
 });
+
+it('期末の必要点の表は、評価点の式と合い、1点でも低いと評定に届かない', async () => {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const pdf = await getDocument({ data: new Uint8Array(readFileSync('public/pdfs/mathematical-physics/mp1b-points-table.pdf')), verbosity: 0 }).promise;
+  expect(pdf.numPages).toBe(1);
+  const { items } = await (await pdf.getPage(1)).getTextContent();
+  const text = items.map((i) => ('str' in i ? i.str : '')).join(' ');
+  const rows = text.split(/テスト\s+S\s+A\s+B\s+C/).slice(1).flatMap((t) => t.match(/\d+/g)!.map(Number));
+  expect(rows).toHaveLength(101 * 5);
+  // 小数の誤差が出ないよう 200 倍して比べる
+  const score = (x: number, y: number) => 200 * x + (100 - x) * y + 1000;
+  for (let y = 0; y <= 100; y++) {
+    const [quiz, ...need] = rows.slice(y * 5, y * 5 + 5);
+    expect(quiz).toBe(y);
+    [90, 80, 70, 60].forEach((goal, i) => {
+      expect(score(need[i], y), `小テスト${y} 評定${goal}`).toBeGreaterThanOrEqual(goal * 200);
+      expect(score(need[i] - 1, y), `小テスト${y} 評定${goal}`).toBeLessThan(goal * 200);
+    });
+  }
+});

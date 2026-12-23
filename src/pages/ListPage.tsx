@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Layout, Progress } from '../components/Layout';
+import { PdfButton } from '../components/PdfButton';
 import { Stars } from '../components/ProblemView';
 import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
@@ -83,6 +84,10 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           })}
         </section>)}
       </>}
+      {category === 'past' && subject.references && <section className="group">
+        <h2>参考PDF</h2>
+        <div className="pdf-buttons">{subject.references.map((s) => <PdfButton key={s.file} source={s} text={s.label} />)}</div>
+      </section>}
     </Layout>
   );
 }

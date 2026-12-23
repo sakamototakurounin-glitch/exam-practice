@@ -81,8 +81,21 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   await expect.poll(() => page.locator('figure img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
 });
 
+test('物理数学の過去問に、期末の必要点の表がある', async ({ page }) => {
+  await page.goto('/#/s/mathematical-physics/past');
+  await page.getByRole('link', { name: '期末の必要点' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 1');
+  await fits(page);
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await expect(page.locator('.pdf-dialog')).toHaveCount(0);
+  await page.goto('/#/s/calculus/past');
+  await expect(page.locator('.set-card').first()).toBeVisible();
+  await expect(page.locator('.pdf-button')).toHaveCount(0);
+});
+
 test('PDFのボタンは、問題のページだけに出す', async ({ page }) => {
-  for (const path of ['', '/past', '/formulas', '/exercise']) {
+  // 物理数学の過去問だけは、参考PDFのボタンがある（上のテスト）
+  for (const path of ['', '/formulas', '/exercise']) {
     await page.goto(`/#/s/mathematical-physics${path}`);
     await expect(page.locator('.set-card, .menu, .formula').first()).toBeVisible();
     await expect(page.locator('.pdf-button')).toHaveCount(0);

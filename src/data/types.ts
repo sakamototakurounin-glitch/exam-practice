@@ -1,7 +1,11 @@
 export type SubjectId = 'classical-mechanics' | 'linear-algebra' | 'calculus' | 'mathematical-physics';
 export type Category = 'past' | 'exercise';
 
-export interface Subject { id: SubjectId; name: string; summary: string }
+export interface Subject {
+  id: SubjectId; name: string; summary: string;
+  /** 過去問の一覧の下に出す参考の PDF。label はボタンの文字、file は public/pdfs/ からの相対パス */
+  references?: SourcePdf[];
+}
 
 /**
  * 本文の1ブロック。
