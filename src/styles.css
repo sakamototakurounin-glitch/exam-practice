@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --bg: #f4f6f5; --surface: #fff; --ink: #1b2422; --muted: #5b6865; --line: #d5dcda;
-  --accent: #0f6b5c; --on-accent: #fff; --answer: #c1121f; --answer-bg: #fff4f3; --mark: #ffe08a;
+  --bg: #f5f5f5; --surface: #fff; --ink: #111; --muted: #5f5f5f; --line: #d4d4d4;
+  --accent: #111; --on-accent: #fff; --answer: #c1121f; --answer-bg: #fff4f3; --mark: #ffe08a;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #121817; --surface: #1b2322; --ink: #e6ecea; --muted: #9eaca8; --line: #34403d;
-  --accent: #6fcdb9; --on-accent: #0d1a17; --answer: #ff8b85; --answer-bg: #2a1d1d; --mark: #6b5310;
+  --bg: #111; --surface: #1c1c1c; --ink: #ededed; --muted: #a6a6a6; --line: #3d3d3d;
+  --accent: #ededed; --on-accent: #111; --answer: #ff8b85; --answer-bg: #2a1d1d; --mark: #6b5310;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #121817; --surface: #1b2322; --ink: #e6ecea; --muted: #9eaca8; --line: #34403d;
-    --accent: #6fcdb9; --on-accent: #0d1a17; --answer: #ff8b85; --answer-bg: #2a1d1d; --mark: #6b5310;
+    --bg: #111; --surface: #1c1c1c; --ink: #ededed; --muted: #a6a6a6; --line: #3d3d3d;
+    --accent: #ededed; --on-accent: #111; --answer: #ff8b85; --answer-bg: #2a1d1d; --mark: #6b5310;
   }
 }
 * { box-sizing: border-box; }
@@ -89,7 +89,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .pdf-count { flex: 1; text-align: center; color: var(--muted); }
 .pdf-zoom { width: 48px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: none; font-size: 1.4rem; line-height: 1; }
 .pdf-zoom:disabled { opacity: .35; cursor: default; }
-.pdf-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px; background: #6b7280; }
+.pdf-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px; background: #6e6e6e; }
 .pdf-body > p { padding: 24px; color: #fff; text-align: center; }
 .pdf-body a { color: #fff; }
 .pdf-page { background: #fff; }
