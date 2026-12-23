@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { Answer, Problem } from '../data/types';
-import { leaves, problemKeys } from '../lib/problems';
+import { progressKey } from '../lib/problems';
 import { setDone, useDone } from '../lib/store';
 import { Blocks } from './RichText';
 
@@ -17,48 +17,53 @@ const AnswerView = ({ id, list }: { id: string; list: Entry[] }) => (
   <div className="answer" id={id}>
     {list.some((e) => e.answer?.source === 'supplement') && <p className="answer-source">元の PDF に解答がないため、補足として作成した解答です。</p>}
     {list.map(({ id: key, label, answer }) => <section className="answer-part" key={key} data-answer={key}>
-      {label && <h3>{label}</h3>}
       {answer
-        ? SECTIONS.map(([k, title]) => answer[k]?.length ? <section key={k}><h4>{title}</h4><Blocks blocks={answer[k]} /></section> : null)
-        : <p>解答は未登録です。</p>}
+        ? SECTIONS.filter(([k]) => answer[k]?.length).map(([k, title], i) =>
+          <section key={k}><Blocks blocks={answer[k]!} lead={<>{i === 0 && label && <h3>{label}</h3>}<h4>{title}</h4></>} /></section>)
+        : <>{label && <h3>{label}</h3>}<p>解答は未登録です。</p></>}
     </section>)}
   </div>
 );
 
-function ProblemNode({ setId, p, depth = 0, children }: { setId: string; p: Problem; depth?: number; children?: ReactNode }) {
-  const done = useDone();
-  const keys = problemKeys(setId, p);
-  const count = keys.filter((k) => done.has(k)).length;
-  const Heading = depth === 0 ? 'h2' : 'h3';
+const Heading = ({ p, level: H }: { p: Problem; level: 'h2' | 'h3' }) =>
+  <H>{p.label}{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="info">{p.info}</span>}</H>;
 
-  return (
-    <article className={depth === 0 ? 'problem' : 'part'} id={`p-${p.id}`} data-problem={p.id}>
-      <header className="problem-head">
-        <Heading>{p.label}{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="info">{p.info}</span>}</Heading>
-        {!p.parts?.length
-          ? <label className="check"><input type="checkbox" checked={count === 1} onChange={(e) => setDone(keys, e.target.checked)} aria-label={`${p.label}を学習済みにする`} />学習済み</label>
-          : <span className="count">{count} / {leaves(p).length} 学習済み</span>}
-      </header>
-      <Blocks blocks={p.body} />
-      {p.remark && <div className="remark"><Blocks blocks={p.remark} /></div>}
-      {p.parts?.map((c) => <ProblemNode key={c.id} setId={setId} p={c} depth={depth + 1} />)}
-      {children}
-    </article>
-  );
-}
+const Body = ({ p, lead }: { p: Problem; lead?: ReactNode }) => (
+  <>
+    <Blocks blocks={p.body} lead={lead} />
+    {p.reference && <details className="reference"><summary>{p.reference.title}</summary><Blocks blocks={p.reference.body} /></details>}
+    {!!p.parts?.length && <div className="parts">{p.parts.map((c) => <Part key={c.id} p={c} />)}</div>}
+  </>
+);
 
-/** 大問。解答は小問の分もまとめて、大問の最後に1つのボタンで出す */
+/** 小問。番号と問題文を横に並べ、短いものどうしは同じ行に並ぶ */
+const Part = ({ p }: { p: Problem }) => (
+  <article className={p.parts?.length || p.topic || p.info ? 'part wide' : 'part'} id={`p-${p.id}`} data-problem={p.id}>
+    <Heading p={p} level="h3" />
+    <div className="part-body"><Body p={p} /></div>
+  </article>
+);
+
+/** 大問。学習済みのチェックと解答のボタンは大問ごとに1つ。解答は小問の分もまとめて出す */
 function MainProblem({ setId, p }: { setId: string; p: Problem }) {
   const [open, setOpen] = useState(false);
   const uid = useId();
   const list = entries(p);
+  const key = progressKey(setId, p.id);
+  const done = useDone().has(key);
+  const heading = <Heading p={p} level="h2" />;
+  const inline = !p.topic && !p.info; // 番号だけの見出しは問題文と同じ行に置く
   return (
-    <ProblemNode setId={setId} p={p}>
-      {list.some((e) => e.answer)
-        ? <button type="button" className="answer-toggle" aria-expanded={open} aria-controls={uid} onClick={() => setOpen(!open)}>{open ? '解答を隠す' : '解答を見る'}</button>
-        : <p className="no-answer">解答は未登録です。</p>}
+    <article className="problem" id={`p-${p.id}`} data-problem={p.id}>
+      {inline ? <Body p={p} lead={heading} /> : <>{heading}<Body p={p} /></>}
+      <div className="actions">
+        {list.some((e) => e.answer)
+          ? <button type="button" className="answer-toggle" aria-expanded={open} aria-controls={uid} onClick={() => setOpen(!open)}>{open ? '解答を隠す' : '解答を見る'}</button>
+          : <p className="no-answer">解答は未登録です。</p>}
+        <label className="check"><input type="checkbox" checked={done} onChange={(e) => setDone(key, e.target.checked)} aria-label={`${p.label}を学習済みにする`} />学習済み</label>
+      </div>
       {open && <AnswerView id={uid} list={list} />}
-    </ProblemNode>
+    </article>
   );
 }
 

@@ -8,7 +8,6 @@ course: 線形数学2（物理学科）
 title: 演習3
 pdf: 問題 | linear-algebra/lm2-exercises-1-3.pdf | 3
 pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 8
-pdf: 訂正・確認記録 | linear-algebra/lm2-exercises-1-3.pdf | 11
 answers: pdf
 ---
 
@@ -29,8 +28,6 @@ $$\bm u_2=\frac{\widetilde{\bm u}_2}{\|\widetilde{\bm u}_2\|}=\frac1{\sqrt6}\beg
 $$\begin{aligned}\widetilde{\bm u}_3&=\bm v_3-(\bm v_3\cdot\bm u_1)\bm u_1-(\bm v_3\cdot\bm u_2)\bm u_2\\&=\begin{bmatrix}1\\0\\1\end{bmatrix}-\frac12\begin{bmatrix}1\\1\\0\end{bmatrix}-\frac16\begin{bmatrix}-1\\1\\2\end{bmatrix}=\frac23\begin{bmatrix}1\\-1\\1\end{bmatrix}.\end{aligned}$$
 
 $$\bm u_3=\frac{\widetilde{\bm u}_3}{\|\widetilde{\bm u}_3\|}=\frac1{\sqrt3}\begin{bmatrix}1\\-1\\1\end{bmatrix}.$$
-@解説
-資料の訂正・確認記録：$\widetilde{\bm u}_3$ の係数は $1/3$ ではなく $2/3$。正規化後の答えは同じ。
 
 # 問題2 | 直交補空間
 $\mathbb R^3$ の部分空間
@@ -64,8 +61,6 @@ $\lambda=0$ のとき：
 $$\begin{bmatrix}0&-1&0\\-1&1&1\\0&1&0\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\iff y=0,\ x=z.$$
 $\lambda=2$ のとき：
 $$\begin{bmatrix}-2&-1&0\\-1&-1&1\\0&1&-2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\iff y=-2x,\ z=-x.$$
-@解説
-資料の訂正・確認記録：固有方程式の展開で $-\lambda(\lambda^2-\lambda+2)$ を $-\lambda(\lambda^2-\lambda-2)$ に訂正。$\lambda=0$ では $(A-0I)\bm x=A\bm x$ であり、余分な負号は不要。
 
 # 問題4 | 直交行列による対角化
 前問の実対称行列を直交行列で対角化しなさい。
@@ -95,5 +90,3 @@ $$\begin{aligned}A^k&=PD^kP^T\\&=\frac12\begin{bmatrix}1&1\\-1&1\end{bmatrix}\be
 $$\begin{aligned}\begin{bmatrix}x_n\\y_n\end{bmatrix}&=\frac12\begin{bmatrix}1+3^{n-1}&3^{n-1}-1\\3^{n-1}-1&1+3^{n-1}\end{bmatrix}\begin{bmatrix}2\\3\end{bmatrix}\\&=\frac12\begin{bmatrix}5\cdot3^{n-1}-1\\5\cdot3^{n-1}+1\end{bmatrix}.\end{aligned}$$
 @解説
 検算：$n=1$ を代入すると $x_1=2,\ y_1=3$。$n=2$ では $x_2=7,\ y_2=8$ となり、元の漸化式と一致する。
-
-資料の訂正・確認記録：$\lambda=3$ の連立方程式の第2式と転置記号を訂正。$A^n$ の非対角成分の符号および一般項を修正した。元の一般項は $n=2$ で漸化式を満たさない。

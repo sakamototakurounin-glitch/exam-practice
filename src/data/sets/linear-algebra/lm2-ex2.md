@@ -8,7 +8,6 @@ course: 線形数学2（物理学科）
 title: 演習2
 pdf: 問題 | linear-algebra/lm2-exercises-1-3.pdf | 2
 pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 6
-pdf: 訂正・確認記録 | linear-algebra/lm2-exercises-1-3.pdf | 11
 answers: pdf
 ---
 
@@ -27,8 +26,6 @@ $$\begin{aligned}f(\bm e_1)&=4\bm e_1+7\bm e_2+2\bm e_3,\\f(\bm e_2)&=\bm e_1+3\
 
 ## (1)
 $(\bm e_1,\bm e_2)$ を $\mathbb R^2$ の標準基底とし、原点を通り $\bm e_1-\bm e_2$ に平行な直線を $\ell$ とする。$\mathbb R^2$ のベクトル $\bm a$ の直線 $\ell$ への正射影を $g(\bm a)$ とするとき、一次変換 $g$ の標準行列を求めなさい。
-@注記
-資料の訂正：標準「行列」を標準「基底」に訂正。
 @解答
 $$\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
 @途中式
@@ -48,8 +45,6 @@ $\mathbb R^3$ の一次変換 $f$ の標準基底に関する表現行列が
 $$A=\begin{bmatrix}4&-2&0\\-2&3&-2\\0&-2&2\end{bmatrix}$$
 であるとき、次の基底 $(\bm v_1,\bm v_2,\bm v_3)$ に関する表現行列 $A'$ を求めなさい。
 $$\begin{aligned}\bm v_1&=\tfrac13\bm e_1+\tfrac23\bm e_2+\tfrac23\bm e_3,\\\bm v_2&=\tfrac23\bm e_1+\tfrac13\bm e_2-\tfrac23\bm e_3,\\\bm v_3&=\tfrac23\bm e_1-\tfrac23\bm e_2+\tfrac13\bm e_3.\end{aligned}$$
-@注記
-資料の訂正：元の問題では $\bm v_2,\bm v_3$ の成分の添字が全て $\bm e_1$ になっていたため、解答中の行列 $U$ と整合する $\bm e_1,\bm e_2,\bm e_3$ に訂正してある。出題意図と解答からの推定で、授業担当者による公式の訂正ではない。
 @解答
 $$A'=\begin{bmatrix}0&0&0\\0&3&0\\0&0&6\end{bmatrix}$$
 @途中式
@@ -59,8 +54,6 @@ $$U=[\bm v_1\ \bm v_2\ \bm v_3]=\frac13\begin{bmatrix}1&2&2\\2&1&-2\\2&-2&1\end{
 $$U^TU=I,\qquad U^{-1}=U^T=U.$$
 したがって求める表現行列は
 $$\begin{aligned}A'&=U^{-1}AU\\&=\frac19\begin{bmatrix}1&2&2\\2&1&-2\\2&-2&1\end{bmatrix}\begin{bmatrix}4&-2&0\\-2&3&-2\\0&-2&2\end{bmatrix}\begin{bmatrix}1&2&2\\2&1&-2\\2&-2&1\end{bmatrix}\\&=\begin{bmatrix}0&0&0\\0&3&0\\0&0&6\end{bmatrix}.\end{aligned}$$
-@解説
-資料の訂正・確認記録：逆行列の中央成分 $1/2$ を正しい $1/3$ に訂正。変換行列の向きも明記した。
 
 # 問題4 | 固有値と固有ベクトル
 一次変換 $f:\mathbb R^3\to\mathbb R^3$ の標準行列を
@@ -79,8 +72,6 @@ $\lambda=-1$ のとき、
 $$\begin{aligned}&(A+I)\bm x=\bm0\\&\iff\begin{bmatrix}4&-2&-2\\-2&4&-2\\-2&-2&4\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\\&\iff x=y=z.\end{aligned}$$
 $\lambda=5$ のとき、
 $$\begin{aligned}&(A-5I)\bm x=\bm0\\&\iff\begin{bmatrix}-2&-2&-2\\-2&-2&-2\\-2&-2&-2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\\&\iff x+y+z=0.\end{aligned}$$
-@解説
-資料の訂正・確認記録：固有行列の計算過程を正しい行・列操作で再導出し、固有ベクトルに不要な転置記号をつけないようにした。
 
 # 問題5 | 対角化
 問題4の行列 $A$ を対角化しなさい。

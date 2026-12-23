@@ -42,8 +42,6 @@ $$M\frac{\dd\bm r_G}{\dd t}=M\frac{\dd\bm r_G}{\dd t}+\sum_{j=1}^Nm_j\frac{\dd\b
 
 ## (d)
 (c)の結果を用いて、質点系の全運動エネルギーは重心の運動エネルギーと重心に相対的な運動エネルギーの和に等しいことを示せ。
-@注記
-資料の注：原文の「全エネルギー」を「全運動エネルギー」に修正してある。
 @解答
 $$K=\underbrace{\frac12Mv_G^2}_{\text{重心の運動エネルギー}}+\underbrace{\frac12\sum_{j=1}^Nm_j|\bm v_j'|^2}_{\text{重心に対する相対運動のエネルギー}}$$
 @途中式
@@ -53,8 +51,6 @@ $$\begin{aligned}K&=\sum_{j=1}^N\frac12m_j|\bm v_G+\bm v_j'|^2\\&=\frac12Mv_G^2+
 
 # 2 | ロケット
 ロケットは後方にガスを噴射することにより推力を得る。時刻 $t$ におけるロケットの速度を $v$、質量を $m$ とする。時間 $\dd t$ の間に質量 $-\dd m\ (\dd m<0)$ のガスをロケットに対しての相対速さ $u$ で後方に噴射し、ロケットの速度が $\dd v$ だけ増加した。なお $m,v$ は時間の関数であり、$u$ は定数である。$t=0$ で $v=0,m=m_0$ とする。外力を無視し、ロケットの質量が $m$ になったときの速度を $m,m_0,u$ を用いて表せ。
-@注記
-資料の注：外力を無視する条件を補ってある。
 @解答
 $$v=u\ln\frac{m_0}m$$
 @途中式
@@ -68,9 +64,7 @@ $$\int_0^v\dd v'=-u\int_{m_0}^m\frac{\dd m'}{m'}=-u(\ln m-\ln m_0).$$
 # 3 | 地球表面近くの運動
 地球の引力と遠心力の合力の向きを $-z$ 方向とし、地表の一点を原点とする。$z$ 軸と垂直に南方へ $x$ 軸、東方へ $y$ 軸をとる。$z$ 方向に働く見かけの重力を $-mg$、$z$ 軸が赤道面となす角度を $\lambda$ としたとき、運動方程式は
 $$\begin{aligned}m\frac{\dd^2x}{\dd t^2}&=X+2m\omega\sin\lambda\frac{\dd y}{\dd t},\\m\frac{\dd^2y}{\dd t^2}&=Y-2m\omega\left(\sin\lambda\frac{\dd x}{\dd t}+\cos\lambda\frac{\dd z}{\dd t}\right),\\m\frac{\dd^2z}{\dd t^2}&=Z-mg+2m\omega\cos\lambda\frac{\dd y}{\dd t}\end{aligned}$$
-となる。ただし $X,Y,Z$ は重力以外の外力の成分である。
-@注記
-資料の注：空気抵抗等を無視し、講義と同様に地球の自転角速度 $\omega$ の1次までを考える。
+となる。ただし $X,Y,Z$ は重力以外の外力の成分である。空気抵抗などは無視し、地球の自転角速度 $\omega$ の1次までを考えよ。
 
 ## (a)
 緯度 $\lambda$ において高い塔の上 $(z=h)$ から $t=0$ に手を離し、質量 $m$ の質点を静かに落下させた。$z=0$ における $x,y$ 座標を $\omega,\lambda,g,h$ などを用いて表せ。
@@ -117,9 +111,7 @@ $$\begin{aligned}m\ddot x_1&=-2kx_1+k(x_2-x_1)=-3kx_1+kx_2,\\m\ddot x_2&=-2kx_2-
 右向きに $x_1,x_2$ をとる。中央のばねの伸びは $x_2-x_1$。外側のばね定数はそれぞれ $2k$ であるため、上の式になる。
 
 ## (b)
-$x_1=A\mathrm e^{\mathrm i\omega t},x_2=B\mathrm e^{\mathrm i\omega t}$ として運動方程式に代入して計算することにより、基準振動の振動数 $\omega$ を求めよ。
-@注記
-資料の注：$\omega$ は角振動数。
+$x_1=A\mathrm e^{\mathrm i\omega t},x_2=B\mathrm e^{\mathrm i\omega t}$ として運動方程式に代入して計算することにより、基準振動の角振動数 $\omega$ を求めよ。
 @解答
 $$\omega_1=\sqrt{\frac{2k}m},\qquad\omega_2=2\sqrt{\frac km}$$
 @途中式

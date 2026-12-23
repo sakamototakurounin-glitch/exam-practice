@@ -66,7 +66,11 @@ describe('問題データ', () => {
       expect(Array.isArray(p.body)).toBe(true);
       expect(p.body.length + (p.parts?.length ?? 0), `${p.id}: 問題文がない`).toBeGreaterThan(0);
       checkBlocks(p.body, p.id);
-      checkBlocks(p.remark, `${p.id} の注記`);
+      if (p.reference) {
+        expect(p.reference.body.length, `${p.id}: 参考が空`).toBeGreaterThan(0);
+        checkText(p.reference.title, `${p.id} の参考`);
+        checkBlocks(p.reference.body, `${p.id} の参考`);
+      }
       if (p.answer) {
         const { source, result, steps, note } = p.answer;
         expect(['pdf', 'supplement']).toContain(source);

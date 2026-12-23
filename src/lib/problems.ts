@@ -1,15 +1,24 @@
 import { EXERCISE_KINDS, type Block, type ExerciseSet, type Problem, type ProblemSet, type SourcePdf } from '../data/types';
 
-/** 学習チェックの単位（小問があれば末端の小問、なければ大問そのもの） */
-export const leaves = (p: Problem): Problem[] => (p.parts?.length ? p.parts.flatMap(leaves) : [p]);
+/** 学習チェックの単位は大問 */
 export const progressKey = (setId: string, problemId: string) => `${setId}/${problemId}`;
-export const problemKeys = (setId: string, p: Problem) => leaves(p).map((x) => progressKey(setId, x.id));
-export const setKeys = (set: ProblemSet) => set.problems.flatMap((p) => problemKeys(set.id, p));
+export const setKeys = (set: ProblemSet) => set.problems.map((p) => progressKey(set.id, p.id));
+
+/** 末端の小問ごとだった旧形式（v1）の記録を、大問ごとに直す。小問がすべて済んだ大問だけを学習済みとする */
+export function migrateProgress(old: Record<string, string>, sets: ProblemSet[]): Record<string, string> {
+  const leaves = (p: Problem): Problem[] => (p.parts?.length ? p.parts.flatMap(leaves) : [p]);
+  const done: Record<string, string> = {};
+  for (const set of sets) for (const p of set.problems) {
+    const dates = leaves(p).map((x) => old[progressKey(set.id, x.id)]);
+    if (dates.every(Boolean)) done[progressKey(set.id, p.id)] = dates.sort().at(-1)!;
+  }
+  return done;
+}
 
 const blockText = (blocks: Block[] = []) =>
   blocks.map((b) => (typeof b === 'string' ? b : `${b.alt} ${b.caption ?? ''}`)).join(' ');
 const problemText = (p: Problem): string =>
-  [p.label, p.topic, p.info, blockText(p.body), ...(p.parts ?? []).map(problemText)].filter(Boolean).join(' ');
+  [p.label, p.topic, p.info, blockText(p.body), p.reference?.title, ...(p.parts ?? []).map(problemText)].filter(Boolean).join(' ');
 
 /** 全角/半角・大小文字・TeX の記号の違いを無視して比べる */
 export const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[$\\{}*]/g, '');
@@ -21,11 +30,13 @@ export interface Filter { query: string; group: string; sub: string; status: Sta
 export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.course ?? 'その他');
 export const subOf = (s: ProblemSet) => (s.category === 'past' ? s.exam : s.kind);
 
-/** まとまった元のPDF（重複なし）。過去問は試験名、演習は資料名で示す */
+/** まとまった元のPDF（重複なし）。過去問は試験名、演習は資料名で示し、問題と解答が別のPDFなら種類も添える */
 export function originalPdfs(sets: ProblemSet[]): SourcePdf[] {
   const files = new Map<string, SourcePdf>();
-  for (const s of sets) for (const { file } of s.sources ?? []) {
-    if (!files.has(file)) files.set(file, { file, label: s.category === 'past' ? s.title : s.course ?? s.title });
+  for (const s of sets) for (const { file, label } of s.sources ?? []) {
+    const name = s.category === 'past' ? s.title : s.course ?? s.title;
+    const separate = new Set(s.sources!.map((x) => x.file)).size > 1;
+    if (!files.has(file)) files.set(file, { file, label: separate ? `${name} ${label}` : name });
   }
   return [...files.values()];
 }
@@ -53,8 +64,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
         const text = normalize(`${head} ${problemText(p)}`);
         if (!words.every((w) => text.includes(w))) return false;
         if (f.status === 'all') return true;
-        const finished = problemKeys(set.id, p).every((k) => done.has(k));
-        return f.status === 'done' ? finished : !finished;
+        return done.has(progressKey(set.id, p.id)) === (f.status === 'done');
       });
       return { set, problems };
     })

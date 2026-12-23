@@ -35,7 +35,7 @@ test('解答は初期状態で隠れ、大問ごとのボタンで小問の分�
   await first.getByRole('button', { name: '解答を見る' }).click();
   await expect(page.locator('.answer')).toHaveCount(1);
   const answer = first.locator('.answer');
-  await expect(answer.locator('.answer-part > h3')).toHaveText(['(1)', '(2)']);
+  await expect(answer.locator('.answer-part h3')).toHaveText(['(1)', '(2)']);
   await expect(answer.locator('[data-answer="q1-2"] h4')).toHaveText(['解答', '途中式', '解説']);
   const [red, green, blue] = (await answer.evaluate((e) => getComputedStyle(e).color)).match(/\d+/g)!.map(Number);
   expect(red).toBeGreaterThan(150);
@@ -51,7 +51,7 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   expect(await page.locator('.katex').count()).toBeGreaterThan(3);
   await expect(page.locator('.katex-error')).toHaveCount(0);
   await expect(page.locator('.illegible')).toContainText('判読不能');
-  const pdf = await page.getByRole('link', { name: /元のPDFを見る/ }).getAttribute('href');
+  const pdf = await page.getByRole('link', { name: /^PDF（/ }).getAttribute('href');
   const res = await request.get(new URL(pdf!, page.url()).href);
   expect(res.headers()['content-type']).toContain('application/pdf');
   await page.goto(`/${EXERCISE}`);
@@ -59,7 +59,7 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
 });
 
 test('まとまった元のPDFを、科目ページと一覧から開ける', async ({ page, request }) => {
-  for (const [path, count] of [['#/s/mathematical-physics', 2], ['#/s/mathematical-physics/exercise', 1]] as const) {
+  for (const [path, count] of [['#/s/mathematical-physics', 4], ['#/s/mathematical-physics/exercise', 1]] as const) {
     await page.goto(`/${path}`);
     const links = page.locator('.group .pdf-links a, .pdf-list a');
     await expect(links).toHaveCount(count);
@@ -77,7 +77,7 @@ test('学習済みの記録が残り、進捗と絞り込みに反映される',
   await problem(page, 'q2').getByRole('checkbox').check();
   await page.reload();
   await expect(problem(page, 'q2').getByRole('checkbox')).toBeChecked();
-  await expect(page.locator('main > .progress .progress-label')).toHaveText('1 / 4 問');
+  await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 問');
   await page.goto('/#/s/linear-algebra/past');
   await page.getByLabel('学習状況').selectOption('done');
   await expect(page.locator('.set-problems li')).toHaveCount(1);
@@ -88,6 +88,32 @@ test('学習済みの記録が残り、進捗と絞り込みに反映される',
   await expect(page.locator('.set-problems li')).toContainText('大問1');
   await page.getByRole('searchbox').fill('存在しない語');
   await expect(page.getByText('条件に合う問題はありません')).toBeVisible();
+});
+
+test('小問ごとだった古い学習記録を、消さずに大問ごとへ引き継ぐ', async ({ page }) => {
+  const id = 'sample-linear-algebra-past';
+  const v1 = JSON.stringify({ version: 1, done: { [`${id}/q1-1`]: '2026-01-01', [`${id}/q1-2`]: '2026-01-02', 'mp1b-q01/none': '2026-01-01' } });
+  await page.goto('/');
+  await page.evaluate((v) => { localStorage.clear(); localStorage.setItem('exam-practice-progress-v1', v); }, v1);
+  await page.goto(`/${PAST}`);
+  await page.reload();
+  await expect(problem(page, 'q1').getByRole('checkbox')).toBeChecked();
+  await expect(problem(page, 'q2').getByRole('checkbox')).not.toBeChecked();
+  expect(await page.evaluate(() => localStorage.getItem('exam-practice-progress-v1'))).toBe(v1);
+  await problem(page, 'q1').getByRole('checkbox').uncheck();
+  await page.reload();
+  await expect(problem(page, 'q1').getByRole('checkbox')).not.toBeChecked();
+});
+
+test('短い小問は横に並び、学習済みのチェックは大問に1つだけある', async ({ page }) => {
+  await page.goto('/#/s/calculus/set/calc2-en02');
+  const top = async (id: string) => (await problem(page, id).boundingBox())!.y;
+  await expect(problem(page, 'q1-1')).toBeVisible();
+  expect(Math.abs(await top('q1-1') - await top('q1-2'))).toBeLessThan(12);
+  await expect(page.getByRole('checkbox')).toHaveCount(await page.locator('.problem').count());
+  await expect(page.locator('.reference .para').first()).toBeHidden();
+  await page.locator('.reference summary').first().click();
+  await expect(page.locator('.reference .para').first()).toBeVisible();
 });
 
 test('公式を単元別に表示し、検索できる', async ({ page }) => {

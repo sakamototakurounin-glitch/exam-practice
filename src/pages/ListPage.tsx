@@ -3,7 +3,7 @@ import { Layout, Progress } from '../components/Layout';
 import { PdfLink } from '../components/RichText';
 import { setsOf } from '../data';
 import type { Category, Subject } from '../data/types';
-import { filterSets, groupOf, originalPdfs, problemKeys, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
+import { filterSets, groupOf, originalPdfs, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
@@ -50,14 +50,16 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           {list.map(({ set, problems }) => {
             const keys = setKeys(set);
             return <div className="set-card" key={set.id}>
-              <a className="set-title" href={href('s', subject.id, 'set', set.id)}>
-                <strong>{set.title}</strong><span>{[category === 'past' && set.course, subOf(set)].filter(Boolean).join(' / ')}</span>
-              </a>
-              <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
+              <div className="set-head">
+                <a className="set-title" href={href('s', subject.id, 'set', set.id)}>
+                  <strong>{set.title}</strong><span>{[category === 'past' && set.course, subOf(set)].filter((x) => x && !set.title.includes(x)).join(' / ')}</span>
+                </a>
+                <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
+              </div>
               <ul className="set-problems">{problems.map((p) => {
-                const finished = problemKeys(set.id, p).every((k) => done.has(k));
+                const finished = done.has(progressKey(set.id, p.id));
                 return <li key={p.id}><a href={`${href('s', subject.id, 'set', set.id)}?p=${encodeURIComponent(p.id)}`}>
-                  <span>{p.label}</span>{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark">学習済み</span>}
+                  <span>{p.label}</span>{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
                 </a></li>;
               })}</ul>
             </div>;

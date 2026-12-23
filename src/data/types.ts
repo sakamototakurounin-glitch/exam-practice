@@ -31,8 +31,8 @@ export interface Problem {
   /** 配点・出題日など、見出しに添える情報 */
   info?: string;
   body: Block[];
-  /** 問題と一緒に常に表示する注記（資料の訂正など。解答の内容は書かない） */
-  remark?: Block[];
+  /** 問題に添えられた定理・基本事項。折りたたんで表示する */
+  reference?: { title: string; body: Block[] };
   answer?: Answer;
   /** 小問。入れ子にできる */
   parts?: Problem[];

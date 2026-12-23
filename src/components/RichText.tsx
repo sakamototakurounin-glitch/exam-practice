@@ -1,5 +1,5 @@
 import katex from 'katex';
-import { Fragment, memo, useLayoutEffect, useRef } from 'react';
+import { Fragment, memo, useLayoutEffect, useRef, type ReactNode } from 'react';
 import type { Block, SourcePdf } from '../data/types';
 import { TEX_MACROS, tokenize, type Token } from '../lib/richtext';
 
@@ -23,10 +23,9 @@ function useFit(enabled: boolean, tex: string) {
       if (state() === seen) return;
       // 文字幅は大きさに正確には比例しないので、毎回等倍に戻して測る（縮めた幅から逆算すると大きさが揺れ続ける）
       el.style.fontSize = '';
-      const max = parent.clientWidth - 1;
       let scale = 1;
-      for (let i = 0; i < 4 && width() > max && scale > MIN_SCALE; i++) {
-        scale = Math.max(MIN_SCALE, Math.min(scale * max / width(), scale - 0.002));
+      for (let i = 0; i < 6 && el.scrollWidth > el.clientWidth && scale > MIN_SCALE; i++) {
+        scale = Math.max(MIN_SCALE, Math.min(scale * el.clientWidth / el.scrollWidth, scale - 0.002));
         el.style.fontSize = `${scale}em`;
       }
       seen = state();
@@ -67,10 +66,12 @@ export const Text = memo(({ src }: { src: string }) => (
   </>
 ));
 
-export const Blocks = ({ blocks }: { blocks: Block[] }) => (
+/** lead は最初の段落の先頭に、行を変えずに置く見出し */
+export const Blocks = ({ blocks, lead }: { blocks: Block[]; lead?: ReactNode }) => (
   <>
+    {typeof blocks[0] !== 'string' && lead}
     {blocks.map((b, i) => typeof b === 'string'
-      ? <div key={i} className="para"><Text src={b} /></div>
+      ? <div key={i} className="para">{i === 0 && lead}<Text src={b} /></div>
       : <figure key={i}>
           <img src={asset('figures', b.figure)} alt={b.alt} loading="lazy" />
           {b.caption && <figcaption>{b.caption}</figcaption>}

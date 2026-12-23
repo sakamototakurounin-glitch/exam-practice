@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
-import { filterSets, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
+import { filterSets, migrateProgress, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
@@ -8,12 +8,12 @@ describe('問題データの読み取り', () => {
   const head = ['---', 'subject: calculus', 'category: exercise', 'session: 2', 'pdf: 問題 | a.pdf | 3', 'answers: supplement', '---'];
   const parse = (...lines: string[]) => parseSet('x', [...head, ...lines].join('\n'));
 
-  it('解答を直前の問題に結び付け、段落・図・注記・固定IDを読む', () => {
-    const set = parse('前文', '', '# 問1 | 分野 | 10点', '一行目', '二行目', '', '![図](f.png "図1")', '@注記', '注',
+  it('解答を直前の問題に結び付け、段落・図・参考・固定IDを読む', () => {
+    const set = parse('前文', '', '# 問1 | 分野 | 10点', '一行目', '二行目', '', '![図](f.png "図1")', '@参考 定理 A', '注',
       '## (1)', '小問', '@解答', '答', '@途中式', '式', '## (2) {#extra}', '次', '# 問2', '最後', '@解説', '説明');
     expect(set).toMatchObject({ id: 'x', session: 2, sources: [{ label: '問題', file: 'a.pdf', page: 3 }], preface: ['前文'] });
     expect(set.problems).toEqual([
-      { id: 'q1', label: '問1', topic: '分野', info: '10点', body: ['一行目\n二行目', { figure: 'f.png', alt: '図', caption: '図1' }], remark: ['注'], parts: [
+      { id: 'q1', label: '問1', topic: '分野', info: '10点', body: ['一行目\n二行目', { figure: 'f.png', alt: '図', caption: '図1' }], reference: { title: '定理 A', body: ['注'] }, parts: [
         { id: 'q1-1', label: '(1)', body: ['小問'], answer: { source: 'supplement', result: ['答'], steps: ['式'] } },
         { id: 'extra', label: '(2)', body: ['次'] },
       ] },
@@ -23,6 +23,7 @@ describe('問題データの読み取り', () => {
 
   it('書き間違いは行番号つきで知らせる', () => {
     expect(() => parse('# 問1', '@回答')).toThrow('x.md 9行目');
+    expect(() => parse('# 問1', '@参考')).toThrow('x.md 9行目');
     expect(() => parse('## (1)')).toThrow('見出しの段');
     expect(() => parseSet('x', '---\nsubjct: calculus\n---')).toThrow('subjct');
   });
@@ -42,8 +43,10 @@ describe('整理と絞り込み', () => {
     const list = [ex('p3', 3), ex('p1', 1), ex('s2', 9, 2)];
     expect(sortSets(list).map((s) => s.id)).toEqual(['s2', 'p1', 'p3']);
     expect(originalPdfs(list)).toEqual([{ file: 'a.pdf', label: '資料' }]);
+    list[0].sources!.push({ label: '解答', file: 'b.pdf' });
+    expect(originalPdfs(list.slice(0, 1))).toEqual([{ file: 'a.pdf', label: '資料 問題' }, { file: 'b.pdf', label: '資料 解答' }]);
   });
-  it('学習チェックの単位は末端の小問', () => expect(setKeys(sets[0])).toEqual(['a/q1-1', 'a/q1-2', 'a/q2']));
+  it('学習チェックの単位は大問', () => expect(setKeys(sets[0])).toEqual(['a/q1', 'a/q2']));
   it('全角・半角の違いを無視して大問を探す', () => {
     const hits = filterSets(sets, { ...all, query: 'abc 重積分' }, new Set());
     expect(hits.map((h) => [h.set.id, h.problems.map((p) => p.id)])).toEqual([['a', ['q1']]]);
@@ -53,11 +56,14 @@ describe('整理と絞り込み', () => {
     expect(filterSets(sets, { ...all, group: '2022年度' }, new Set()).map((h) => h.set.id)).toEqual(['a']);
     expect(filterSets(sets, { ...all, sub: '中間' }, new Set()).map((h) => h.set.id)).toEqual(['b']);
   });
-  it('小問がすべて済んだ大問だけを学習済みとする', () => {
+  it('小問ごとだった記録は、小問がすべて済んだ大問だけを学習済みとして引き継ぐ', () => {
+    expect(migrateProgress({ 'a/q1-1': '2026-01-02', 'a/q1-2': '2026-01-01', 'b/q1-1': '2026-01-01', 'b/q2': '2026-01-03', 'なくなった/q1': '2026-01-01' }, sets))
+      .toEqual({ 'a/q1': '2026-01-02', 'b/q2': '2026-01-03' });
+  });
+  it('学習状況で絞る', () => {
     const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys)).flatMap((h) => h.problems.map((p) => p.id));
-    expect(f(['a/q1-1'], 'done')).toEqual([]);
-    expect(f(['a/q1-1', 'a/q1-2'], 'done')).toEqual(['q1']);
-    expect(f(['a/q1-1', 'a/q1-2'], 'todo')).toEqual(['q2']);
+    expect(f(['a/q1'], 'done')).toEqual(['q1']);
+    expect(f(['a/q1'], 'todo')).toEqual(['q2']);
   });
 });
 

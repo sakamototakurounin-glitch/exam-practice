@@ -1,7 +1,7 @@
 import type { Answer, Block, Problem, ProblemSet, SourcePdf } from '../data/types';
 
 // 問題データ（.md）を ProblemSet に変換する。書き方は README を参照。
-const SECTIONS = { '@解答': 'result', '@途中式': 'steps', '@解説': 'note', '@注記': 'remark' } as const;
+const SECTIONS = { '@解答': 'result', '@途中式': 'steps', '@解説': 'note', '@参考': 'reference' } as const;
 const FIGURE = /^!\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;
 const NUMBER_KEYS = new Set(['session', 'year']);
 const KEYS = new Set(['subject', 'category', 'kind', 'unit', 'exam', 'title', 'course', ...NUMBER_KEYS]);
@@ -46,14 +46,15 @@ export function parseSet(id: string, src: string): ProblemSet {
   const stack: Problem[] = [];
   let preface: Block[] = [];
   let buffer: string[] = [];
-  let section: 'body' | 'result' | 'steps' | 'note' | 'remark' = 'body';
+  let referenceTitle = '';
+  let section: 'body' | 'result' | 'steps' | 'note' | 'reference' = 'body';
   const flush = () => {
     const blocks = toBlocks(buffer);
     buffer = [];
     const p = stack.at(-1);
     if (!p) { preface = blocks; return; }
     if (section === 'body') p.body = blocks;
-    else if (section === 'remark') p.remark = blocks;
+    else if (section === 'reference') p.reference = { title: referenceTitle, body: blocks };
     else p.answer = { ...(p.answer ?? { source }), [section]: blocks };
   };
 
@@ -73,10 +74,13 @@ export function parseSet(id: string, src: string): ProblemSet {
       stack.push(p);
       section = 'body';
     } else if (line.startsWith('@')) {
-      const next = SECTIONS[line.trim() as keyof typeof SECTIONS] ?? fail(i + 1, `知らない印 ${line}`);
+      const [mark, ...title] = line.trim().split(' ');
+      const next = SECTIONS[mark as keyof typeof SECTIONS] ?? fail(i + 1, `知らない印 ${line}`);
+      if ((next === 'reference') !== title.length > 0) fail(i + 1, '見出しを付けるのは @参考 だけ（必須）');
       if (!stack.length) fail(i + 1, '問題の見出しより前に解答がある');
       flush();
       section = next;
+      if (next === 'reference') referenceTitle = title.join(' ');
     } else buffer.push(line);
   });
   flush();

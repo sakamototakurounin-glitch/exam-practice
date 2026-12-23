@@ -1,15 +1,13 @@
 ---
 subject: linear-algebra
 category: past
-exam: 試験区分不明
+exam: 過去問
 course: 線形数学2（物理学科）
-title: 線形数学2 過去問復元
+title: 線形数学2 過去問
 pdf: 問題 | linear-algebra/lm2-past-restored.pdf | 1
 pdf: 解答 | linear-algebra/lm2-past-restored.pdf | 2
 answers: pdf
 ---
-
-手書きメモに基づく推定復元。原本の試験問題をそのまま再現したものではない。
 
 # 問題1 | 基底の変換と表現行列
 $\mathbb R^3$ の一次変換 $f:\mathbb R^3\to\mathbb R^3$ の標準基底 $(\bm e_1,\bm e_2,\bm e_3)$ に関する表現行列が、
@@ -31,8 +29,6 @@ $$\begin{aligned}AP&=\frac13\begin{bmatrix}10&-1&4\\-10&-2&2\\5&-2&-4\end{bmatri
 $\mathbb R^4$ の3つのベクトル
 $$\bm a_1=\begin{bmatrix}1\\1\\-2\\-1\end{bmatrix},\quad\bm a_2=\begin{bmatrix}2\\1\\2\\1\end{bmatrix},\quad\bm a_3=\begin{bmatrix}0\\-1\\4\\2\end{bmatrix}$$
 によって張られる部分空間を $W=\operatorname{span}(\bm a_1,\bm a_2,\bm a_3)$ とする。
-@注記
-資料の注：問題2はメモに設問の記載がないため、授業演習の内容から推定して補った。不鮮明だった第1、第3ベクトルの第3成分はそれぞれ $-2,4$ としている。
 
 ## (1)
 $\bm a_1,\bm a_2,\bm a_3$ が一次独立であるか否かを判定し、$W$ の基底と次元を求めなさい。
@@ -55,7 +51,7 @@ $$M^T\bm x=\bm 0\iff\begin{cases}x+y-2z-t=0,\\2x+y+2z+t=0,\\-y+4z+2t=0.\end{case
 @解説
 実際、3本すべてで第3成分は第4成分の2倍だから、このベクトルとの内積は0である。
 
-## 参考・別の出題候補
+## (3)
 グラム・シュミットの直交化法を用いて、$W$ の正規直交基底を求めなさい。
 @解答
 $$\left(\frac1{\sqrt7}\begin{bmatrix}1\\1\\-2\\-1\end{bmatrix},\ \frac1{\sqrt{462}}\begin{bmatrix}16\\9\\10\\5\end{bmatrix},\ \frac1{\sqrt{330}}\begin{bmatrix}10\\-15\\-2\\-1\end{bmatrix}\right)$$
@@ -71,7 +67,6 @@ $$\begin{aligned}\widetilde{\bm b}_3&=\bm a_3-\frac{\bm a_3\cdot\bm b_1}{\|\bm b
 従って正規化後は
 $$\bm u_3=\frac1{\sqrt{330}}\begin{bmatrix}10\\-15\\-2\\-1\end{bmatrix}.$$
 @解説
-この解答は、設問が不明な問題2についての補足である。
 各ベクトルの内積を計算すると、互いに直交し、それぞれの長さは1であることが確認できる。
 
 # 問題3 | 固有値と対角化

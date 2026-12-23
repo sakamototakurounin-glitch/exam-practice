@@ -15,10 +15,11 @@ export function SetPage({ subject, set, target }: { subject: Subject; set: Probl
   return (
     <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[set.category], to: href('s', subject.id, set.category) }, { label: set.title }]}>
       <h1>{set.title}</h1>
-      <p className="set-meta">{setSubtitle(set)}</p>
-      <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
-      {!!set.sources?.length && <p className="pdf-links">{set.sources.map((s) =>
-        <PdfLink key={s.file + s.label} source={s} />)}</p>}
+      <div className="set-meta">
+        <span>{setSubtitle(set)}</span>
+        <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
+        {set.sources?.map((s) => <PdfLink key={s.file + s.label} source={s} text={`PDF（${s.label}）`} />)}
+      </div>
       {set.preface && <div className="preface"><Blocks blocks={set.preface} /></div>}
       <ProblemList key={set.id} setId={set.id} problems={set.problems} />
     </Layout>
