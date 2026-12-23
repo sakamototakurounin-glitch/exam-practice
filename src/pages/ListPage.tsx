@@ -45,7 +45,7 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           <label>学習状況<select value={f.status} onChange={(e) => update({ status: e.target.value as Status })}><option value="all">すべて</option><option value="todo">未学習あり</option><option value="done">学習済み</option></select></label>
         </form>
         <p className="result-count" role="status">
-          大問 {hits.reduce((n, h) => n + h.problems.length, 0)} 件
+          {filtered ? '該当' : '全'} {hits.reduce((n, h) => n + h.problems.length, 0)} 題
           {filtered && <button type="button" className="text-button" onClick={() => update(EMPTY)}>条件を消す</button>}
         </p>
         {hits.length === 0 && <p className="empty">条件に合う問題はありません。</p>}

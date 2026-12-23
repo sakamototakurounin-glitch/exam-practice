@@ -38,5 +38,5 @@ export const Progress = ({ done, total }: { done: number; total: number }) => to
   ? <p className="progress-label">問題は未登録です</p>
   : <div className="progress">
       <progress value={done} max={total} aria-label="学習の進み具合" />
-      <span className="progress-label">{done} / {total} 問</span>
+      <span className="progress-label">{done} / {total} 題</span>
     </div>;

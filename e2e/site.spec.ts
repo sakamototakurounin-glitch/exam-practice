@@ -139,7 +139,7 @@ test('学習済みの記録が残り、進捗と絞り込みに反映される',
   await problem(page, 'q2').getByRole('checkbox').check();
   await page.reload();
   await expect(problem(page, 'q2').getByRole('checkbox')).toBeChecked();
-  await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 問');
+  await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 題');
   await page.goto('/#/s/linear-algebra/past');
   await page.getByLabel('学習状況').selectOption('done');
   await expect(page.locator('.set-problems li')).toHaveCount(1);
