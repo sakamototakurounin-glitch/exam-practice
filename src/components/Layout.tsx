@@ -19,7 +19,7 @@ export type Crumb = { label: string; to?: string };
 export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: ReactNode }) => (
   <>
     <header className="site-head">
-      <a className="brand" href={href()}>有料級期末対策サイト</a>
+      <a className="brand" href={href()}>試験対策ノート</a>
       <ThemeButton />
     </header>
     <main>
