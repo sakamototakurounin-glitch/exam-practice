@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 11
 answers: pdf
 ---
 
-# 問1 | 極座標の基底
+# 大問1 | 極座標の基底
 2次元極座標の正規直交基底 $\eh_r,\eh_\theta$ を、直角座標の正規直交基底 $\ih,\jh$ で表せ。座標の微分を用いる方法と幾何学的な方法の両方で導け。
 @解答
 $$\eh_r=\cos\theta\,\ih+\sin\theta\,\jh,\ \eh_\theta=-\sin\theta\,\ih+\cos\theta\,\jh$$
@@ -22,7 +22,7 @@ $$\partial_r\bm r=(\cos\theta,\sin\theta),\quad\partial_\theta\bm r=r(-\sin\thet
 @解説
 幾何学的にも、半径方向の $\eh_r$ を反時計回りに90度回すと $\eh_\theta$ になる。
 
-# 問2 | 極座標の速度・加速度
+# 大問2 | 極座標の速度・加速度
 平面上を運動する質点の速度 $\bm v$ と加速度 $\bm a$ を極座標 $(r,\theta)$ で求める。$\bm v=v_r\eh_r+v_\theta\eh_\theta$、$\bm a=a_r\eh_r+a_\theta\eh_\theta$ とおくとき、$v_r,v_\theta,a_r,a_\theta$ を求めよ。
 @解答
 $$\begin{aligned}v_r&=\dot r,&v_\theta&=r\dot\theta,\\a_r&=\ddot r-r\dot\theta^2,&a_\theta&=r\ddot\theta+2\dot r\dot\theta\end{aligned}$$
@@ -32,14 +32,14 @@ $$\bm v=\frac{\dd}{\dd t}(r\eh_r)=\dot r\eh_r+r\dot\theta\eh_\theta.$$
 さらに微分すると
 $$\bm a=(\ddot r-r\dot\theta^2)\eh_r+(r\ddot\theta+2\dot r\dot\theta)\eh_\theta.$$
 
-# 問3 | 等速円運動
+# 大問3 | 等速円運動
 質点が $\bm r(t)=R(\cos\omega t\,\ih+\sin\omega t\,\jh)$ で運動する。$\omega>0$ は定数とする。$v_r,v_\theta,a_r,a_\theta$ を求めよ。
 @解答
 $$v_r=0,\quad v_\theta=R\omega,\quad a_r=-R\omega^2,\quad a_\theta=0$$
 @途中式
 円運動では $r=R,\ \theta=\omega t$、$\dot r=\ddot r=\ddot\theta=0$。
 
-# 問4 | 中心力と角運動量
+# 大問4 | 中心力と角運動量
 平面極座標 $(r,\theta)$ で、質点に働く力が中心力 $\bm F=f(r)\eh_r$ のとき、
 
 ## (i)

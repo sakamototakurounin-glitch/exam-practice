@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 13-14
 answers: pdf
 ---
 
-# 問1 | ヤコビアン
+# 大問1 | ヤコビアン
 平面極座標と3次元球座標のヤコビアン
 $$\frac{\partial(x,y)}{\partial(r,\theta)},\qquad\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}$$
 をそれぞれ定義の行列式から計算せよ。
@@ -23,7 +23,7 @@ $$\frac{\partial(x,y)}{\partial(r,\theta)}=\begin{vmatrix}\cos\theta&-r\sin\thet
 球座標では $x=r\sin\theta\cos\varphi$、$y=r\sin\theta\sin\varphi$、$z=r\cos\theta$ だから
 $$\begin{aligned}&\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}\\&=\begin{vmatrix}\sin\theta\cos\varphi&r\cos\theta\cos\varphi&-r\sin\theta\sin\varphi\\\sin\theta\sin\varphi&r\cos\theta\sin\varphi&r\sin\theta\cos\varphi\\\cos\theta&-r\sin\theta&0\end{vmatrix}\\&=r^2\sin\theta\end{aligned}$$
 
-# 問2 | 極座標での積分
+# 大問2 | 極座標での積分
 原点を中心とする半径 $R$ の円板 $D$ において、$\displaystyle\iint_De^{-a(x^2+y^2)}\,\dd x\,\dd y$ を求めよ。
 @解答
 $$\frac\pi a\left(1-e^{-aR^2}\right)\quad(a\ne0)$$
@@ -33,7 +33,7 @@ $$\begin{aligned}&\iint_De^{-a(x^2+y^2)}\,\dd x\,\dd y\\&=\int_0^{2\pi}\int_0^Rr
 @解説
 $a=0$ では $\pi R^2$（同じ式の極限）。
 
-# 問3 | 球の体積
+# 大問3 | 球の体積
 半径 $R$ の球の体積を、直交座標の三重積分と球座標の三重積分の両方で求めよ。
 @解答
 $\displaystyle\frac{4\pi R^3}3$（両方とも同じ）
@@ -43,7 +43,7 @@ $$\begin{aligned}&V=\iiint_{x^2+y^2+z^2\le R^2}\dd x\,\dd y\,\dd z\\&=\int_{-R}^
 球座標でも
 $$V=\int_0^R\int_0^\pi\int_0^{2\pi}r^2\sin\theta\,\dd\varphi\,\dd\theta\,\dd r=\frac{4\pi R^3}3$$
 
-# 問4 | 球の表面積
+# 大問4 | 球の表面積
 半径 $R$ の球の表面積を球座標で求めよ。
 @解答
 $4\pi R^2$
@@ -51,7 +51,7 @@ $4\pi R^2$
 球面 $r=R$ で $\dd S=R^2\sin\theta\,\dd\theta\,\dd\varphi$。よって
 $$S=\int_0^{2\pi}\int_0^\pi R^2\sin\theta\,\dd\theta\,\dd\varphi=4\pi R^2$$
 
-# 問5 | 電場の流束
+# 大問5 | 電場の流束
 電場 $\displaystyle\bm E(\bm r)=\frac{q\bm r}{4\pi\varepsilon_0r^3}$ に対して、原点中心・半径 $R$ の球面 $S$ を通る流束 $\displaystyle\iint_S\bm E\cdot\dd\bm S$ を計算せよ。$\dd\bm S=\bm n\,\dd S$、$\bm n$ は外向き単位法線とする。
 @解答
 $\displaystyle\frac q{\varepsilon_0}$
@@ -59,7 +59,7 @@ $\displaystyle\frac q{\varepsilon_0}$
 球面では $\bm n=\bm r/R$、$\displaystyle\bm E\cdot\bm n=\frac q{4\pi\varepsilon_0R^2}$ が一定なので
 $$\iint_S\bm E\cdot\bm n\,\dd S=\frac q{4\pi\varepsilon_0R^2}(4\pi R^2)=\frac q{\varepsilon_0}$$
 
-# 問6 | 慣性モーメント
+# 大問6 | 慣性モーメント
 次の物体の $z$ 軸まわりの慣性モーメント $I_z$ を求めよ。
 
 ## (i)
@@ -86,7 +86,7 @@ $$I_z=\frac25Ma^2,\quad M=\frac43\pi\rho a^3$$
 球（体積密度 $\rho$）：球座標では軸からの距離が $r\sin\theta$ なので
 $$\begin{aligned}&I_z=\rho\int_0^a\int_0^\pi\int_0^{2\pi}r^4\sin^3\theta\,\dd\varphi\,\dd\theta\,\dd r\\&=\frac{8\pi\rho a^5}{15}=\frac25Ma^2\end{aligned}$$
 
-# 問7 | 球の重力ポテンシャル
+# 大問7 | 球の重力ポテンシャル
 密度 $\rho(\bm r)$ の物体と質量 $m$ の質点との万有引力のポテンシャルは
 $$U(\bm R)=-Gm\iiint_V\frac{\rho(\bm r)}{|\bm R-\bm r|}\,\dd V$$
 で与えられる。一様密度 $\rho$、半径 $a$ の球についてこの積分を実行し、球の中心から距離 $R$ にある質点のポテンシャル $U(R)$ を求めよ。球対称性から質点を $z$ 軸上の点 $(0,0,R)$ に置いてよい。

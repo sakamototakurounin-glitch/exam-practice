@@ -25,7 +25,7 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   // 一覧には大問を並べず、検索したときだけ該当する大問へ直接移動できる
   await expect(page.locator('.set-problems')).toHaveCount(0);
   await page.getByRole('searchbox').fill('大問3');
-  await page.getByRole('link', { name: /^大問3/ }).click();
+  await page.locator('.group', { hasText: '2000年度' }).getByRole('link', { name: /^大問3/ }).click();
   await expect(problem(page, 'q3')).toBeInViewport();
 });
 

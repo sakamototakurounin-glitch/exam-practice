@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 14-15
 answers: pdf
 ---
 
-# 問1 | 線積分
+# 大問1 | 線積分
 始点 $(0,0)$、終点 $(1,1)$ を結ぶ3つの経路 $C_1,C_2,C_3$ に沿って
 $$I=\int_C(x\,\dd x+x\,\dd y)$$
 を求めよ。$C_1:(0,0)\to(1,0)\to(1,1)$、$C_2$：2点を結ぶ直線、$C_3:(0,0)\to(0,1)\to(1,1)$ とする。
@@ -29,7 +29,7 @@ $$I_3=0+\int_0^1x\,\dd x=\frac12$$
 @解説
 同じ始点と終点でも一般には線積分が経路によって異なる。
 
-# 問2 | 線積分
+# 大問2 | 線積分
 曲線 $C$ が $\bm r(t)=(t,t^2+1)$（$0\le t\le1$）で表されるとき、線積分
 $$\int_C\left[2(x^2-y)\,\dd x+(y^2+x)\,\dd y\right]$$
 を計算せよ。
@@ -39,7 +39,7 @@ $1$
 $x=t,\ y=t^2+1$ から $\dd x=\dd t,\ \dd y=2t\,\dd t$。
 $$\begin{aligned}I&=\int_0^1\{2[t^2-(t^2+1)]+[(t^2+1)^2+t]2t\}\,\dd t\\&=\int_0^1(2t^5+4t^3+2t^2+2t-2)\,\dd t=1\end{aligned}$$
 
-# 問3 | 弧長による線積分
+# 大問3 | 弧長による線積分
 $\bm r(t)=(\cos t,\sin t)$（$0\le t\le\pi/2$）で表される4分円 $C$ に沿って $\displaystyle\int_Cxy^3\,\dd s$ を計算せよ。
 @解答
 $\displaystyle\frac14$
@@ -47,7 +47,7 @@ $\displaystyle\frac14$
 $x=\cos t,\ y=\sin t$、速さは $\sqrt{\sin^2t+\cos^2t}=1$ なので $\dd s=\dd t$。
 $$\int_Cxy^3\,\dd s=\int_0^{\pi/2}\cos t\sin^3t\,\dd t=\left[\frac{\sin^4t}4\right]_0^{\pi/2}=\frac14$$
 
-# 問4 | 面積分
+# 大問4 | 面積分
 平面 $2x+2y+z=2$ が3つの座標軸と交わる点を結ぶ三角形を $S$ とする。$\phi(x,y,z)=4x+2y+z$ について $\displaystyle\iint_S\phi\,\dd S$ を求めよ。
 @解答
 $4$
@@ -57,7 +57,7 @@ $$\sqrt{1+z_x^2+z_y^2}=3,\quad\phi(x,y,2-2x-2y)=2x+2.$$
 したがって
 $$\iint_S\phi\,\dd S=3\int_0^1\int_0^{1-x}(2x+2)\,\dd y\,\dd x=4$$
 
-# 問5 | 弧長による線積分
+# 大問5 | 弧長による線積分
 曲線 $C:y=2\sqrt x$ に沿って、$x=0$ から $x=3$ まで $\displaystyle\int_Cy\,\dd s$ を求めよ。
 @解答
 $\displaystyle\frac{28}3$
@@ -67,7 +67,7 @@ $$\begin{aligned}\int_Cy\,\dd s&=\int_0^32\sqrt x\sqrt{1+\frac1x}\,\dd x=2\int_0
 @解説
 $x=0$ は広義積分として極限をとればよく、変形後の被積分関数は連続である。
 
-# 問6 | 3次元の線積分
+# 大問6 | 3次元の線積分
 ベクトル場
 $$\bm A=(x^2-yz)\ih+(y+xz)\jh+(1-xyz^2)\kh$$
 について、始点 $(0,0,0)$ から終点 $(1,1,1)$ まで、次の3経路に沿う線積分 $\displaystyle\int_C\bm A\cdot\dd\bm r$ を計算せよ。
@@ -96,7 +96,7 @@ $\displaystyle\frac{49}{30}$
 $\bm r(t)=(t,t,t)$ とおくと $\dd\bm r=(1,1,1)\,\dd t$ だから
 $$I_3=\int_0^1(-t^4+t^2+t+1)\,\dd t=\frac{49}{30}$$
 
-# 問7 | 面積分
+# 大問7 | 面積分
 平面 $2x+2y+z=4$ が座標軸と交わる点を $A,B,C$ とし、これらを結ぶ三角形を $S$ とする。
 
 ## (i)
@@ -119,7 +119,7 @@ $$\begin{aligned}\iint_S\bm A\cdot\bm n\,\dd S&=\int_0^2\int_0^{2-x}(2z+2x+y)\,\
 @解説
 下向きに選ぶなら答えは $-28/3$。問題文に向きの指定がないため、向きを明記する。
 
-# 問8 | 曲面積
+# 大問8 | 曲面積
 $z=2-x^2-y^2$ の $z>0$ の部分を $S$ とするとき、$\displaystyle\iint_S\dd S$ を求めよ。
 @解答
 $\displaystyle\frac{13\pi}3$

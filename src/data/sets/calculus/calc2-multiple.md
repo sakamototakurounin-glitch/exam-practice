@@ -31,7 +31,7 @@ $$\begin{aligned}|R(\Delta,f)-C|&\le\sum_{i=1}^n\sum_{j=1}^m2\|\Delta\|\Delta x_
 よって $\displaystyle\lim_{\|\Delta\|\to0}|R(\Delta,f)-C|=0$ なので，
 $$\iint_J(x+y)\,\dd x\,\dd y=\lim_{\|\Delta\|\to0}R(\Delta,f)=C=1.$$
 
-# 問10 | 累次積分 | 11/25 出題 {#q10}
+# 大問10 | 累次積分 | 11/25 出題 {#q10}
 次の各関数に対して，$J$ 上の重積分を累次積分に置き換えることで値を求めよ。
 
 ## (1)
@@ -48,7 +48,7 @@ $0$
 @途中式
 $$\begin{aligned}\iiint_Jxy^2z^3\,\dd x\,\dd y\,\dd z&=\int_{-1}^1\left(\int_0^2\left(\int_1^2xy^2z^3\,\dd x\right)\dd y\right)\dd z\\&=\int_0^2\left(\int_1^2\left(\int_{-1}^1xy^2z^3\,\dd z\right)\dd x\right)\dd y\\&=\int_0^2\left(\int_1^20\,\dd x\right)\dd y=0\end{aligned}$$
 
-# 問11 | 横線領域 | 12/2 出題 {#q11}
+# 大問11 | 横線領域 | 12/2 出題 {#q11}
 $xy$ 平面上の集合 $D$ を
 $$D=\{(x,y)\mid x^2+y^2\le1\quad\text{かつ}\quad y^2\ge1-x\}$$
 で定める。次の問いに答えよ。
@@ -68,7 +68,7 @@ $\dfrac2{15}$
 (1) より，
 $$\begin{aligned}\iint_Dx\,\dd x\,\dd y&=\int_{-1}^1\left(\int_{1-y^2}^{\sqrt{1-y^2}}x\,\dd x\right)\dd y\\&=\int_{-1}^1\left[\tfrac12x^2\right]_{1-y^2}^{\sqrt{1-y^2}}\dd y=\frac12\int_{-1}^1(y^2-y^4)\,\dd y\\&=\int_0^1(y^2-y^4)\,\dd y=\left[\tfrac13y^3-\tfrac15y^5\right]_0^1=\frac2{15}\end{aligned}$$
 
-# 問12 | 変数変換 | 12/9 出題 {#q12}
+# 大問12 | 変数変換 | 12/9 出題 {#q12}
 重積分
 $$\begin{gathered}\iint_A(2x-y)e^{x+y}\,\dd x\,\dd y,\\A=\{(x,y)\mid1\le x-2y\le3,\ 0\le x+y\le3\}\end{gathered}$$
 を求めたい。
@@ -96,7 +96,7 @@ $\dfrac23(4e^3-1)$
 $2x-y=u+v,\ x+y=v$ なので，
 $$\begin{aligned}\iint_A(2x-y)e^{x+y}\,\dd x\,\dd y&=\frac13\int_0^3\left(\int_1^3(u+v)e^v\,\dd u\right)\dd v\\&=\frac13\int_0^3(4+2v)e^v\,\dd v\\&=\frac23\left[(v+1)e^v\right]_0^3=\frac23(4e^3-1)\end{aligned}$$
 
-# 問13 | 広義積分 | 12/16 出題 {#q13}
+# 大問13 | 広義積分 | 12/16 出題 {#q13}
 次の広義積分の値を求めよ。
 
 ## (1)

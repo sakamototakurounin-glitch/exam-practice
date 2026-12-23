@@ -10,7 +10,7 @@ pdf: 解答 | calculus/calc2-exercises-answers.pdf | 1
 answers: pdf
 ---
 
-# 問1 | 正項級数の収束判定 | 9/16 出題 {#q1}
+# 大問1 | 正項級数の収束判定 | 9/16 出題 {#q1}
 正項級数
 $$\sum_{n=1}^\infty\left(\frac n{n+1}\right)^{n^2}$$
 が収束するかどうかを root test を用いて判定せよ。
@@ -20,7 +20,7 @@ $$\sum_{n=1}^\infty\left(\frac n{n+1}\right)^{n^2}$$
 $$\begin{aligned}0\le\lim_{n\to\infty}\sqrt[n]{\left(\frac n{n+1}\right)^{n^2}}&=\lim_{n\to\infty}\left(\frac n{n+1}\right)^n\\&=\lim_{n\to\infty}\left(\frac1{1+\frac1n}\right)^n=\frac1e<1.\end{aligned}$$
 したがって，root test より与えられた級数は収束する。
 
-# 問2 | 一様収束と M-test | 9/30 出題 {#q2}
+# 大問2 | 一様収束と M-test | 9/30 出題 {#q2}
 関数項級数 $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n(n+1)}\sin nx$ が一様収束することを示すために M-test を用いたい。
 
 ## (1)
@@ -44,7 +44,7 @@ $$\therefore\quad\sum_{n=1}^\infty M_n=\lim_{N\to\infty}\left(1-\frac1{N+1}\righ
 @解説
 $M_n$ の取り方は一意でない。例えば $M_n=1/n^2$ ととれば，$\displaystyle\sum_{n=1}^\infty M_n=\zeta(2)=\frac{\pi^2}6$ となる。
 
-# 問3 | 収束半径 | 10/7 出題 {#q3}
+# 大問3 | 収束半径 | 10/7 出題 {#q3}
 次の級数の収束半径 $R$ を求めよ。
 
 ## (1)

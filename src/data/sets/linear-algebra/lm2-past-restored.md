@@ -10,7 +10,7 @@ pdf: 解答 | linear-algebra/lm2-past-restored.pdf | 2-4
 answers: pdf
 ---
 
-# 問題1 | 基底の変換と表現行列
+# 大問1 | 基底の変換と表現行列
 $\mathbb R^3$ の一次変換 $f:\mathbb R^3\to\mathbb R^3$ の標準基底 $(\bm e_1,\bm e_2,\bm e_3)$ に関する表現行列が、
 $$A=\begin{bmatrix}3&-2&0\\-2&2&-2\\0&-2&1\end{bmatrix}$$
 であるとする。次の順序付き基底
@@ -26,7 +26,7 @@ $$P^{-1}=P^T=\frac13\begin{bmatrix}2&-2&1\\1&2&2\\2&1&-2\end{bmatrix}.$$
 旧基底での座標は $[\bm x]_{\text{old}}=P[\bm x]_{\text{new}}$ であるため、新基底での表現行列は $B=P^{-1}AP$ となる。ここで、
 $$\begin{aligned}AP&=\frac13\begin{bmatrix}10&-1&4\\-10&-2&2\\5&-2&-4\end{bmatrix}\\&=P\begin{bmatrix}5&0&0\\0&-1&0\\0&0&2\end{bmatrix}.\end{aligned}$$
 
-# 問題2 | 部分空間の基底と直交補空間
+# 大問2 | 部分空間の基底と直交補空間
 $\mathbb R^4$ の3つのベクトル
 $$\bm a_1=\begin{bmatrix}1\\1\\-2\\-1\end{bmatrix},\quad\bm a_2=\begin{bmatrix}2\\1\\2\\1\end{bmatrix},\quad\bm a_3=\begin{bmatrix}0\\-1\\4\\2\end{bmatrix}$$
 によって張られる部分空間を $W=\operatorname{span}(\bm a_1,\bm a_2,\bm a_3)$ とする。
@@ -70,7 +70,7 @@ $$\bm u_3=\frac1{\sqrt{330}}\begin{bmatrix}10\\-15\\-2\\-1\end{bmatrix}.$$
 @解説
 各ベクトルの内積を計算すると、互いに直交し、それぞれの長さは1であることが確認できる。
 
-# 問題3 | 固有値と対角化
+# 大問3 | 固有値と対角化
 次の実対称行列 $C$ について、以下の各問に答えなさい。
 $$C=\begin{bmatrix}2&1&-1\\1&2&-1\\-1&-1&2\end{bmatrix}.$$
 

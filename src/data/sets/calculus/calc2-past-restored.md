@@ -10,7 +10,7 @@ pdf: 解答 | calculus/calc2-past-restored.pdf | 3-6
 answers: pdf
 ---
 
-# 問1 | 収束半径
+# 大問1 | 収束半径
 次のべき級数の収束半径 $R$ をそれぞれ求めよ。
 @途中式
 各級数の $x^n$ の係数を $a_n$ とする。$r=\lim_{n\to\infty}|a_{n+1}/a_n|$ とすれば，$r>0$ のとき収束半径は $R=1/r$，$r=0$ のときは $R=\infty$ である。
@@ -36,7 +36,7 @@ $R=5$
 @途中式
 $$r=\lim_{n\to\infty}\frac{3^n+5^n}{3^{n+1}+5^{n+1}}=\lim_{n\to\infty}\frac{(3/5)^n+1}{3(3/5)^n+5}=\frac15$$
 
-# 問2 | 級数の収束判定
+# 大問2 | 級数の収束判定
 次の級数が収束するか発散するかを判定せよ。
 
 ## (1)
@@ -55,7 +55,7 @@ $$\sum_{n=0}^{\infty}\frac{(2n)!}{2^n(n!)^2}$$
 $a_n=(2n)!/[2^n(n!)^2]$ とおく。ratio test より，
 $$\begin{aligned}\lim_{n\to\infty}\frac{a_{n+1}}{a_n}&=\lim_{n\to\infty}\frac{(2n+2)(2n+1)}{2(n+1)^2}\\&=\lim_{n\to\infty}\frac{2n+1}{n+1}=2>1.\end{aligned}$$
 
-# 問3 | 偏微分
+# 大問3 | 偏微分
 次の各関数について，1階偏導関数 $f_x(x,y),\ f_y(x,y)$ を求めよ。
 
 ## (1)
@@ -71,7 +71,7 @@ $$\begin{aligned}f_x(x,y)&=-\frac{2xy}{(x^2+y)^2},\\f_y(x,y)&=\frac{x^2}{(x^2+y)
 商の微分法より，
 $$f_y(x,y)=\frac{(x^2+y)-y}{(x^2+y)^2}=\frac{x^2}{(x^2+y)^2}.$$
 
-# 問4 | 極値と鞍点
+# 大問4 | 極値と鞍点
 関数
 $$f(x,y)=x^4-4xy+\frac12y^2$$
 について，次の問いに答えよ。
@@ -111,7 +111,7 @@ $$\begin{aligned}f(2,8)&=16-64+32=-16,\\f(-2,-8)&=16-64+32=-16.\end{aligned}$$
 @解説
 $f(x,y)=(x^2-4)^2+\frac12(y-4x)^2-16$ なので，この極小値は最小値でもある。
 
-# 問5 | 重積分
+# 大問5 | 重積分
 以下の重積分の値を求めよ。
 
 ## (1)
@@ -134,7 +134,7 @@ $$A=\{(x,y)\mid0\le y\le1,\ y^2\le x\le y\}$$
 と表せる。したがって，
 $$\begin{aligned}&\iint_A\frac1{1+y^2}\,\dd x\,\dd y\\&=\int_0^1\left(\int_{y^2}^y\frac1{1+y^2}\,\dd x\right)\dd y\\&=\int_0^1\frac{y-y^2}{1+y^2}\,\dd y\\&=\int_0^1\left(\frac y{1+y^2}-1+\frac1{1+y^2}\right)\dd y\\&=\left[\frac12\log(1+y^2)-y+\arctan y\right]_0^1\\&=\frac12\log2-1+\frac\pi4.\end{aligned}$$
 
-# 問6 | 広義重積分
+# 大問6 | 広義重積分
 $$I=\iint_D\frac{e^{-\sqrt{x^2+y^2}}}{\sqrt{x^2+y^2}}\,\dd x\,\dd y,$$
 $$D=\{(x,y)\mid x^2+y^2\ge1,\ y\ge0\}$$
 を求めたい。次の問いに答えよ。
@@ -164,7 +164,7 @@ $I=\dfrac\pi e$
 $\sqrt{x^2+y^2}=r$，$\dd x\dd y=|J|\dd r\dd\theta=r\dd r\dd\theta$。したがって，
 $$\begin{aligned}I&=\iint_{D'}\frac{e^{-r}}r\,r\,\dd r\,\dd\theta\\&=\int_0^\pi\left(\int_1^\infty e^{-r}\,\dd r\right)\dd\theta\\&=\int_0^\pi\left[-e^{-r}\right]_1^\infty\dd\theta=\int_0^\pi\frac1e\,\dd\theta=\frac\pi e.\end{aligned}$$
 
-# 問7 | 積分と微分の順序交換
+# 大問7 | 積分と微分の順序交換
 次の広義積分
 $$I=\int_0^\infty\frac{\log(1+x^2)}{1+x^2}\,\dd x$$
 の値を求めたい。そのために，補助関数

@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 19
 answers: pdf
 ---
 
-# 問1 | ガウスの定理
+# 大問1 | ガウスの定理
 球面 $S:x^2+y^2+z^2=R^2$（$R>0$）と内部 $V$ を考える。$\bm A=\bm r=x\ih+y\jh+z\kh$ とし、
 $$\iint_S\bm A\cdot\bm n\,\dd S=\iiint_V\nabla\cdot\bm A\,\dd V$$
 を確かめよ（$\bm n$ は外向き）。
@@ -24,7 +24,7 @@ $$\iint_S\bm A\cdot\bm n\,\dd S=R(4\pi R^2)=4\pi R^3.$$
 $$\iiint_V\nabla\cdot\bm A\,\dd V=3\cdot\frac{4\pi R^3}3=4\pi R^3.$$
 よって一致する。
 
-# 問2 | ストークスの定理
+# 大問2 | ストークスの定理
 ベクトル場 $\bm A=(-zy,zx,0)$ とし、放物面 $z=x^2+y^2$ の $z<R^2$ の部分を曲面 $S$ とする。$\bm n$ を $S$ 上の単位法線として
 $$Q=\iint_S(\nabla\times\bm A)\cdot\bm n\,\dd S$$
 を次の2つの方法で求めよ。法線の向きは選んだものを明記し、両方法で一致させよ。

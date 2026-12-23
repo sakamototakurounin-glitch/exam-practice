@@ -12,7 +12,7 @@ answers: pdf
 
 試験時間：60分
 
-# 1 | 発散・回転・ラプラシアン
+# 大問1 | 発散・回転・ラプラシアン
 3次元ベクトル場 $\bm A$ の発散と回転とラプラシアンを計算せよ。
 $$\bm A=(xyz,\ x^2+y^2,\ x^2y^2+z)$$
 @解答
@@ -25,7 +25,7 @@ $$\nabla\times\bm A=\left(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\p
 ラプラシアンは各成分について $x,y,z$ の2階偏微分を足す。
 $$\nabla^2\bm A=\bigl(\nabla^2(xyz),\ \nabla^2(x^2+y^2),\ \nabla^2(x^2y^2+z)\bigr)$$
 
-# 2 | 球面の面積分
+# 大問2 | 球面の面積分
 3次元ベクトル場 $\bm A$ について、次の球面 $S$ 上での面積分を求めよ。
 $$\begin{gathered}\bm A=x^3\bm i+y^3\bm j+z^3\bm k,\\S:\ x^2+y^2+z^2=R^2\ (R>0)\\\iint_S\bm A\cdot\bm n\,\dd S\end{gathered}$$
 ここで、$\bm n$ は閉曲面 $S$ の外向き単位法線ベクトルである。
@@ -36,7 +36,7 @@ $\dfrac{12\pi R^5}5$
 $$\nabla\cdot\bm A=3x^2+3y^2+3z^2=3r^2$$
 $$\begin{aligned}\iint_S\bm A\cdot\bm n\,\dd S&=\iiint_V3r^2\,\dd V\\&=3\int_0^{2\pi}\int_0^\pi\int_0^Rr^4\sin\theta\,\dd r\,\dd\theta\,\dd\varphi=\frac{12\pi R^5}5\end{aligned}$$
 
-# 3 | 動径の微分
+# 大問3 | 動径の微分
 次の位置ベクトル $\bm r$ とその大きさ $r$ について、以下を計算せよ。
 $$\bm r=x\bm i+y\bm j+z\bm k,\qquad r=|\bm r|$$
 
@@ -67,7 +67,7 @@ $$\nabla^2r^3=9r+\frac{3(x^2+y^2+z^2)}r=12r$$
 @解説
 (1)、(3) は原点でも $0$ となる。(2) は原点で定義されない。
 
-# 4 | 3次元極座標
+# 大問4 | 3次元極座標
 3次元直角座標 $(x,y,z)$ と3次元極座標 $(r,\theta,\varphi)$ の正規直交基底ベクトルをそれぞれ $(\bm i,\bm j,\bm k)$、動径・極角・方位角方向の各単位ベクトル $(\hat{\bm r},\hat{\bm\theta},\hat{\bm\varphi})$ とする（$\theta$：極角、$\varphi$：方位角）。
 
 ## (1)
@@ -94,7 +94,7 @@ $r$ を $y$ で偏微分すると、$\dfrac{\partial r}{\partial y}=\dfrac yr=\s
 $z=r\cos\theta$ を $y$ で偏微分する。$z$ は $y$ と独立なので左辺は $0$ である。
 $$0=\frac{\partial r}{\partial y}\cos\theta-r\sin\theta\frac{\partial\theta}{\partial y}$$
 
-# 5 | 円錐面の面積と流束
+# 大問5 | 円錐面の面積と流束
 円錐面
 $$z=1-\sqrt{x^2+y^2}$$
 の $z\geqq0$ の部分を $S$、$\bm A=(x,y,0)$、$\bm n$ を円錐面の外向き単位法線ベクトルとするとき、次の積分を計算せよ。

@@ -25,7 +25,7 @@ export interface Answer {
 export interface Problem {
   /** セット内で一意。学習記録のキーになるため、公開後は変えない */
   id: string;
-  /** 元の表記どおりの番号（大問1、(1)、問2 など） */
+  /** 番号（大問1、(1)、問2.1 など）。元の「問題1」「問1」「1」は「大問1」にそろえる */
   label: string;
   topic?: string;
   /** 配点・出題日など、見出しに添える情報 */

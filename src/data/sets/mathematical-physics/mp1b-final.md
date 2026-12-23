@@ -12,7 +12,7 @@ answers: pdf
 
 試験時間：60分
 
-# 1 | スカラー場
+# 大問1 | スカラー場
 次の関係を満たすスカラー場 $\phi(\bm r)$ を求めよ。
 $$\nabla\phi=\bm A=xy^2\bm i+x^2y\bm j+z^3\bm k$$
 @解答
@@ -22,7 +22,7 @@ $$\phi=\frac12x^2y^2+\frac14z^4+C$$
 $$\frac{\partial\phi}{\partial x}=xy^2,\quad\frac{\partial\phi}{\partial y}=x^2y,\quad\frac{\partial\phi}{\partial z}=z^3$$
 第1式を $x$ で積分すると $\phi=x^2y^2/2+f(y,z)$。第2式と比較して $f$ の $y$ 偏微分は0となるので、$f$ は $z$ のみの関数である。第3式から $f$ を積分する（$C$ は任意定数）。
 
-# 2 | 発散・回転・ラプラシアン
+# 大問2 | 発散・回転・ラプラシアン
 3次元ベクトル場 $\bm A$ の発散、回転、ラプラシアンを計算せよ。
 $$\bm A=(y^2z^2,\ x^2z^2,\ x^2y^2+z^2)$$
 @解答
@@ -35,7 +35,7 @@ $$\nabla\times\bm A=\left(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\p
 ベクトル場のラプラシアンは各成分にラプラシアンを作用させればよい。
 $$\nabla^2\bm A=(\nabla^2A_x,\nabla^2A_y,\nabla^2A_z)$$
 
-# 3 | スカラー場の勾配
+# 大問3 | スカラー場の勾配
 $\bm p$ が定ベクトルのとき、2次元ベクトル場
 $$\bm p=(p_x,p_y),\qquad\bm A=\nabla\left(\frac{\bm p\cdot\bm r}{r^2}\right)$$
 を計算せよ（$\bm p$、$\bm r$ ベクトルおよび $r$ で表せ）。ただし、
@@ -47,7 +47,7 @@ $$\bm A=\frac{\bm p}{r^2}-\frac{2(\bm p\cdot\bm r)\bm r}{r^4}$$
 $$\begin{gathered}\nabla(\bm p\cdot\bm r)=\nabla(p_xx+p_yy)=\bm p,\\\nabla(r^{-2})=-2r^{-4}\bm r\end{gathered}$$
 $$\bm A=r^{-2}\nabla(\bm p\cdot\bm r)+(\bm p\cdot\bm r)\nabla(r^{-2})$$
 
-# 4 | 長方形板の慣性モーメント
+# 大問4 | 長方形板の慣性モーメント
 図のような質量 $M$、縦横の長さ $b$、$a$ の一様な密度の長方形の薄い板がある。板の中心を通り、面に垂直な軸のまわりの慣性モーメントを計算せよ。
 ヒント：面密度を $\sigma$ として
 $$I=\iint(x^2+y^2)\,dm$$
@@ -58,7 +58,7 @@ $$I=\frac M{12}(a^2+b^2)$$
 面密度 $\sigma=M/(ab)$、微小質量 $dm=\sigma\,dxdy$。回転軸からの距離の二乗は $x^2+y^2$ である。板の中心を原点として、
 $$\begin{aligned}I&=\frac M{ab}\int_{-b/2}^{b/2}\int_{-a/2}^{a/2}(x^2+y^2)\,dx\,dy\\&=\frac M{ab}\left(\frac{ba^3}{12}+\frac{ab^3}{12}\right)\end{aligned}$$
 
-# 5 | らせん運動
+# 大問5 | らせん運動
 らせん運動（$p$、$u$、$\omega$ は定数、$t$ は時間）
 $$\bm r(t)=p\cos\omega t\,\bm i+p\sin\omega t\,\bm j+ut\,\bm k\qquad(p>0)$$
 を考える。
@@ -90,7 +90,7 @@ $$\rho=\frac{|\bm v|^2}{|\bm a|}=\frac{p^2\omega^2+u^2}{p\omega^2}\qquad(\omega\
 @解説
 $\omega=0$、$u\ne0$ なら直線運動となり、曲率は0（曲率半径は無限大）、主法線は定まらない。$\omega=u=0$ なら静止しており、単位接線も定まらない。
 
-# 6 | ガウスの定理と楕円体
+# 大問6 | ガウスの定理と楕円体
 楕円体の表面を $S$、内部を $V$ とする。
 $$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\qquad(a,b,c>0)$$
 ベクトル場 $\bm A=\bm r=x\bm i+y\bm j+z\bm k$ とし、ガウスの定理を使って面積分
@@ -132,7 +132,7 @@ $$3abc\cdot\frac13\cdot2\cdot2\pi=4\pi abc$$
 @途中式
 各変数の積分を計算すると、上の式になる。
 
-# 7 | 記述
+# 大問7 | 記述
 14週目「ベクトル解析の応用　輻射圧　相対論　トポロジー　電磁気学」について感想を書け（2行以上）。疑問・質問なども可。
 @解答
 記述例（正解は一つに限らない）：

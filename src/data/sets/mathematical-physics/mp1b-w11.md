@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 18-19
 answers: pdf
 ---
 
-# 問1 | グリーンの定理
+# 大問1 | グリーンの定理
 閉曲線 $C$ は $(0,0)$ から $(1,1)$ まで曲線 $y=x^2$ を進み、続いて直線 $y=x$ を通って $(0,0)$ に戻る。次の線積分に関してグリーンの定理を確かめよ。
 $$I=\oint_C\{(xy-y^2)\,\dd x+x^2\,\dd y\}.$$
 @解答
@@ -25,7 +25,7 @@ $$\begin{aligned}&I_1=\int_0^1\{(x^3-x^4)+x^2(2x)\}\,\dd x\\&=\int_0^1(3x^3-x^4)
 $$I_2=\int_1^0\{(x^2-x^2)+x^2\}\,\dd x=-\frac13.$$
 したがって $I=11/20-1/3=13/60$ で一致する。
 
-# 問2 | 面積の公式
+# 大問2 | 面積の公式
 閉曲線 $C$ に囲まれた平面領域 $D$ の面積 $|D|$ が
 $$|D|=\frac12\oint_C(x\,\dd y-y\,\dd x)$$
 で表されることを示せ（$C$ は正向き）。
@@ -35,7 +35,7 @@ $$|D|=\iint_D1\,\dd x\,\dd y=\frac12\oint_C(x\,\dd y-y\,\dd x)$$
 グリーンの定理で $P=-y/2,\ Q=x/2$ と選べば
 $$\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=\frac12-(-\frac12)=1.$$
 
-# 問3 | ガウスの定理
+# 大問3 | ガウスの定理
 辺の長さ1の立方体 $V:0\le x,y,z\le1$ の表面を閉曲面 $S$ とする。ベクトル場
 $$\bm A=2xz\,\ih+xy\,\jh-xz^2\,\kh$$
 について、$\displaystyle I=\iint_S\bm A\cdot\bm n\,\dd S$ を直接計算し、ガウスの定理を確かめよ。$\bm n$ は外向き単位法線とする。
@@ -48,7 +48,7 @@ $$\iint_{x=1}\bm A\cdot\bm n\,\dd S=\int_0^1\int_0^12z\,\dd y\,\dd z=1.$$
 $$\begin{aligned}&\iiint_V(2z+x-2xz)\,\dd V\\&=\int_0^1\int_0^1\int_0^1(2z+x-2xz)\,\dd x\,\dd y\,\dd z=1.\end{aligned}$$
 両辺が一致し、ガウスの定理を確認できる。
 
-# 問4 | 体積の公式
+# 大問4 | 体積の公式
 閉曲面 $S$ に囲まれる立体領域 $V$ の体積が
 $$|V|=\frac13\iint_S\bm r\cdot\bm n\,\dd S$$
 で与えられることを示せ。
@@ -58,7 +58,7 @@ $$|V|=\frac13\iint_S\bm r\cdot\bm n\,\dd S$$
 位置ベクトル $\bm r=(x,y,z)$ の発散は $\nabla\cdot\bm r=3$。ガウスの定理から
 $$\iint_S\bm r\cdot\bm n\,\dd S=\iiint_V3\,\dd V=3|V|.$$
 
-# 問5 | 連続の式
+# 大問5 | 連続の式
 流体の密度 $\rho(x,y,z,t)$、速度 $\bm v(x,y,z,t)$ とする。質量のわき出し・吸い込みがないとき、連続の式（質量保存則）
 $$\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\bm v)=0$$
 が成立することを示せ。
@@ -71,7 +71,7 @@ $$\frac{\dd M}{\dd t}=-\iint_{\partial V}\rho\bm v\cdot\bm n\,\dd S.$$
 $$\iiint_V\left(\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\bm v)\right)\dd V=0.$$
 任意の領域で成立するので被積分関数は零、すなわち連続の式が成り立つ。
 
-# 問6 | ストークスからグリーンへ
+# 大問6 | ストークスからグリーンへ
 ストークスの定理を $xy$ 平面上で考えることにより、平面におけるグリーンの定理を導け。
 @解答
 $$\oint_C(P\,\dd x+Q\,\dd y)=\iint_D(\partial_xQ-\partial_yP)\,\dd x\,\dd y$$
@@ -80,7 +80,7 @@ $xy$ 平面上の領域 $D$ と、その正向きの境界 $C$ を考える。$\
 $$\begin{aligned}&\oint_C\bm A\cdot\dd\bm r=\oint_C(P\,\dd x+Q\,\dd y),\quad\\&(\nabla\times\bm A)\cdot\bm n=\partial_xQ-\partial_yP.\end{aligned}$$
 これより上の式を得る。これがグリーンの定理。
 
-# 問7 | ストークスの定理
+# 大問7 | ストークスの定理
 半球 $S:x^2+y^2+z^2=1,\ z\ge0$ と、その縁の円 $C:x^2+y^2=1,z=0$ を考える。ベクトル場
 $$\bm A=(2x-y)\ih-yz^2\jh-y^2z\kh$$
 についてストークスの定理を確かめよ。
@@ -95,7 +95,7 @@ $$\iint_S(\nabla\times\bm A)\cdot\bm n\,\dd S=\iint_{x^2+y^2\le1}1\,\dd x\,\dd y
 $$\oint_C\bm A\cdot\dd\bm r=\int_0^{2\pi}(2\cos t-\sin t)(-\sin t)\,\dd t=\pi.$$
 両者は一致する。
 
-# 問8 | 保存力
+# 大問8 | 保存力
 次の問いに答えよ。
 
 ## (i)

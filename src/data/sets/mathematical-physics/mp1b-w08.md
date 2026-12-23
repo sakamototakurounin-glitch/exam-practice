@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 15-16
 answers: pdf
 ---
 
-# 問1 | ベクトル場の図示
+# 大問1 | ベクトル場の図示
 平面上の次の6つのベクトル場をそれぞれ図示せよ。
 $$\begin{gathered}(x,y),\quad(y/2,x/2),\quad(x/2,-y/2),\\(y,-x),\quad(x,-1/2),\quad(xy,x^2/2).\end{gathered}$$
 @解答
@@ -21,7 +21,7 @@ $$\begin{gathered}(x,y),\quad(y/2,x/2),\quad(x/2,-y/2),\\(y,-x),\quad(x,-1/2),\q
 @解説
 最初は原点からの放射状、4つ目は時計回り、5つ目は全域で下向き成分を持つ。矢印の方向・長さは代入したベクトルの成分から決まる。
 
-# 問2 | 勾配と等高線
+# 大問2 | 勾配と等高線
 平面上の5つの関数
 $$f(x,y)=\frac{x^2+y^2}2,\quad\frac{xy}2,\quad\frac{x^2-y^2}4,\quad\frac{x^2-y}2,\quad\frac{x^2y}2$$
 の勾配 $\nabla f$ を計算せよ。また、$\nabla f$ が等高線 $f=h$ の接線に垂直で、$f$ が増加する向きを指すことを示せ。
@@ -34,7 +34,7 @@ $$\begin{gathered}\nabla f=(x,y),\quad(y/2,x/2),\quad(x/2,-y/2),\\(x,-1/2),\quad
 $$\frac{\dd}{\dd t}f(\bm r(t))=\nabla f\cdot\dot{\bm r}(t)=0.$$
 よって勾配は接線に垂直。単位方向 $\bm u$ への方向微分は $\nabla f\cdot\bm u\le|\nabla f|$ だから、$\nabla f\ne0$ なら最も増える向きは勾配の方向。
 
-# 問3 | 勾配と等位面
+# 大問3 | 勾配と等位面
 3次元の次の5つの関数 $F(x,y,z)$ の勾配を計算せよ。また、等位面 $F=0$ 上の曲線の接線に $\nabla F$ が垂直で、$F$ が増える向きを指すことを示せ。
 $$\begin{gathered}F=\tfrac12(x^2+y^2)-z,\quad xy-z,\quad\tfrac12(x^2-y^2)-z,\\x^2-y-z,\quad x^2y-z.\end{gathered}$$
 @解答
@@ -44,14 +44,14 @@ $$\begin{gathered}\nabla F=(x,y,-1),\quad(y,x,-1),\quad(x,-y,-1),\\(2x,-1,-1),\q
 
 等位面上を動く曲線 $\bm r(t)$ では $F(\bm r(t))=0$。微分して $\nabla F\cdot\dot{\bm r}=0$ を得る。方向微分の最大値は $|\nabla F|$ なので、非零の勾配は増加方向を向く。
 
-# 問4 | r の関数の勾配
+# 大問4 | r の関数の勾配
 $r=\sqrt{x^2+y^2+z^2}$ のとき、$\nabla r,\ \nabla(1/r),\ \nabla f(r)$ を求めよ。
 @解答
 $$\nabla r=\frac{\bm r}r,\quad\nabla(1/r)=-\frac{\bm r}{r^3},\quad\nabla f(r)=f'(r)\frac{\bm r}r$$
 @途中式
 $\partial_xr=x/r$ などを使う。$r>0$ で上の式が成り立つ。
 
-# 問5 | 2つの点電荷
+# 大問5 | 2つの点電荷
 点 $(0,0,a)$ に電荷 $+q$、点 $(0,0,-a)$ に電荷 $-q$ がある。静電ポテンシャル $\phi$ と電場 $\bm E=-\nabla\phi$ を求めよ。
 @解答
 $\bm a=(0,0,a)$ と $k=1/(4\pi\varepsilon_0)$ を使う。
@@ -65,7 +65,7 @@ $\nabla_{\bm r}|\bm r\mp\bm a|^{-1}=-(\bm r\mp\bm a)|\bm r\mp\bm a|^{-3}$ から
 @解説
 電荷の位置では式は特異になる。
 
-# 問6 | 電気双極子
+# 大問6 | 電気双極子
 $\bm p=(p_x,p_y,p_z)$ が定ベクトルのとき、$\displaystyle\nabla\left(\frac{\bm p\cdot\bm r}{r^3}\right)$ を $\bm p,\bm r,r$ で表せ。さらに電気双極子の電位
 $$\phi=\frac1{4\pi\varepsilon_0}\frac{\bm p\cdot\rh}{r^2}$$
 から電場 $\bm E=-\nabla\phi$ を $\bm p,\rh,r$ で表せ。ただし $\rh=\bm r/r$。

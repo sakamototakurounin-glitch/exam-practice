@@ -11,7 +11,7 @@ pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 4-5
 answers: pdf
 ---
 
-# 問題1 | 一次独立
+# 大問1 | 一次独立
 次のベクトルの集合が一次独立か否かを判定しなさい。
 
 ## (i)
@@ -32,7 +32,7 @@ $$\bm a_1=\begin{bmatrix}1\\2\\0\\3\end{bmatrix},\quad\bm a_2=\begin{bmatrix}0\\
 $$\begin{aligned}&\begin{bmatrix}1&0&2\\2&1&-3\\0&2&6\\3&1&0\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&2\\0&1&-7\\0&2&6\\0&1&-6\end{bmatrix}\\&\longrightarrow\begin{bmatrix}1&0&2\\0&1&-7\\0&0&20\\0&0&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\\0&0&0\end{bmatrix}.\end{aligned}$$
 $c_1=c_2=c_3=0$ のみである。よって一次独立。
 
-# 問題2 | 基底と座標
+# 大問2 | 基底と座標
 $\mathbb R^4$ のベクトルの順序付き集合 $\mathcal B=(\bm a_1,\bm a_2,\bm a_3,\bm a_4)$ について以下の問に答えなさい。
 $$\bm a_1=\begin{bmatrix}1\\2\\1\\0\end{bmatrix},\quad\bm a_2=\begin{bmatrix}0\\1\\2\\1\end{bmatrix},\quad\bm a_3=\begin{bmatrix}-1\\1\\5\\2\end{bmatrix},\quad\bm a_4=\begin{bmatrix}1\\1\\6\\2\end{bmatrix}.$$
 
@@ -53,7 +53,7 @@ $\bm a=c_1\bm a_1+c_2\bm a_2+c_3\bm a_3+c_4\bm a_4$ を満たす係数を求め�
 $$\begin{aligned}&\left[\begin{array}{rrrr|r}1&0&-1&1&5\\2&1&1&1&8\\1&2&5&6&22\\0&1&2&2&7\end{array}\right]\\&\longrightarrow\left[\begin{array}{rrrr|r}1&0&-1&1&5\\0&1&3&-1&-2\\0&0&0&7&21\\0&0&-1&3&9\end{array}\right]\\&\longrightarrow\left[\begin{array}{rrrr|r}1&0&-1&1&5\\0&1&3&-1&-2\\0&0&1&-3&-9\\0&0&0&1&3\end{array}\right]\\&\longrightarrow\left[\begin{array}{rrrr|r}1&0&0&0&2\\0&1&0&0&1\\0&0&1&0&0\\0&0&0&1&3\end{array}\right].\end{aligned}$$
 従って $\bm a=2\bm a_1+\bm a_2+3\bm a_4$ である。
 
-# 問題3 | 零空間
+# 大問3 | 零空間
 行列 $A=\begin{bmatrix}1&-1&3&2\\-2&2&-6&1\\1&-1&3&-2\\3&-3&9&1\end{bmatrix}$ の零空間 $N(A)=\{\bm x\in\mathbb R^4\mid A\bm x=\bm0\}$ に関する以下の問に答えなさい。
 
 ## (i)
@@ -78,7 +78,7 @@ $$A\bm a=\begin{bmatrix}1&-1&3&2\\-2&2&-6&1\\1&-1&3&-2\\3&-3&9&1\end{bmatrix}\be
 @解説
 基底の選び方は一通りではないため、別の基底を選んだ場合には座標も変わる。
 
-# 問題4 | 和空間
+# 大問4 | 和空間
 $\mathbb R^4$ の3つのベクトル
 $$\bm a_1=\begin{bmatrix}1\\10\\1\\20\end{bmatrix},\quad\bm a_2=\begin{bmatrix}4\\41\\1\\137\end{bmatrix},\quad\bm a_3=\begin{bmatrix}3\\31\\0\\117\end{bmatrix}$$
 によって定義される部分空間 $W_1=\operatorname{span}(\bm a_1)$ と $W_2=\operatorname{span}(\bm a_2,\bm a_3)$ の和空間 $W_1+W_2$ の次元と基底を求めなさい。

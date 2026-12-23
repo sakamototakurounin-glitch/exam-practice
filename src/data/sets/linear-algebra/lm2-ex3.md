@@ -11,7 +11,7 @@ pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 8-10
 answers: pdf
 ---
 
-# 問題1 | グラム・シュミットの直交化
+# 大問1 | グラム・シュミットの直交化
 $\mathbb R^3$ のベクトル
 $$\bm v_1=\begin{bmatrix}1\\1\\0\end{bmatrix},\quad\bm v_2=\begin{bmatrix}0\\1\\1\end{bmatrix},\quad\bm v_3=\begin{bmatrix}1\\0\\1\end{bmatrix}$$
 に対し、グラム・シュミットの直交化法を用いて正規直交基底を求めなさい。ただし、上記の座標は $\mathbb R^3$ の標準基底に関する座標である。
@@ -29,7 +29,7 @@ $$\begin{aligned}\widetilde{\bm u}_3&=\bm v_3-(\bm v_3\cdot\bm u_1)\bm u_1-(\bm 
 
 $$\bm u_3=\frac{\widetilde{\bm u}_3}{\|\widetilde{\bm u}_3\|}=\frac1{\sqrt3}\begin{bmatrix}1\\-1\\1\end{bmatrix}.$$
 
-# 問題2 | 直交補空間
+# 大問2 | 直交補空間
 $\mathbb R^3$ の部分空間
 $$V=\left\{\begin{bmatrix}x\\y\\z\end{bmatrix}\middle|\,4x-y+2z=0\right\},\quad W=\left\{\begin{bmatrix}t\\2t\\-3t\end{bmatrix}\middle|\,t\in\mathbb R\right\}$$
 の直交補空間 $V^\perp$、$W^\perp$ を求めなさい。ただし、上記の座標は $\mathbb R^3$ の標準基底に関する座標である。
@@ -43,7 +43,7 @@ $V$ は法線ベクトル $(4,-1,2)^T$ をもつ原点を通る平面である�
 $W=\operatorname{span}((1,2,-3)^T)$ である。従って
 $$\begin{bmatrix}x\\y\\z\end{bmatrix}\in W^\perp\iff x+2y-3z=0.$$
 
-# 問題3 | 実対称行列の固有値
+# 大問3 | 実対称行列の固有値
 次の実対称行列の固有値と固有ベクトルを求めなさい。
 $$A=\begin{bmatrix}0&-1&0\\-1&1&1\\0&1&0\end{bmatrix}$$
 @解答
@@ -62,16 +62,16 @@ $$\begin{bmatrix}0&-1&0\\-1&1&1\\0&1&0\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bm
 $\lambda=2$ のとき：
 $$\begin{bmatrix}-2&-1&0\\-1&-1&1\\0&1&-2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\iff y=-2x,\ z=-x.$$
 
-# 問題4 | 直交行列による対角化
+# 大問4 | 直交行列による対角化
 前問の実対称行列を直交行列で対角化しなさい。
 @解答
 $$U^TAU=U^{-1}AU=\begin{bmatrix}-1&0&0\\0&0&0\\0&0&2\end{bmatrix}$$
 @途中式
-実対称行列なので、異なる固有値に対応する固有ベクトルは互いに直交する。問題3の固有ベクトルを長さ1にして列に並べると、直交行列
+実対称行列なので、異なる固有値に対応する固有ベクトルは互いに直交する。大問3の固有ベクトルを長さ1にして列に並べると、直交行列
 $$U=\begin{bmatrix}1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6\\-1/\sqrt3&1/\sqrt2&-1/\sqrt6\end{bmatrix}$$
 を得る。$U^{-1}=U^T$ なので、上の対角化を得る。
 
-# 問題5 | 漸化式と対角化
+# 大問5 | 漸化式と対角化
 漸化式
 $$\begin{cases}x_{n+1}=2x_n+y_n,\\y_{n+1}=x_n+2y_n\end{cases}\quad(n=1,2,3,\dots),\quad x_1=2,\quad y_1=3$$
 で定義される数列 $\{x_n,y_n\}_{n=1,2,3,\dots}$ の一般項を、実対称行列の対角化を用いて求めなさい。

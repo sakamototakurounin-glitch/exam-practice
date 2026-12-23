@@ -11,7 +11,7 @@ pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 6-7
 answers: pdf
 ---
 
-# 問題1 | 表現行列
+# 大問1 | 表現行列
 $\mathbb R^3$ の標準基底 $(\bm e_1,\bm e_2,\bm e_3)$ に対して定義される一次変換
 $$\begin{aligned}f(x_1\bm e_1&+x_2\bm e_2+x_3\bm e_3)=(4x_1+x_2+3x_3)\bm e_1\\&+(7x_1+3x_2+4x_3)\bm e_2+(2x_1-2x_2)\bm e_3\end{aligned}$$
 の標準基底に関する表現行列（標準行列）を求めなさい。
@@ -21,7 +21,7 @@ $$\begin{bmatrix}4&1&3\\7&3&4\\2&-2&0\end{bmatrix}$$
 標準行列の第 $j$ 列は $f(\bm e_j)$ の座標であるから、
 $$\begin{aligned}f(\bm e_1)&=4\bm e_1+7\bm e_2+2\bm e_3,\\f(\bm e_2)&=\bm e_1+3\bm e_2-2\bm e_3,\\f(\bm e_3)&=3\bm e_1+4\bm e_2.\end{aligned}$$
 
-# 問題2 | 正射影と折り返し
+# 大問2 | 正射影と折り返し
 次の各問に答えなさい。
 
 ## (1)
@@ -40,7 +40,7 @@ $$\frac13\begin{bmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{bmatrix}$$
 法線ベクトルを $\bm n=\begin{bmatrix}1\\1\\1\end{bmatrix}$ とすると、平面に垂直な成分は $\displaystyle\frac{\bm a\cdot\bm n}{\bm n\cdot\bm n}\bm n$ である。折り返しでは、この成分だけが符号反転する。
 $$f(\bm a)=\bm a-2\frac{\bm a\cdot\bm n}3\bm n=\left(I-\frac23\bm n\bm n^T\right)\bm a.$$
 
-# 問題3 | 基底の変換
+# 大問3 | 基底の変換
 $\mathbb R^3$ の一次変換 $f$ の標準基底に関する表現行列が
 $$A=\begin{bmatrix}4&-2&0\\-2&3&-2\\0&-2&2\end{bmatrix}$$
 であるとき、次の基底 $(\bm v_1,\bm v_2,\bm v_3)$ に関する表現行列 $A'$ を求めなさい。
@@ -55,7 +55,7 @@ $$U^TU=I,\qquad U^{-1}=U^T=U.$$
 したがって求める表現行列は
 $$\begin{aligned}A'&=U^{-1}AU\\&=\frac19\begin{bmatrix}1&2&2\\2&1&-2\\2&-2&1\end{bmatrix}\begin{bmatrix}4&-2&0\\-2&3&-2\\0&-2&2\end{bmatrix}\begin{bmatrix}1&2&2\\2&1&-2\\2&-2&1\end{bmatrix}\\&=\begin{bmatrix}0&0&0\\0&3&0\\0&0&6\end{bmatrix}.\end{aligned}$$
 
-# 問題4 | 固有値と固有ベクトル
+# 大問4 | 固有値と固有ベクトル
 一次変換 $f:\mathbb R^3\to\mathbb R^3$ の標準行列を
 $$A=\begin{bmatrix}3&-2&-2\\-2&3&-2\\-2&-2&3\end{bmatrix}$$
 とするとき、$A$ の固有値と固有ベクトルを求めなさい。
@@ -73,12 +73,12 @@ $$\begin{aligned}&(A+I)\bm x=\bm0\\&\iff\begin{bmatrix}4&-2&-2\\-2&4&-2\\-2&-2&4
 $\lambda=5$ のとき、
 $$\begin{aligned}&(A-5I)\bm x=\bm0\\&\iff\begin{bmatrix}-2&-2&-2\\-2&-2&-2\\-2&-2&-2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix}\\&\iff x+y+z=0.\end{aligned}$$
 
-# 問題5 | 対角化
-問題4の行列 $A$ を対角化しなさい。
+# 大問5 | 対角化
+大問4の行列 $A$ を対角化しなさい。
 @解答
 $$P^{-1}AP=\begin{bmatrix}-1&0&0\\0&5&0\\0&0&5\end{bmatrix}$$
 @途中式
-問題4で求めた3つの一次独立な固有ベクトルを列に並べて
+大問4で求めた3つの一次独立な固有ベクトルを列に並べて
 $$P=\begin{bmatrix}1&1&1\\1&-1&1\\1&0&-2\end{bmatrix}$$
 とおく。$\det P=6\ne0$ より $P$ は正則である。第1列は固有値 $-1$、第2・3列は固有値 $5$ に対応するから、
 $$AP=P\begin{bmatrix}-1&0&0\\0&5&0\\0&0&5\end{bmatrix}.$$

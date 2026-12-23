@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 12
 answers: pdf
 ---
 
-# 問1 | 二重積分
+# 大問1 | 二重積分
 第1象限で曲線 $y=x^2$ と直線 $y=1$ に挟まれる領域 $D$ に対し、次の二重積分を計算せよ。
 $$\iint_D1\,\dd x\,\dd y,\qquad\iint_D(x+y)\,\dd x\,\dd y.$$
 @解答
@@ -22,7 +22,7 @@ $$\iint_D1\,\dd x\,\dd y=\int_0^1(1-x^2)\,\dd x=\frac23$$
 
 $$\iint_D(x+y)\,\dd x\,\dd y=\int_0^1\left[x(1-x^2)+\frac{1-x^4}2\right]\dd x=\frac{13}{20}$$
 
-# 問2 | 二重積分
+# 大問2 | 二重積分
 座標軸と直線 $2x+y=2$ に囲まれる第1象限の三角形領域 $D$ に対して、$\displaystyle\iint_Dxy\,\dd x\,\dd y$ を求めよ。
 @解答
 $\displaystyle\frac16$
@@ -30,7 +30,7 @@ $\displaystyle\frac16$
 三角形は $0\le x\le1,\ 0\le y\le2(1-x)$。
 $$\begin{aligned}&\iint_Dxy\,\dd x\,\dd y=\int_0^1\int_0^{2(1-x)}xy\,\dd y\,\dd x\\&=2\int_0^1x(1-x)^2\,\dd x=\frac16\end{aligned}$$
 
-# 問3 | 三重積分
+# 大問3 | 三重積分
 3つの座標平面 $x=0,y=0,z=0$ と、3点 $(3,0,0),(0,2,0),(0,0,2)$ を通る平面 $z=g(x,y)$ に囲まれる領域 $V$ において、三重積分 $\displaystyle\iiint_Vx\,\dd V$ を求めよ。
 @解答
 $\displaystyle\frac32$

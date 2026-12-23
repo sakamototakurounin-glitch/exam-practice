@@ -9,7 +9,7 @@ pdf: 解答 | mathematical-physics/mp1b-final-undated.pdf | 3-6
 answers: pdf
 ---
 
-# 1 | 発散と回転
+# 大問1 | 発散と回転
 3次元ベクトル場 $\bm v=(xy,yz,zx)$ の発散と回転を計算せよ。
 @解答
 $\nabla\cdot\bm v=x+y+z,\quad\nabla\times\bm v=(-y,-z,-x)$
@@ -17,7 +17,7 @@ $\nabla\cdot\bm v=x+y+z,\quad\nabla\times\bm v=(-y,-z,-x)$
 $$\nabla\cdot\bm v=\frac{\partial(xy)}{\partial x}+\frac{\partial(yz)}{\partial y}+\frac{\partial(zx)}{\partial z}$$
 $$\begin{aligned}\nabla\times\bm v=\biggl(&\frac{\partial(zx)}{\partial y}-\frac{\partial(yz)}{\partial z},\ \frac{\partial(xy)}{\partial z}-\frac{\partial(zx)}{\partial x},\\&\frac{\partial(yz)}{\partial x}-\frac{\partial(xy)}{\partial y}\biggr)\end{aligned}$$
 
-# 2 | 動径のみの関数
+# 大問2 | 動径のみの関数
 次の位置ベクトルおよびその大きさについて、以下の量を計算せよ（計算過程を明示する）。
 $$\bm r=(x,y,z),\qquad r=\sqrt{x^2+y^2+z^2}$$
 
@@ -37,7 +37,7 @@ $\bm0$
 回転の積の微分法を用いる。位置ベクトルの回転は $\bm0$ であり、勾配は動径方向に平行なので、
 $$\begin{aligned}\nabla\times(\bm rf(r))&=\nabla f(r)\times\bm r+f(r)\nabla\times\bm r\\&=\frac{f'(r)}r\bm r\times\bm r+\bm0=\bm0\end{aligned}$$
 
-# 3 | 動径方向のベクトル場の発散
+# 大問3 | 動径方向のベクトル場の発散
 次の量を計算せよ。
 $$\bm r=x\bm i+y\bm j+z\bm k,\qquad\nabla\cdot(\bm rf(r))$$
 @解答
@@ -46,7 +46,7 @@ $\nabla\cdot(\bm rf(r))=3f(r)+rf'(r)$
 積の微分法を用い、$\nabla\cdot\bm r=3$ と第2問の結果を代入する。
 $$\nabla\cdot(\bm rf(r))=f(r)\nabla\cdot\bm r+\bm r\cdot\nabla f(r)$$
 
-# 4 | 回転と電気双極子
+# 大問4 | 回転と電気双極子
 次のように定義し、以下に答えよ。
 $$\bm r=(x,y,z),\qquad\hat{\bm r}=\bm r/r$$
 
@@ -70,7 +70,7 @@ $$\bm E=\frac{3(\bm p\cdot\hat{\bm r})\hat{\bm r}-\bm p}{4\pi\varepsilon_0r^3}\q
 $$\begin{gathered}\Phi=\frac1{4\pi\varepsilon_0}(\bm p\cdot\bm r)r^{-3},\\\nabla(\bm p\cdot\bm r)=\bm p,\quad\nabla r^{-3}=-3r^{-4}\hat{\bm r}\end{gathered}$$
 $$\bm E=-\frac1{4\pi\varepsilon_0}\left(\frac{\bm p}{r^3}-\frac{3(\bm p\cdot\bm r)\hat{\bm r}}{r^4}\right)$$
 
-# 5 | らせん運動
+# 大問5 | らせん運動
 らせん運動（$a,u,\omega$ は定数、$t$ は時間）
 $$\bm r(t)=a\cos\omega t\,\bm i+a\sin\omega t\,\bm j+ut\,\bm k\qquad(a>0)$$
 において、速度ベクトル $\bm v(t)$、加速度ベクトル $\bm a(t)$ を計算せよ。また曲率半径 $\rho$ を求めよ。
@@ -81,7 +81,7 @@ $$\begin{aligned}\bm v(t)&=(-a\omega\sin\omega t,\ a\omega\cos\omega t,\ u)\\\bm
 @解説
 $\omega=0,\ u\ne0$ なら直線運動となり曲率半径は無限大。$\omega=u=0$ なら静止する。
 
-# 6 | 2次元極座標
+# 大問6 | 2次元極座標
 
 ## (1)
 2次元極座標の動径方向・方位角方向の単位ベクトルを $xy$ 座標の単位ベクトル $\bm i,\bm j$ を用いて表せ。
@@ -100,7 +100,7 @@ $$v_r=\dot r,\quad v_\theta=r\dot\theta,\quad a_r=\ddot r-r\dot\theta^2,\quad a_
 @解説
 $at<0$ では $r=-at,\ \theta=\omega t+\pi$ なので、上の4成分はすべて符号が逆になる。$at=0$ では極座標の基底は一意に定まらない。
 
-# 7 | 線積分
+# 大問7 | 線積分
 次の線積分を、$y=2\sqrt x$ で与えられる曲線 $C$ に沿って、$x=0$ から $x=3$ まで計算せよ。
 $$\int_Cy\,\dd s$$
 @解答
@@ -111,7 +111,7 @@ $$\int_Cy\,\dd s=\int_0^32\sqrt{x+1}\,\dd x=\left[\frac43(x+1)^{3/2}\right]_0^3=
 @解説
 $x=0$ では $\dd s/\dd x$ が発散するが、$y\,\dd s/\dd x$ は有限となる。
 
-# 8 | ベクトル場と等高線
+# 大問8 | ベクトル場と等高線
 $(x,y)$ 平面上の2次元ベクトル場 $\bm A(x,y)=(x/2,-y/2)$ を図示せよ。$\nabla\phi(x,y)=\bm A(x,y)$ となるスカラー場 $\phi(x,y)$ を求め、$\phi(x,y)=\text{const}$ の曲線群も重ねて図示せよ。
 @解答
 $\phi(x,y)=\dfrac{x^2-y^2}4+C$
@@ -121,7 +121,7 @@ $\phi(x,y)=\dfrac{x^2-y^2}4+C$
 $\partial\phi/\partial x=x/2,\ \partial\phi/\partial y=-y/2$ を積分する。
 等高線は $x^2-y^2=$ 定数（双曲線、定数 $0$ では直線 $y=\pm x$）。矢印は等高線に直交し、$\phi$ が増える向きを向く。
 
-# 9 | 一様な球の慣性モーメント
+# 大問9 | 一様な球の慣性モーメント
 半径 $R$、質量 $M$ の一様な密度 $\rho$ の球の重心を通る軸のまわりの慣性モーメントを3次元極座標による積分で計算せよ。次の手順に従え。
 
 ## (1)
@@ -153,7 +153,7 @@ $I=\dfrac25MR^2$
 $$\int_0^\pi\sin^3\theta\,\dd\theta=\int_{-1}^1(1-u^2)\,\dd u=\frac43$$
 $$I=\frac{3M}{4\pi R^3}\cdot\frac{R^5}5\cdot\frac43\cdot2\pi=\frac25MR^2$$
 
-# 10 | ストークスの定理
+# 大問10 | ストークスの定理
 半球の表面を $S$、$S$ と $xy$ 面の作る円を $C$ とする。
 $$\begin{gathered}S:\ x^2+y^2+z^2=1,\quad z\geqq0\\\bm A=(2x-y)\bm i+(-yz^2)\bm j+(-y^2z)\bm k\end{gathered}$$
 とし、ストークスの定理を確かめよ。
@@ -168,7 +168,7 @@ $$\oint_C\bm A\cdot\dd\bm r=\int_0^{2\pi}(-2\sin\varphi\cos\varphi+\sin^2\varphi
 **面積分**：回転を求めると $\nabla\times\bm A=(0,0,1)$。半径1の球面では、外向き単位法線の $z$ 成分が $\cos\theta$、面積要素が $\sin\theta\,\dd\theta\,\dd\varphi$ である。
 $$\iint_S(\nabla\times\bm A)\cdot\bm n\,\dd S=\int_0^{2\pi}\int_0^{\pi/2}\cos\theta\sin\theta\,\dd\theta\,\dd\varphi=\pi$$
 
-# 11 | ガウスの定理と楕円体
+# 大問11 | ガウスの定理と楕円体
 楕円体の表面を $S$、内部を $V$ とする。
 $$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\qquad(a,b,c>0)$$
 ベクトル場 $\bm A=\bm r=x\bm i+y\bm j+z\bm k$ とし、ガウスの定理を使って面積分
@@ -204,7 +204,7 @@ $$\iint_S\bm A\cdot\bm n\,\dd S=3abc\int_0^{2\pi}\int_0^\pi\int_0^1r^2\sin\theta
 @解答
 $3abc\cdot\dfrac13\cdot2\cdot2\pi=4\pi abc$
 
-# 12 | 原点に特異点を持つベクトル場
+# 大問12 | 原点に特異点を持つベクトル場
 体積 $V$ の閉曲面 $S$ について考える。この閉曲面 $S$ 上の任意の点の位置ベクトルを $\bm r$ とする。以下の小問に答えよ。
 
 ## (1)

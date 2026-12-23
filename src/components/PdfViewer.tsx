@@ -42,6 +42,13 @@ function Piece({ piece: { proxy, top = 0, bottom = 100 }, zoom, root }: { piece:
   return <div ref={box} className="pdf-piece" style={{ aspectRatio: `${width} / ${height * share}` }} />;
 }
 
+/** 中に − か ＋ が入った虫眼鏡 */
+const Lens = ({ plus }: { plus?: boolean }) => (
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <path d={`M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6M7 10h6${plus ? 'M10 7v6' : ''}`} />
+  </svg>
+);
+
 export default function PdfViewer({ url, page, parts, title, onClose }: { url: string; page: number; parts?: PdfPart[]; title: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [body, setBody] = useState<HTMLDivElement | null>(null);
@@ -100,10 +107,10 @@ export default function PdfViewer({ url, page, parts, title, onClose }: { url: s
     <dialog ref={dialog} className="pdf-dialog" aria-label={title} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === dialog.current) onClose(); }}>
       <div className="pdf-frame">
         <header>
-          <button type="button" className="pdf-close" onClick={onClose}>閉じる</button>
+          <button type="button" className="pdf-zoom" aria-label="縮小" disabled={!pages || zoom === ZOOMS[0]} onClick={() => changeZoom(-1)}><Lens /></button>
+          <button type="button" className="pdf-zoom" aria-label="拡大" disabled={!pages || zoom === ZOOMS.at(-1)} onClick={() => changeZoom(1)}><Lens plus /></button>
           <span className="pdf-count">{pages && `${current} / ${pages.length}`}</span>
-          <button type="button" className="pdf-zoom" aria-label="縮小" disabled={!pages || zoom === ZOOMS[0]} onClick={() => changeZoom(-1)}>−</button>
-          <button type="button" className="pdf-zoom" aria-label="拡大" disabled={!pages || zoom === ZOOMS.at(-1)} onClick={() => changeZoom(1)}>＋</button>
+          <button type="button" className="pdf-close" onClick={onClose}>閉じる</button>
         </header>
         <div className="pdf-body" ref={setBody} onScroll={track} tabIndex={0}>
           {!pages && <p role="status">{failed ? <>PDFを表示できませんでした。<a href={url} target="_blank" rel="noreferrer">別のタブで開く</a></> : '読み込み中…'}</p>}

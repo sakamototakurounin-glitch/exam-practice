@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 11
 answers: pdf
 ---
 
-# 問1 | 曲率半径
+# 大問1 | 曲率半径
 曲線 $y=cx^3$ 上の任意の点での曲率半径 $\rho$ を求めよ。位置ベクトルを $\bm r(t)=(t,ct^3)$ とおき、次の順に計算せよ。
 
 ## (1)

@@ -11,7 +11,7 @@ pdf: 解答 | mathematical-physics/mp1b.pdf | 10
 answers: pdf
 ---
 
-# 問1 | 積の微分
+# 大問1 | 積の微分
 スカラー関数 $\phi(t)$ とベクトル関数 $\bm A(t)$ について、積の微分公式
 $$\frac{\dd}{\dd t}(\phi\bm A)=\frac{\dd\phi}{\dd t}\bm A+\phi\frac{\dd\bm A}{\dd t}$$
 を示せ。
@@ -20,7 +20,7 @@ $$\frac{\dd}{\dd t}(\phi\bm A)=\dot\phi\bm A+\phi\dot{\bm A}$$
 @途中式
 $\bm A=(A_x,A_y,A_z)$ と成分表示する。$\frac{\dd}{\dd t}(\phi A_i)=\dot\phi A_i+\phi\dot A_i$ が各成分に成り立つため、上の式を得る。
 
-# 問2 | 外積の微分
+# 大問2 | 外積の微分
 ベクトル関数 $\bm A(t),\bm B(t)$ について、外積の微分公式
 $$\frac{\dd}{\dd t}(\bm A\times\bm B)=\bm A\times\frac{\dd\bm B}{\dd t}+\frac{\dd\bm A}{\dd t}\times\bm B$$
 を示せ。
@@ -30,7 +30,7 @@ $$\frac{\dd}{\dd t}(\bm A\times\bm B)=\dot{\bm A}\times\bm B+\bm A\times\dot{\bm
 外積の第 $i$ 成分 $\displaystyle(\bm A\times\bm B)_i=\sum_{j,k}\varepsilon_{ijk}A_jB_k$ を微分する。
 $$\frac{\dd}{\dd t}(\bm A\times\bm B)_i=\sum_{j,k}\varepsilon_{ijk}(\dot A_jB_k+A_j\dot B_k).$$
 
-# 問3 | 等速円運動
+# 大問3 | 等速円運動
 半径 $R$ の円周上を一定の速さで動く質点の位置ベクトルを
 $$\bm r(t)=R(\cos\omega t\,\ih+\sin\omega t\,\jh)$$
 とする。
@@ -54,7 +54,7 @@ $\bm r\cdot\bm v=0$ を確かめよ。
 @解答
 $$\bm r\cdot\bm v=R^2\omega(-\cos\omega t\sin\omega t+\sin\omega t\cos\omega t)=0$$
 
-# 問4 | 外積の微分
+# 大問4 | 外積の微分
 位置ベクトル $\bm r(t)$ について
 $$\frac{\dd}{\dd t}\left(\bm r\times\frac{\dd\bm r}{\dd t}\right)=\bm r\times\frac{\dd^2\bm r}{\dd t^2}$$
 を示せ。
@@ -63,7 +63,7 @@ $$\frac{\dd}{\dd t}(\bm r\times\dot{\bm r})=\dot{\bm r}\times\dot{\bm r}+\bm r\t
 @途中式
 外積の積の微分則を $\bm A=\bm r,\ \bm B=\dot{\bm r}$ に使う。第1項は同じベクトル同士の外積なので $0$。
 
-# 問5 | 弧長・接線・曲率
+# 大問5 | 弧長・接線・曲率
 平面上の質点の運動が
 $$\bm r(t)=R\{\cos(\alpha t^2)\ih+\sin(\alpha t^2)\jh\},\qquad\alpha>0$$
 で与えられる（$\ih=(1,0),\ \jh=(0,1)$、$R>0$）。以下に答えよ。

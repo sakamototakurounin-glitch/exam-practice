@@ -77,8 +77,8 @@ progress::-moz-progress-bar { background: var(--accent); }
 
 .set-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: -6px; color: var(--muted); font-size: .875rem; }
 .pdf-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-.pdf-button, .pdf-close { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 6px 24px; border: 0; border-radius: 10px; background: #c1121f; color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
-.pdf-button:hover, .pdf-close:hover { background: #a30f1a; }
+.pdf-button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 6px 24px; border: 0; border-radius: 10px; background: #c1121f; color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
+.pdf-button:hover { background: #a30f1a; }
 
 /* PDF の重ね表示 */
 .pdf-open { overflow: hidden; }
@@ -86,9 +86,9 @@ progress::-moz-progress-bar { background: var(--accent); }
 .pdf-dialog::backdrop { background: rgb(0 0 0 / .55); }
 .pdf-frame { display: flex; flex-direction: column; height: 100%; }
 .pdf-frame header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-.pdf-close { min-height: 44px; }
+.pdf-close { width: 104px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; }
 .pdf-count { flex: 1; text-align: center; color: var(--muted); }
-.pdf-zoom { width: 48px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: none; font-size: 1.4rem; line-height: 1; }
+.pdf-zoom { display: grid; place-items: center; width: 48px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; }
 .pdf-zoom:disabled { opacity: .35; cursor: default; }
 .pdf-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 8px; background: #6e6e6e; }
 .pdf-body > p { padding: 24px; color: #fff; text-align: center; }
