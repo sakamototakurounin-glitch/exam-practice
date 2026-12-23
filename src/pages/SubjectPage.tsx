@@ -1,8 +1,7 @@
 import { Layout, Progress } from '../components/Layout';
-import { PdfButton } from '../components/PdfButton';
 import { formulas, setsOf } from '../data';
 import type { Subject } from '../data/types';
-import { originalPdfs, setKeys, sortSets } from '../lib/problems';
+import { setKeys } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
@@ -16,7 +15,6 @@ export function SubjectPage({ subject }: { subject: Subject }) {
     </a>;
   };
   const count = formulas[subject.id].reduce((n, u) => n + u.formulas.length, 0);
-  const pdfs = originalPdfs([...sortSets(setsOf(subject.id, 'past')), ...sortSets(setsOf(subject.id, 'exercise'))]);
   return (
     <Layout crumbs={[{ label: subject.name }]}>
       <h1>{subject.name}</h1>
@@ -27,10 +25,6 @@ export function SubjectPage({ subject }: { subject: Subject }) {
           <strong>公式一覧</strong><span>単元別</span><p className="progress-label">{count} 項目</p>
         </a>
       </div>
-      {pdfs.length > 0 && <section className="group">
-        <h2>元のPDF（全ページ）</h2>
-        <div className="pdf-buttons">{pdfs.map((s) => <PdfButton key={s.file} source={s} text={s.label} />)}</div>
-      </section>}
     </Layout>
   );
 }

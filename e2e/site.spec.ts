@@ -61,8 +61,8 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   await expect.poll(() => page.locator('figure img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('まとまった元のPDFを、科目ページと一覧から開ける', async ({ page, request }) => {
-  for (const [path, count] of [['#/s/mathematical-physics', 4], ['#/s/mathematical-physics/exercise', 1]] as const) {
+test('まとまった元のPDFを一覧から開ける。科目ページには出さない', async ({ page, request }) => {
+  for (const [path, count] of [['#/s/mathematical-physics/past', 3], ['#/s/mathematical-physics/exercise', 1]] as const) {
     await page.goto(`/${path}`);
     const links = page.locator('.group .pdf-button');
     await expect(links).toHaveCount(count);
@@ -73,6 +73,9 @@ test('まとまった元のPDFを、科目ページと一覧から開ける', as
     }
   }
   await expect(page.locator('.group > h2')).toHaveText(['物理数学1B']);
+  await page.goto('/#/s/mathematical-physics');
+  await expect(page.locator('.menu')).toHaveCount(3);
+  await expect(page.locator('.pdf-button')).toHaveCount(0);
 });
 
 test('PDFを、いまのページの上に重ねて表示し、閉じると元の場所に戻る', async ({ page }) => {
