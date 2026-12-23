@@ -7,7 +7,7 @@ session: 6
 course: 物理数学1B
 title: 第6週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 4
-pdf: 解答 | mathematical-physics/mp1b.pdf | 13
+pdf: 解答 | mathematical-physics/mp1b.pdf | 13-14
 answers: pdf
 ---
 

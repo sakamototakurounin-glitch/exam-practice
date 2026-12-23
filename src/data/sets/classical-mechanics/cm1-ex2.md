@@ -6,7 +6,7 @@ unit: 質点系の運動
 course: 期末試験対策 問題集
 title: 大問2 質量の変化・紐の運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 2
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 11
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 11-12
 answers: pdf
 ---
 

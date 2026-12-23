@@ -5,8 +5,8 @@ kind: 授業演習
 unit: 多変数関数の微分
 course: 微分積分学2
 title: 多変数関数の連続性と偏微分
-pdf: 問題 | calculus/calc2-exercises.pdf | 1
-pdf: 解答 | calculus/calc2-exercises-answers.pdf | 2
+pdf: 問題 | calculus/calc2-exercises.pdf | 1-3
+pdf: 解答 | calculus/calc2-exercises-answers.pdf | 2-4
 answers: pdf
 ---
 

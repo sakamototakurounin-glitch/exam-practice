@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getDocument, GlobalWorkerOptions, type PDFPageProxy } from 'pdfjs-dist/legacy/build/pdf.min.mjs';
+import type { PdfPart } from '../data/types';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
@@ -7,11 +8,14 @@ const asset = (dir: string) => new URL(`pdfjs/${dir}/`, document.baseURI).href;
 const ZOOMS = [1, 1.5, 2, 3];
 const MAX_WIDTH = 2400; // これ以上大きい画像は iPhone で描けないことがある
 
-/** 1ページ。画面に近づいたら描き、離れたら消してメモリを空ける */
-function Page({ page, number, zoom, root }: { page: PDFPageProxy; number: number; zoom: number; root: HTMLElement }) {
+type Piece = PdfPart & { proxy: PDFPageProxy };
+
+/** 1ページ、またはその一部。画面に近づいたら描き、離れたら消してメモリを空ける */
+function Piece({ piece: { proxy, top = 0, bottom = 100 }, zoom, root }: { piece: Piece; zoom: number; root: HTMLElement }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
-  const { width, height } = page.getViewport({ scale: 1 });
+  const { width, height } = proxy.getViewport({ scale: 1 });
+  const share = (bottom - top) / 100;
   useEffect(() => {
     const observer = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { root, rootMargin: '100% 0px' });
     observer.observe(box.current!);
@@ -21,30 +25,30 @@ function Page({ page, number, zoom, root }: { page: PDFPageProxy; number: number
     if (!near) return;
     const el = box.current!, canvas = document.createElement('canvas');
     // 指で拡大しても粗くならないよう、画面の画素より細かく描く
-    const target = Math.min(MAX_WIDTH, el.clientWidth * Math.max(2, devicePixelRatio) * 1.3);
-    const viewport = page.getViewport({ scale: target / width });
+    const scale = Math.min(MAX_WIDTH, el.clientWidth * Math.max(2, devicePixelRatio) * 1.3) / width;
+    const viewport = proxy.getViewport({ scale, offsetY: -height * scale * top / 100 });
     canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    const task = page.render({ canvas, viewport });
+    canvas.height = Math.floor(viewport.height * share);
+    const task = proxy.render({ canvas, viewport });
     // 描き終えてから差し替え、拡大したときに白く点滅させない
     task.promise.then(() => el.replaceChildren(canvas), () => { /* 途中で閉じた・離れた */ });
     return () => task.cancel();
-  }, [near, page, width, zoom]);
+  }, [near, proxy, width, height, top, share, zoom]);
   useEffect(() => {
     if (near) return;
     const old = box.current!.querySelector('canvas');
     if (old) { old.width = 0; old.remove(); }
   }, [near]);
-  return <div ref={box} className="pdf-page" role="img" aria-label={`${number}ページ`} data-page={number} style={{ aspectRatio: `${width} / ${height}`, width: `${zoom * 100}%` }} />;
+  return <div ref={box} className="pdf-piece" style={{ aspectRatio: `${width} / ${height * share}` }} />;
 }
 
-export default function PdfViewer({ url, page, title, onClose }: { url: string; page: number; title: string; onClose: () => void }) {
+export default function PdfViewer({ url, page, parts, title, onClose }: { url: string; page: number; parts?: PdfPart[]; title: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [body, setBody] = useState<HTMLDivElement | null>(null);
-  const [pages, setPages] = useState<PDFPageProxy[]>();
+  const [pages, setPages] = useState<Piece[][]>();
   const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(1);
-  const [current, setCurrent] = useState(page);
+  const [current, setCurrent] = useState(parts ? 1 : page);
 
   useEffect(() => {
     const el = dialog.current!, root = document.documentElement;
@@ -57,14 +61,21 @@ export default function PdfViewer({ url, page, title, onClose }: { url: string; 
     let active = true;
     const task = getDocument({ url: new URL(url, document.baseURI).href, cMapUrl: asset('cmaps'), standardFontDataUrl: asset('standard_fonts'), wasmUrl: asset('wasm') });
     task.promise
-      .then((doc) => Promise.all(Array.from({ length: doc.numPages }, (_, i) => doc.getPage(i + 1))))
-      .then((all) => { if (active) setPages(all); }, () => { if (active) setFailed(true); });
+      .then((doc) => Promise.all((parts ?? Array.from({ length: doc.numPages }, (_, i): PdfPart => ({ page: i + 1 })))
+        .map(async (p) => ({ ...p, proxy: await doc.getPage(p.page) }))))
+      .then((all) => {
+        if (!active) return;
+        // 同じページから取った部分は、1枚にまとめる
+        const sheets: Piece[][] = [];
+        for (const p of all) if (sheets.at(-1)?.[0].page === p.page) sheets.at(-1)!.push(p); else sheets.push([p]);
+        setPages(sheets);
+      }, () => { if (active) setFailed(true); });
     return () => { active = false; void task.destroy(); };
-  }, [url]);
+  }, [url, parts]);
 
   useLayoutEffect(() => {
-    if (pages) body?.querySelector(`[data-page="${page}"]`)?.scrollIntoView({ block: 'start' });
-  }, [pages, body, page]);
+    if (pages && !parts) body?.querySelector(`[data-page="${page}"]`)?.scrollIntoView({ block: 'start' });
+  }, [pages, body, page, parts]);
 
   // 拡大・縮小しても、見ていた場所を画面の中央に保つ
   const center = useRef<[number, number] | null>(null);
@@ -80,8 +91,8 @@ export default function PdfViewer({ url, page, title, onClose }: { url: string; 
   }, [zoom, body]);
 
   const track = () => {
-    const middle = body!.getBoundingClientRect().top + body!.clientHeight / 2;
-    const seen = [...body!.querySelectorAll<HTMLElement>('[data-page]')].filter((e) => e.getBoundingClientRect().top <= middle).at(-1);
+    const line = body!.getBoundingClientRect().top + body!.clientHeight / 4;
+    const seen = [...body!.querySelectorAll<HTMLElement>('[data-page]')].filter((e) => e.getBoundingClientRect().top <= line).at(-1);
     if (seen) setCurrent(Number(seen.dataset.page));
   };
 
@@ -96,7 +107,12 @@ export default function PdfViewer({ url, page, title, onClose }: { url: string; 
         </header>
         <div className="pdf-body" ref={setBody} onScroll={track} tabIndex={0}>
           {!pages && <p role="status">{failed ? <>PDFを表示できませんでした。<a href={url} target="_blank" rel="noreferrer">別のタブで開く</a></> : '読み込み中…'}</p>}
-          {body && pages?.map((p, i) => <Page key={i} page={p} number={i + 1} zoom={zoom} root={body} />)}
+          {body && pages?.map((sheet, i) => <div key={i} className="pdf-page" role="img" aria-label={`${i + 1}ページ`} data-page={i + 1} style={{ width: `${zoom * 100}%` }}>
+            {sheet.map((p, k) => <Fragment key={k}>
+              {p.label && p.label !== (sheet[k - 1] ?? pages[i - 1]?.at(-1))?.label && <p className="pdf-label">{p.label}</p>}
+              <Piece piece={p} zoom={zoom} root={body} />
+            </Fragment>)}
+          </div>)}
         </div>
       </div>
     </dialog>

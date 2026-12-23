@@ -6,7 +6,7 @@ exam: 期末試験
 course: 物理数学1B
 title: 2025年度 物理数学1B 期末試験
 pdf: 問題 | mathematical-physics/mp1b-final.pdf | 1
-pdf: 解答 | mathematical-physics/mp1b-final.pdf | 2
+pdf: 解答 | mathematical-physics/mp1b-final.pdf | 2-3
 answers: pdf
 ---
 

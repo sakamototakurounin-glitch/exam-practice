@@ -7,7 +7,7 @@ session: 4
 course: 物理数学1B
 title: 第4回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
-pdf: 解答 | mathematical-physics/mp1b.pdf | 20
+pdf: 解答 | mathematical-physics/mp1b.pdf | 20-21
 answers: pdf
 ---
 

@@ -6,7 +6,7 @@ exam: 後期 期末テスト
 course: 力学1
 title: 2024年度後期 力学1期末テスト
 pdf: 問題 | classical-mechanics/cm1-2024-final.pdf | 1
-pdf: 解答 | classical-mechanics/cm1-2024-final.pdf | 2
+pdf: 解答 | classical-mechanics/cm1-2024-final.pdf | 2-3
 answers: pdf
 ---
 

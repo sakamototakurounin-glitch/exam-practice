@@ -6,7 +6,7 @@ unit: 非慣性系と地球の自転
 course: 期末試験対策 問題集
 title: 大問7 回転座標系・見かけの力
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 7
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 19
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 19-20
 answers: pdf
 ---
 

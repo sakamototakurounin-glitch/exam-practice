@@ -1,4 +1,4 @@
-import type { Answer, Block, Problem, ProblemSet, SourcePdf } from '../data/types';
+import type { Answer, Block, Problem, PdfPart, ProblemSet, SourcePdf } from '../data/types';
 
 // 問題データ（.md）を ProblemSet に変換する。書き方は README を参照。
 const SECTIONS = { '@解答': 'result', '@途中式': 'steps', '@解説': 'note', '@参考': 'reference' } as const;
@@ -21,6 +21,19 @@ function toBlocks(lines: string[]): Block[] {
   return blocks;
 }
 
+/** 「5-6」「5@0-16.5」「例題3.1=5@16.5-50」をカンマで並べたもの。@ の後ろは、ページの上から何 % から何 % まで */
+export function pdfParts(spec: string): PdfPart[] | undefined {
+  const parts: PdfPart[] = [];
+  for (const item of spec.split(',')) {
+    const m = item.trim().match(/^(?:([^=]+)=)?(\d+)(?:-(\d+)|@([\d.]+)-([\d.]+))?$/);
+    if (!m) return undefined;
+    const [, label, first, last, top, bottom] = m, from = Number(first), to = Number(last ?? first);
+    if (from < 1 || to < from || (top && !(Number(top) < Number(bottom) && Number(bottom) <= 100))) return undefined;
+    for (let page = from; page <= to; page++) parts.push({ page, ...(top && { top: Number(top), bottom: Number(bottom) }), ...(label && { label }) });
+  }
+  return parts;
+}
+
 export function parseSet(id: string, src: string): ProblemSet {
   const fail = (line: number, message: string): never => { throw new Error(`${id}.md ${line}行目: ${message}`); };
   const lines = src.replace(/\r\n?/g, '\n').split('\n');
@@ -34,8 +47,9 @@ export function parseSet(id: string, src: string): ProblemSet {
     if (!line.trim()) return;
     const [, key = '', value = ''] = line.match(/^(\w+):\s*(.+)$/) ?? fail(i + 2, '「項目: 値」の形ではない');
     if (key === 'pdf') {
-      const [label, file, page] = value.split('|').map((s) => s.trim());
-      sources.push({ label, file, ...(page && { page: Number(page) }) });
+      const [label, file, spec] = value.split('|').map((s) => s.trim());
+      const parts = spec ? pdfParts(spec) ?? fail(i + 2, `ページの書き方が違います: ${spec}`) : undefined;
+      sources.push({ label, file, ...(parts && { page: parts[0].page, parts }) });
     } else if (key === 'answers') source = value === 'pdf' || value === 'supplement' ? value : fail(i + 2, 'answers は pdf か supplement');
     else if (key === 'sample') meta.sample = value === 'true';
     else if (KEYS.has(key)) meta[key] = NUMBER_KEYS.has(key) ? Number(value) : value;

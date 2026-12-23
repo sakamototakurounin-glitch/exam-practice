@@ -6,7 +6,7 @@ import type { SourcePdf } from '../data/types';
 const PdfViewer = lazy(() => import('./PdfViewer'));
 
 /** 押すと、いまのページの上に PDF を重ねて表示する。閉じるボタンでも、ブラウザの「戻る」でも閉じる */
-export function PdfButton({ source: { file, page }, text }: { source: SourcePdf; text: string }) {
+export function PdfButton({ source: { file, page, parts }, text }: { source: SourcePdf; text: string }) {
   const [open, setOpen] = useState(false);
   const url = `./pdfs/${file.split('/').map(encodeURIComponent).join('/')}`;
   useEffect(() => {
@@ -24,7 +24,7 @@ export function PdfButton({ source: { file, page }, text }: { source: SourcePdf;
   return (
     <>
       <a className="pdf-button" href={url + (page ? `#page=${page}` : '')} onClick={show}>{text}</a>
-      {open && createPortal(<Suspense fallback={null}><PdfViewer url={url} page={page ?? 1} title={text} onClose={() => history.back()} /></Suspense>, document.body)}
+      {open && createPortal(<Suspense fallback={null}><PdfViewer url={url} page={page ?? 1} parts={parts} title={text} onClose={() => history.back()} /></Suspense>, document.body)}
     </>
   );
 }

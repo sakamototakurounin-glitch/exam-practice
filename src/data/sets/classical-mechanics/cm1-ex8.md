@@ -6,7 +6,7 @@ unit: 非慣性系と地球の自転
 course: 期末試験対策 問題集
 title: 大問8 地球の自転と投射運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 8
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 21
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 21-22
 answers: pdf
 ---
 

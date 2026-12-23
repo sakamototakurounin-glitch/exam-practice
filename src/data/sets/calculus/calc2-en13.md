@@ -5,8 +5,8 @@ kind: 授業演習
 session: 13
 course: 微積演習
 title: 第13回 極座標変換
-pdf: 問題 | calculus/calc2-enshu.pdf | 25
-pdf: 解答 | calculus/calc2-enshu.pdf | 41
+pdf: 問題 | calculus/calc2-enshu.pdf | 25@0-18.5, 25@81.8-96.1, 26@0-62.1, 27@33.3-43.6
+pdf: 解答 | calculus/calc2-enshu.pdf | 例題13.1=25@18.5-81.8, 例題13.2=26@62.1-89.6, 例題13.2=27@0-33.3, 41
 answers: pdf
 ---
 

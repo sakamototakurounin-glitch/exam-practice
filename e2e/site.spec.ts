@@ -99,7 +99,7 @@ test('まとまった元のPDFを一覧から開ける。科目ページには�
 });
 
 test('PDFを、いまのページの上に重ねて表示し、閉じると元の場所に戻る', async ({ page }) => {
-  const drawn = (n: number) => page.locator(`.pdf-page[data-page="${n}"] canvas`).evaluate((c: HTMLCanvasElement) => {
+  const drawn = (n: number) => page.locator(`.pdf-page[data-page="${n}"] canvas`).first().evaluate((c: HTMLCanvasElement) => {
     const { data } = c.getContext('2d')!.getImageData(0, 0, c.width, c.height);
     let dark = 0;
     for (let i = 0; i < data.length; i += 4) if (data[i] < 100) dark++;
@@ -108,21 +108,25 @@ test('PDFを、いまのページの上に重ねて表示し、閉じると元�
   await page.goto('/#/s/calculus/set/calc2-en03');
   const url = page.url();
   await page.getByRole('link', { name: '解答のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('32 / 43');
-  await expect(page.locator('.pdf-page[data-page="32"]')).toBeInViewport();
-  await expect.poll(() => drawn(32), { timeout: 15_000 }).toBeGreaterThan(1000);
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 4');
+  await expect(page.locator('.pdf-page[data-page="1"]')).toBeInViewport();
+  // 例題の解答も、問題と混ざらずに解答側へ出る
+  await expect(page.locator('.pdf-label')).toHaveText(['例題3.1', '例題3.2', '例題3.3']);
+  await expect.poll(() => drawn(1), { timeout: 15_000 }).toBeGreaterThan(1000);
   expect(await page.locator('.pdf-page canvas').count()).toBeLessThan(10);
   await expect(page.locator('h1')).toHaveText('第3回 絶対収束・一様収束');
-  const width = () => page.locator('.pdf-page[data-page="32"]').evaluate((e) => e.clientWidth);
+  const width = () => page.locator('.pdf-page[data-page="3"]').evaluate((e) => e.clientWidth);
+  await page.locator('.pdf-page[data-page="3"]').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.pdf-count')).toHaveText('3 / 4');
   const before = await width();
   await page.getByRole('button', { name: '拡大' }).click();
   expect(await width()).toBeGreaterThan(before * 1.4);
-  await expect(page.locator('.pdf-count')).toHaveText('32 / 43');
+  await expect(page.locator('.pdf-count')).toHaveText('3 / 4');
   await fits(page);
   await page.getByRole('button', { name: '閉じる' }).click();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
   await page.getByRole('link', { name: '問題のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('5 / 43');
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
   await page.goBack();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
   expect(page.url()).toBe(url);

@@ -6,7 +6,7 @@ unit: 非慣性系と地球の自転
 course: 期末試験対策 問題集
 title: 大問9 フーコーの振り子・地球上の水平運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 9
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 23
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 23-24
 answers: pdf
 ---
 

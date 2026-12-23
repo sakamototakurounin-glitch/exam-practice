@@ -5,8 +5,8 @@ kind: 授業演習
 session: 3
 course: 微積演習
 title: 第3回 絶対収束・一様収束
-pdf: 問題 | calculus/calc2-enshu.pdf | 5
-pdf: 解答 | calculus/calc2-enshu.pdf | 32
+pdf: 問題 | calculus/calc2-enshu.pdf | 5@0-16.9, 5@51.7-59.7, 6@0-11.1, 6@39.1-44.1, 6@60.6-94.1
+pdf: 解答 | calculus/calc2-enshu.pdf | 例題3.1=5@16.9-51.7, 例題3.2=6@11.1-39.1, 例題3.3=6@44.1-60.6, 32-33
 answers: pdf
 ---
 

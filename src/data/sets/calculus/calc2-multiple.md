@@ -5,8 +5,8 @@ kind: 授業演習
 unit: 重積分
 course: 微分積分学2
 title: 重積分・変数変換・広義積分
-pdf: 問題 | calculus/calc2-exercises.pdf | 3
-pdf: 解答 | calculus/calc2-exercises-answers.pdf | 4
+pdf: 問題 | calculus/calc2-exercises.pdf | 3-4
+pdf: 解答 | calculus/calc2-exercises-answers.pdf | 4-6
 answers: pdf
 ---
 

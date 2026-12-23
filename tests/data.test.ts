@@ -101,3 +101,14 @@ describe('公式データ', () => {
     }
   });
 });
+
+it('問題のPDFに解答が、解答のPDFに問題が混ざらない', () => {
+  const used = sets.filter(({ path }) => !path.includes('samples')).flatMap(({ set: s }) => (s.sources ?? []).flatMap(({ file, label, parts }) => {
+    expect(parts, `${s.id} ${label}: 表示するページがない`).toBeTruthy();
+    return parts!.map(({ page, top = 0, bottom = 100 }) => ({ where: `${s.id} ${label} ${page}ページ`, label, file, page, top, bottom }));
+  }));
+  for (const q of used.filter((u) => u.label === '問題')) for (const a of used.filter((u) => u.label === '解答')) {
+    const mixed = q.file === a.file && q.page === a.page && q.top < a.bottom && a.top < q.bottom;
+    expect(mixed, `${q.where} と ${a.where} が重なる`).toBe(false);
+  }
+});

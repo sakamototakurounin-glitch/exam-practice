@@ -5,8 +5,8 @@ kind: 授業演習
 session: 2
 course: 微積演習
 title: 第2回 正項級数の収束判定
-pdf: 問題 | calculus/calc2-enshu.pdf | 3
-pdf: 解答 | calculus/calc2-enshu.pdf | 31
+pdf: 問題 | calculus/calc2-enshu.pdf | 3@0-39.9, 3@64.7-73.7, 4@0-11.4, 4@39.3-48.6
+pdf: 解答 | calculus/calc2-enshu.pdf | 例題2.1=3@39.9-64.7, 例題2.2=4@11.4-39.3, 31
 answers: pdf
 ---
 

@@ -38,12 +38,16 @@ export interface Problem {
   parts?: Problem[];
 }
 
+/** PDF の1ページ、またはその一部。top・bottom はページの上端からの % */
+export interface PdfPart { page: number; top?: number; bottom?: number; label?: string }
 export interface SourcePdf {
   label: string;
   /** public/pdfs/ からの相対パス */
   file: string;
   /** 開始ページ */
   page?: number;
+  /** 表示する部分。なければ全ページ */
+  parts?: PdfPart[];
 }
 
 interface SetBase {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
 import { filterSets, migrateProgress, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
-import { parseSet } from '../src/lib/parse';
+import { parseSet, pdfParts } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
 describe('問題データの読み取り', () => {
@@ -77,4 +77,10 @@ it('並べた公式を式ごとに分け、括弧や環境の中では分けな�
   expect(splitFormula(String.raw`a=b,\qquad c=\frac{1}{2}\ \Rightarrow\ d`)).toEqual(['a=b', String.raw`c=\frac{1}{2}`, String.raw`\Rightarrow\ d`]);
   const whole = String.raw`\begin{aligned}a&=b,\quad c\\ d&=\left(e,\quad f\right)\end{aligned}`;
   expect(splitFormula(whole)).toEqual([whole]);
+});
+
+it('PDFの表示するページを読む', () => {
+  expect(pdfParts('3')).toEqual([{ page: 3 }]);
+  expect(pdfParts('例題1.1=2@14.1-36, 5-6')).toEqual([{ page: 2, top: 14.1, bottom: 36, label: '例題1.1' }, { page: 5 }, { page: 6 }]);
+  for (const bad of ['0', '6-5', '2@50-40', '2@0-101', '2@', 'x', '1,']) expect(pdfParts(bad), bad).toBeUndefined();
 });

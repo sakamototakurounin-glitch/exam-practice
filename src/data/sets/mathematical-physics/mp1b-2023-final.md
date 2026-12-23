@@ -6,7 +6,7 @@ exam: 期末試験
 course: 物理数学1B
 title: 2023年度 物理数学1B 期末試験
 pdf: 問題 | mathematical-physics/mp1b-2023-final.pdf | 1
-pdf: 解答 | mathematical-physics/mp1b-2023-final.pdf | 2
+pdf: 解答 | mathematical-physics/mp1b-2023-final.pdf | 2-3
 answers: pdf
 ---
 

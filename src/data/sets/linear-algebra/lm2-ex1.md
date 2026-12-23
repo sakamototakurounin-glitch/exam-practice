@@ -7,7 +7,7 @@ session: 1
 course: 線形数学2（物理学科）
 title: 演習1
 pdf: 問題 | linear-algebra/lm2-exercises-1-3.pdf | 1
-pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 4
+pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 4-5
 answers: pdf
 ---
 

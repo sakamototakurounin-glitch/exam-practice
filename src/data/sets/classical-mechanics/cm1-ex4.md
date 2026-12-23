@@ -6,7 +6,7 @@ unit: 連成振動
 course: 期末試験対策 問題集
 title: 大問4 連成振動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 4
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 14
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 14-15
 answers: pdf
 ---
 

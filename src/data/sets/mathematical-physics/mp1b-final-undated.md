@@ -4,8 +4,8 @@ category: past
 exam: 期末試験
 course: 物理数学1B
 title: 物理数学1B 期末試験（年度不明）
-pdf: 問題 | mathematical-physics/mp1b-final-undated.pdf | 1
-pdf: 解答 | mathematical-physics/mp1b-final-undated.pdf | 3
+pdf: 問題 | mathematical-physics/mp1b-final-undated.pdf | 1-2
+pdf: 解答 | mathematical-physics/mp1b-final-undated.pdf | 3-6
 answers: pdf
 ---
 

@@ -5,8 +5,8 @@ kind: 授業演習
 session: 1
 course: 微積演習
 title: 第1回 級数の和・収束
-pdf: 問題 | calculus/calc2-enshu.pdf | 2
-pdf: 解答 | calculus/calc2-enshu.pdf | 31
+pdf: 問題 | calculus/calc2-enshu.pdf | 2@0-14.1, 2@36.2-47.4, 2@53-60.9
+pdf: 解答 | calculus/calc2-enshu.pdf | 例題1.1=2@14.1-36.2, 例題1.2=2@47.4-53, 31
 answers: pdf
 ---
 

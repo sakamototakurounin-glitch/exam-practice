@@ -6,8 +6,8 @@ unit: 重積分・線積分・面積分
 session: 7
 course: 物理数学1B
 title: 第7週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 4
-pdf: 解答 | mathematical-physics/mp1b.pdf | 14
+pdf: 問題 | mathematical-physics/mp1b.pdf | 4-5
+pdf: 解答 | mathematical-physics/mp1b.pdf | 14-15
 answers: pdf
 ---
 

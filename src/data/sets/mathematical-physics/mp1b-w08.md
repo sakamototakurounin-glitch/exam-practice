@@ -7,7 +7,7 @@ session: 8
 course: 物理数学1B
 title: 第8週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 5
-pdf: 解答 | mathematical-physics/mp1b.pdf | 15
+pdf: 解答 | mathematical-physics/mp1b.pdf | 15-16
 answers: pdf
 ---
 

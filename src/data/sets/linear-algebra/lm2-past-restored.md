@@ -6,7 +6,7 @@ course: 線形数学2（物理学科）
 year: 2025
 title: 2025年度 線形数学2 過去問
 pdf: 問題 | linear-algebra/lm2-past-restored.pdf | 1
-pdf: 解答 | linear-algebra/lm2-past-restored.pdf | 2
+pdf: 解答 | linear-algebra/lm2-past-restored.pdf | 2-4
 answers: pdf
 ---
 

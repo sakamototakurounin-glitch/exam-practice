@@ -6,7 +6,7 @@ unit: 弾性衝突
 course: 期末試験対策 問題集
 title: 大問6 弾性衝突・スイングバイ
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 6
-pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 17
+pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 17-18
 answers: pdf
 ---
 
