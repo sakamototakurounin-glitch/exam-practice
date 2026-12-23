@@ -16,13 +16,20 @@ function useFit(enabled: boolean, tex: string) {
   useLayoutEffect(() => {
     const el = ref.current, inner = el?.querySelector('.katex'), parent = el?.parentElement;
     if (!enabled || !el || !inner || !parent) return;
-    let scale = 1;
+    const width = () => inner.getBoundingClientRect().width;
+    let seen = '';
+    const state = () => `${parent.clientWidth}/${width()}`;
     const fit = () => {
-      const natural = inner.getBoundingClientRect().width / scale;
-      const next = natural ? Math.max(MIN_SCALE, Math.min(1, (parent.clientWidth - 1) / natural)) : 1;
-      if (Math.abs(next - scale) < 0.005) return;
-      scale = next;
-      el.style.fontSize = scale === 1 ? '' : `${scale}em`;
+      if (state() === seen) return;
+      // 文字幅は大きさに正確には比例しないので、毎回等倍に戻して測る（縮めた幅から逆算すると大きさが揺れ続ける）
+      el.style.fontSize = '';
+      const max = parent.clientWidth - 1;
+      let scale = 1;
+      for (let i = 0; i < 4 && width() > max && scale > MIN_SCALE; i++) {
+        scale = Math.max(MIN_SCALE, Math.min(scale * max / width(), scale - 0.002));
+        el.style.fontSize = `${scale}em`;
+      }
+      seen = state();
     };
     fit();
     // 画面幅の変化と、数式フォントの読み込みによる幅の変化に追従する
