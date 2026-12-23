@@ -1,9 +1,10 @@
 ---
 subject: mathematical-physics
 category: past
+year: 2025
 exam: 期末試験
 course: 物理数学1B
-title: 期末試験
+title: 2025年度 物理数学1B 期末試験
 pdf: 問題 | mathematical-physics/mp1b-final.pdf | 1
 pdf: 解答 | mathematical-physics/mp1b-final.pdf | 2
 answers: pdf
