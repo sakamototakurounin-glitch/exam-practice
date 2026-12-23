@@ -6,8 +6,8 @@ unit: ベクトルの微分・曲率
 session: 2
 course: 物理数学1B
 title: 第2週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=3@63.0-72.9
-pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=11@4.5-36.3
+pdf: 問題 | mathematical-physics/mp1b-02-problems.pdf | 1
+pdf: 解答 | mathematical-physics/mp1b-02-answers.pdf | 1
 answers: pdf
 important: q1
 ---

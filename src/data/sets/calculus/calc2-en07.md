@@ -5,8 +5,8 @@ kind: 授業演習
 session: 7
 course: 微積演習
 title: 第7回 合成関数の微分
-pdf: 問題 | calculus/calc2-enshu.pdf | 13@0-15.3, 13@26-33.3, 13@53.6-72.6, 14@0-15.7, 14@84.2-96.1
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題7.1=13@15.3-26, 例題7.2=13@33.3-53.6, 例題7.3=14@15.7-84.2, 36
+pdf: 問題 | calculus/calc2-en07-problems.pdf | 1
+pdf: 解答 | calculus/calc2-en07-answers.pdf | 1-2
 answers: pdf
 ---
 

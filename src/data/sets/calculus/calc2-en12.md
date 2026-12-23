@@ -5,8 +5,8 @@ kind: 授業演習
 session: 12
 course: 微積演習
 title: 第12回 積分順序の変更
-pdf: 問題 | calculus/calc2-enshu.pdf | 23@0-52, 23@69.4-78.8, 24@0-11.5, 24@65.1-80.6
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題12.1=23@52-69.4, 例題12.2=24@11.5-65.1, 40
+pdf: 問題 | calculus/calc2-en12-problems.pdf | 1
+pdf: 解答 | calculus/calc2-en12-answers.pdf | 1-3
 answers: pdf
 important: ex2 q2
 ---

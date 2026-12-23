@@ -6,8 +6,8 @@ unit: 勾配・発散・回転・ラプラシアン
 session: 8
 course: 物理数学1B
 title: 第8回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=9@14.0-21.9
-pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=21@73.1-83.3
+pdf: 問題 | mathematical-physics/mp1b-08-problems.pdf | 2
+pdf: 解答 | mathematical-physics/mp1b-08-answers.pdf | 3
 answers: pdf
 important: q1 q2
 ---

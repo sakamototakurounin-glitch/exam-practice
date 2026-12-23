@@ -6,8 +6,8 @@ unit: 勾配・発散・回転・ラプラシアン
 session: 10
 course: 物理数学1B
 title: 第10週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=6@42.6-59.8
-pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=17@42.2-95.1
+pdf: 問題 | mathematical-physics/mp1b-10-problems.pdf | 1
+pdf: 解答 | mathematical-physics/mp1b-10-answers.pdf | 1-2
 answers: pdf
 important: q4
 ---
@@ -58,4 +58,4 @@ $$\begin{aligned}\partial_xF&=F'(r)\frac xr,\\\partial_{xx}F&=F''(r)\frac{x^2}{r
 $$\begin{aligned}\nabla^2F&=F''(r)\frac{r^2}{r^2}+F'(r)\left(\frac3r-\frac{r^2}{r^3}\right)\\&=F''(r)+\frac2rF'(r).\end{aligned}$$
 $F$ を $f$ と読み替えたものが答え。
 @解説
-この式は $r>0$ で成り立つ。PDF では大問3・大問4の解答がまとめて書かれているため、共通の計算を両方に載せている。
+この式は $r>0$ で成り立つ。

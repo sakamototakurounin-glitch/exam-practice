@@ -5,8 +5,8 @@ kind: 授業演習
 session: 10
 course: 微積演習
 title: 第10回 条件付き極値
-pdf: 問題 | calculus/calc2-enshu.pdf | 19@0-10.9, 20@20.6-28.8
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題10.1=19@10.9-96.1, 例題10.1=20@0-20.6, 38
+pdf: 問題 | calculus/calc2-en10-problems.pdf | 1
+pdf: 解答 | calculus/calc2-en10-answers.pdf | 1-2
 answers: pdf
 ---
 

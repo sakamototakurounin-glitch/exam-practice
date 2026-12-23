@@ -6,8 +6,8 @@ unit: グリーン・ガウス・ストークスの定理
 session: 11
 course: 物理数学1B
 title: 第11回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=9@40.9-56.4
-pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=22@31.4-58.1
+pdf: 問題 | mathematical-physics/mp1b-11-problems.pdf | 3
+pdf: 解答 | mathematical-physics/mp1b-11-answers.pdf | 4
 answers: pdf
 important: q1
 ---

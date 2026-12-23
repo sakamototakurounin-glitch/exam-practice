@@ -6,8 +6,8 @@ unit: 平面極座標
 session: 3
 course: 物理数学1B
 title: 第3回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=8@31.9-41.7
-pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=20@52.0-68.8
+pdf: 問題 | mathematical-physics/mp1b-03-problems.pdf | 2
+pdf: 解答 | mathematical-physics/mp1b-03-answers.pdf | 3
 answers: pdf
 important: q1 q3
 ---

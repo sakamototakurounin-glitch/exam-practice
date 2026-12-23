@@ -6,8 +6,8 @@ unit: 重積分・線積分・面積分
 session: 7
 course: 物理数学1B
 title: 第7回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=9@4.5-14.0
-pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=21@50.1-73.1
+pdf: 問題 | mathematical-physics/mp1b-07-problems.pdf | 3
+pdf: 解答 | mathematical-physics/mp1b-07-answers.pdf | 4
 answers: pdf
 important: q2
 ---

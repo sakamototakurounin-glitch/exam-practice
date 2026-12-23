@@ -55,7 +55,7 @@ export const Text = memo(({ src }: { src: string }) => (
     {tokenize(src).map((t, i, all) => {
       if (t.type === 'inline') return <Tex key={i} tex={t.value + closing(all[i + 1])} />;
       if (t.type === 'display') return <Tex key={i} tex={t.value} display />;
-      if (t.type === 'bold') return <strong key={i}>{t.value}</strong>;
+      if (t.type === 'bold') return <strong key={i}><Text src={t.value} /></strong>;
       if (t.type === 'illegible') return <mark key={i} className="illegible">判読不能{t.value && `：${t.value}`}</mark>;
       // 別行数式はそれ自体で改行されるので、前後の改行1つは取り除く
       let text = t.value.slice(all[i - 1]?.type === 'inline' ? closingMark(t).length : 0);

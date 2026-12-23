@@ -6,8 +6,8 @@ unit: 球座標
 session: 4
 course: 物理数学1B
 title: 第4週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=4@4.5-20.0
-pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=12@4.5-52.2
+pdf: 問題 | mathematical-physics/mp1b-04-problems.pdf | 1
+pdf: 解答 | mathematical-physics/mp1b-04-answers.pdf | 1
 answers: pdf
 important: q1
 ---

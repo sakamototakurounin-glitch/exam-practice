@@ -5,8 +5,8 @@ kind: 授業演習
 session: 8
 course: 微積演習
 title: 第8回 2変数Maclaurin展開
-pdf: 問題 | calculus/calc2-enshu.pdf | 15@0-45, 15@69.8-77.1, 16@0-55.1, 16@87.3-96.1
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題8.1=15@45-69.8, 例題8.2=16@55.1-87.3, 37
+pdf: 問題 | calculus/calc2-en08-problems.pdf | 1-2
+pdf: 解答 | calculus/calc2-en08-answers.pdf | 1-2
 answers: pdf
 ---
 

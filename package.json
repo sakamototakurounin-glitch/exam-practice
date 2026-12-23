@@ -8,7 +8,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "pdf:import": "node scripts/pdf-import.mjs",
-    "pdf:figure": "node scripts/pdf-figure.mjs"
+    "pdf:figure": "node scripts/pdf-figure.mjs",
+    "pdf:make": "node scripts/pdf-make.mjs"
   },
   "dependencies": {
     "katex": "^0.19.1",

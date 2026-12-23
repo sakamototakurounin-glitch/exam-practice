@@ -17,6 +17,7 @@ function checkText(src: string, where: string) {
   expect(typeof src === 'string' && src.trim() !== '', `${where}: 空の文章`).toBe(true);
   for (const t of tokenize(src)) {
     if (t.type === 'inline' || t.type === 'display') expect(() => checkTex(t.value), `${where}: ${t.value}`).not.toThrow();
+    if (t.type === 'bold') checkText(t.value, where);
     // 数式や印の閉じ忘れは、ただの文字として残るので検出できる
     if (t.type === 'text') expect(t.value, `${where}: $ または [[ の閉じ忘れ`).not.toMatch(/\$|\[\[|\]\]|\\[a-zA-Z]|!\[/);
   }
@@ -109,5 +110,17 @@ it('問題のPDFに解答が、解答のPDFに問題が混ざらない', () => {
   for (const q of used.filter((u) => u.label === '問題')) for (const a of used.filter((u) => u.label === '解答')) {
     const mixed = q.file === a.file && q.page === a.page && q.top < a.bottom && a.top < q.bottom;
     expect(mixed, `${q.where} と ${a.where} が重なる`).toBe(false);
+  }
+});
+
+it('PDFはページの切り抜きを使わず、実際にあるページだけを指す', async () => {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const pages = new Map<string, number>();
+  for (const { path, set } of sets) if (!path.includes('samples')) for (const { file, parts } of set.sources ?? []) {
+    if (!pages.has(file)) pages.set(file, (await getDocument({ data: new Uint8Array(readFileSync(`public/pdfs/${file}`)), verbosity: 0 }).promise).numPages);
+    for (const p of parts ?? []) {
+      expect(p.top, `${set.id}: 切り抜き`).toBeUndefined();
+      expect(p.page, `${set.id}: ${file}`).toBeLessThanOrEqual(pages.get(file)!);
+    }
   }
 });

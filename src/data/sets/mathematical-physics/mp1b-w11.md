@@ -6,8 +6,8 @@ unit: グリーン・ガウス・ストークスの定理
 session: 11
 course: 物理数学1B
 title: 第11週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=6@59.8-95.1, 宿題=7@4.8-29.3
-pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=18@4.5-93.8, 宿題=19@4.8-49.6
+pdf: 問題 | mathematical-physics/mp1b-11-problems.pdf | 1-2
+pdf: 解答 | mathematical-physics/mp1b-11-answers.pdf | 1-3
 answers: pdf
 important: q3 q7
 ---

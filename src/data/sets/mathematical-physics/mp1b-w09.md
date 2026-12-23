@@ -6,8 +6,8 @@ unit: 勾配・発散・回転・ラプラシアン
 session: 9
 course: 物理数学1B
 title: 第9週 宿題
-pdf: 問題 | mathematical-physics/mp1b.pdf | 宿題=6@4.5-42.6
-pdf: 解答 | mathematical-physics/mp1b.pdf | 宿題=16@44.5-95.1, 宿題=17@4.8-42.2
+pdf: 問題 | mathematical-physics/mp1b-09-problems.pdf | 1-2
+pdf: 解答 | mathematical-physics/mp1b-09-answers.pdf | 1-3
 answers: pdf
 important: q3 q4
 ---
@@ -91,8 +91,6 @@ $$\nabla r^{-3}=-\frac{3\bm r}{r^5},\quad\nabla\times(\bm a\times\bm r)=2\bm a.$
 三重積 $\bm r\times(\bm a\times\bm r)=r^2\bm a-(\bm a\cdot\bm r)\bm r$ を代入すると
 $$\begin{aligned}\nabla\times\frac{\bm a\times\bm r}{r^3}&=-\frac3{r^5}\{r^2\bm a-(\bm a\cdot\bm r)\bm r\}+\frac{2\bm a}{r^3}\\&=\frac{3(\bm a\cdot\bm r)\bm r}{r^5}-\frac{\bm a}{r^3}.\end{aligned}$$
 $\bm a=\bm m$ と置けば宿題の答え。
-@解説
-PDF では大問7・大問8の解答がまとめて書かれているため、共通の計算を両方に載せている。
 
 # 大問8 | 回転の証明
 $\bm a$ を定ベクトル、$r=|\bm r|$ とするとき、

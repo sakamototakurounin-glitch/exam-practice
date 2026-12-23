@@ -5,8 +5,8 @@ kind: 授業演習
 session: 9
 course: 微積演習
 title: 第9回 極値
-pdf: 問題 | calculus/calc2-enshu.pdf | 17@0-16.5, 17@56.3-68, 18@0-11.3, 18@89.3-93.2
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題9.1=17@16.5-56.3, 例題9.2=18@11.3-89.3, 37-38
+pdf: 問題 | calculus/calc2-en09-problems.pdf | 1
+pdf: 解答 | calculus/calc2-en09-answers.pdf | 1-3
 answers: pdf
 important: ex1 q1
 ---

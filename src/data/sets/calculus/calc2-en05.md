@@ -5,8 +5,8 @@ kind: 授業演習
 session: 5
 course: 微積演習
 title: 第5回 多変数関数の極限・連続性
-pdf: 問題 | calculus/calc2-enshu.pdf | 9@0-16.1, 9@44.4-49.2, 10@0-15.9, 10@51.4-63.1
-pdf: 解答 | calculus/calc2-enshu.pdf | 例題5.1=9@16.1-44.4, 例題5.2=10@15.9-51.4, 34
+pdf: 問題 | calculus/calc2-en05-problems.pdf | 1
+pdf: 解答 | calculus/calc2-en05-answers.pdf | 1-2
 answers: pdf
 ---
 

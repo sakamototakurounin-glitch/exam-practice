@@ -104,8 +104,7 @@ test('同じ回の宿題と小テストを1つにまとめ、PDFもその回の�
   await expect(page.locator('[data-set="mp1b-w01"] [data-problem="q1"]').getByRole('checkbox')).not.toBeChecked();
   await fits(page);
   await page.getByRole('link', { name: '問題のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
-  await expect(page.locator('.pdf-label')).toHaveText(['宿題', '小テスト']);
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 3');
   await page.getByRole('button', { name: '閉じる' }).click();
   await page.getByRole('link', { name: '戻る', exact: true }).click();
   // 種別で絞ると、問題ページもその種別だけになる
@@ -114,6 +113,9 @@ test('同じ回の宿題と小テストを1つにまとめ、PDFもその回の�
   await expect(card.locator('strong')).toHaveText('第1回 小テスト');
   await card.getByRole('link').click();
   await expect(page.locator('.kind > h2')).toHaveText(['小テスト']);
+  await page.getByRole('link', { name: '問題のPDF' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 1');
+  await page.getByRole('button', { name: '閉じる' }).click();
   await expect(page.getByRole('link', { name: '全10題を表示' })).toBeVisible();
   // まとめる前の URL も、同じページになる
   await page.goto('/#/s/mathematical-physics/set/mp1b-q12?p=q2');
@@ -131,25 +133,23 @@ test('PDFを、いまのページの上に重ねて表示し、閉じると元�
   await page.goto('/#/s/calculus/set/calc2-en03');
   const url = page.url();
   await page.getByRole('link', { name: '解答のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('1 / 4');
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 3');
   await expect(page.locator('.pdf-page[data-page="1"]')).toBeInViewport();
-  // 例題の解答も、問題と混ざらずに解答側へ出る
-  await expect(page.locator('.pdf-label')).toHaveText(['例題3.1', '例題3.2', '例題3.3']);
   await expect.poll(() => drawn(1), { timeout: 15_000 }).toBeGreaterThan(1000);
   expect(await page.locator('.pdf-page canvas').count()).toBeLessThan(10);
   await expect(page.locator('h1')).toHaveText('第3回 絶対収束・一様収束');
   const width = () => page.locator('.pdf-page[data-page="3"]').evaluate((e) => e.clientWidth);
   await page.locator('.pdf-page[data-page="3"]').evaluate((e) => e.scrollIntoView({ block: 'center' }));
-  await expect(page.locator('.pdf-count')).toHaveText('3 / 4');
+  await expect(page.locator('.pdf-count')).toHaveText('3 / 3');
   const before = await width();
   await page.getByRole('button', { name: '拡大' }).click();
   expect(await width()).toBeGreaterThan(before * 1.4);
-  await expect(page.locator('.pdf-count')).toHaveText('3 / 4');
+  await expect(page.locator('.pdf-count')).toHaveText('3 / 3');
   await fits(page);
   await page.getByRole('button', { name: '閉じる' }).click();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
   await page.getByRole('link', { name: '問題のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 1');
   await page.goBack();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
   expect(page.url()).toBe(url);
@@ -318,7 +318,7 @@ test('クリスマスのデザインでも、横にはみ出さず、解答・�
   await fits(page);
   await page.goto('/#/s/calculus/set/calc2-en03');
   await page.getByRole('link', { name: '問題のPDF' }).click();
-  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 1');
   await page.getByRole('button', { name: '閉じる' }).click();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
 });

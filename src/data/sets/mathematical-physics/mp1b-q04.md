@@ -6,8 +6,8 @@ unit: 球座標
 session: 4
 course: 物理数学1B
 title: 第4回 小テスト
-pdf: 問題 | mathematical-physics/mp1b.pdf | 小テスト=8@41.7-58.3
-pdf: 解答 | mathematical-physics/mp1b.pdf | 小テスト=20@68.8-92.8, 小テスト=21@4.8-18.4
+pdf: 問題 | mathematical-physics/mp1b-04-problems.pdf | 2
+pdf: 解答 | mathematical-physics/mp1b-04-answers.pdf | 2
 answers: pdf
 important: q1 q2
 ---

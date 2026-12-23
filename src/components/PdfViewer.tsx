@@ -98,7 +98,9 @@ export default function PdfViewer({ url, page, parts, title, onClose }: { url: s
   }, [zoom, body]);
 
   const track = () => {
-    const line = body!.getBoundingClientRect().top + body!.clientHeight / 4;
+    // 見ている位置の目安。先頭では画面の上端、最後まで送ると下端になり、最後のページも必ず数えられる
+    const { scrollTop, scrollHeight, clientHeight } = body!;
+    const line = body!.getBoundingClientRect().top + clientHeight * Math.min(1, Math.max(0, scrollTop / Math.max(1, scrollHeight - clientHeight)));
     const seen = [...body!.querySelectorAll<HTMLElement>('[data-page]')].filter((e) => e.getBoundingClientRect().top <= line).at(-1);
     if (seen) setCurrent(Number(seen.dataset.page));
   };
