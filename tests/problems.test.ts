@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
-import { filterSets, setKeys, sortSets, type Filter } from '../src/lib/problems';
+import { filterSets, originalPdfs, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet } from '../src/lib/parse';
 import { splitFormula, tokenize } from '../src/lib/richtext';
 
 describe('問題データの読み取り', () => {
-  const head = ['---', 'subject: calculus', 'category: exercise', 'unitOrder: 2', 'pdf: 問題 | a.pdf | 3', 'answers: supplement', '---'];
+  const head = ['---', 'subject: calculus', 'category: exercise', 'session: 2', 'pdf: 問題 | a.pdf | 3', 'answers: supplement', '---'];
   const parse = (...lines: string[]) => parseSet('x', [...head, ...lines].join('\n'));
 
   it('解答を直前の問題に結び付け、段落・図・注記・固定IDを読む', () => {
     const set = parse('前文', '', '# 問1 | 分野 | 10点', '一行目', '二行目', '', '![図](f.png "図1")', '@注記', '注',
       '## (1)', '小問', '@解答', '答', '@途中式', '式', '## (2) {#extra}', '次', '# 問2', '最後', '@解説', '説明');
-    expect(set).toMatchObject({ id: 'x', unitOrder: 2, sources: [{ label: '問題', file: 'a.pdf', page: 3 }], preface: ['前文'] });
+    expect(set).toMatchObject({ id: 'x', session: 2, sources: [{ label: '問題', file: 'a.pdf', page: 3 }], preface: ['前文'] });
     expect(set.problems).toEqual([
       { id: 'q1', label: '問1', topic: '分野', info: '10点', body: ['一行目\n二行目', { figure: 'f.png', alt: '図', caption: '図1' }], remark: ['注'], parts: [
         { id: 'q1-1', label: '(1)', body: ['小問'], answer: { source: 'supplement', result: ['答'], steps: ['式'] } },
@@ -37,6 +37,12 @@ const all: Filter = { query: '', group: '', sub: '', status: 'all' };
 
 describe('整理と絞り込み', () => {
   it('過去問は新しい年度から並べる', () => expect(sortSets(sets).map((s) => s.id)).toEqual(['b', 'a']));
+  it('演習は授業回、なければ元のPDFのページ順に並べ、同じPDFは1つにまとめる', () => {
+    const ex = (id: string, page: number, session?: number): ProblemSet => ({ id, subject: 'calculus', category: 'exercise', kind: '授業演習', course: '資料', session, title: id, sources: [{ label: '問題', file: 'a.pdf', page }], problems: [] });
+    const list = [ex('p3', 3), ex('p1', 1), ex('s2', 9, 2)];
+    expect(sortSets(list).map((s) => s.id)).toEqual(['s2', 'p1', 'p3']);
+    expect(originalPdfs(list)).toEqual([{ file: 'a.pdf', label: '資料' }]);
+  });
   it('学習チェックの単位は末端の小問', () => expect(setKeys(sets[0])).toEqual(['a/q1-1', 'a/q1-2', 'a/q2']));
   it('全角・半角の違いを無視して大問を探す', () => {
     const hits = filterSets(sets, { ...all, query: 'abc 重積分' }, new Set());

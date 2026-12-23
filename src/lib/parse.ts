@@ -3,7 +3,7 @@ import type { Answer, Block, Problem, ProblemSet, SourcePdf } from '../data/type
 // 問題データ（.md）を ProblemSet に変換する。書き方は README を参照。
 const SECTIONS = { '@解答': 'result', '@途中式': 'steps', '@解説': 'note', '@注記': 'remark' } as const;
 const FIGURE = /^!\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;
-const NUMBER_KEYS = new Set(['unitOrder', 'session', 'year']);
+const NUMBER_KEYS = new Set(['session', 'year']);
 const KEYS = new Set(['subject', 'category', 'kind', 'unit', 'exam', 'title', 'course', ...NUMBER_KEYS]);
 
 /** 空行で段落に分ける。図の行は図になる。 */

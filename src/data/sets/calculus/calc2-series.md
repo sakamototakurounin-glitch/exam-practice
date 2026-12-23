@@ -3,7 +3,6 @@ subject: calculus
 category: exercise
 kind: 授業演習
 unit: 級数
-unitOrder: 1
 course: 微分積分学2（2026年度後期）
 title: 級数の収束（root test・M-test・収束半径）
 pdf: 問題 | calculus/calc2-exercises.pdf | 1

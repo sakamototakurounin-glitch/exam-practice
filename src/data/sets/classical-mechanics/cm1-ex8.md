@@ -3,7 +3,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: 非慣性系と地球の自転
-unitOrder: 4
 course: 期末試験対策 問題集
 title: 大問8 地球の自転と投射運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 8

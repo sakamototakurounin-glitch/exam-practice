@@ -49,8 +49,7 @@ describe('問題データ', () => {
       expect(set.exam).toBeTruthy();
     } else {
       expect(EXERCISE_KINDS).toContain(set.kind);
-      expect(set.unit).toBeTruthy();
-      expect(Number.isFinite(set.unitOrder)).toBe(true);
+      expect(set.course ?? set.sample, 'course（資料名）').toBeTruthy();
     }
     for (const s of set.sources ?? []) {
       expect(existsSync(`public/pdfs/${s.file}`), `PDFがない ${s.file}`).toBe(true);

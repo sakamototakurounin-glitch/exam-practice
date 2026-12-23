@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 宿題
 unit: 平面極座標
-unitOrder: 2
 session: 3
 course: 物理数学1B
 title: 第3週 宿題

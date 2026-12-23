@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 小テスト
 unit: 平面極座標
-unitOrder: 2
 session: 3
 course: 物理数学1B
 title: 第3回 小テスト

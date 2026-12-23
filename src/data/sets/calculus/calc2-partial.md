@@ -3,7 +3,6 @@ subject: calculus
 category: exercise
 kind: 授業演習
 unit: 多変数関数の微分
-unitOrder: 2
 course: 微分積分学2（2026年度後期）
 title: 多変数関数の連続性と偏微分
 pdf: 問題 | calculus/calc2-exercises.pdf | 1

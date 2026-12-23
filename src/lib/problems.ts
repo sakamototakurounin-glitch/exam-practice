@@ -1,4 +1,4 @@
-import { EXERCISE_KINDS, type Block, type ExerciseSet, type Problem, type ProblemSet } from '../data/types';
+import { EXERCISE_KINDS, type Block, type ExerciseSet, type Problem, type ProblemSet, type SourcePdf } from '../data/types';
 
 /** 学習チェックの単位（小問があれば末端の小問、なければ大問そのもの） */
 export const leaves = (p: Problem): Problem[] => (p.parts?.length ? p.parts.flatMap(leaves) : [p]);
@@ -17,15 +17,26 @@ export const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replac
 export type Status = 'all' | 'todo' | 'done';
 export interface Filter { query: string; group: string; sub: string; status: Status }
 
-/** 絞り込みの1段目・2段目：過去問は年度・試験区分、演習は単元・種別 */
-export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.unit);
+/** 絞り込みの1段目・2段目：過去問は年度・試験区分、演習は資料・種別 */
+export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.course ?? 'その他');
 export const subOf = (s: ProblemSet) => (s.category === 'past' ? s.exam : s.kind);
 
+/** まとまった元のPDF（重複なし）。過去問は試験名、演習は資料名で示す */
+export function originalPdfs(sets: ProblemSet[]): SourcePdf[] {
+  const files = new Map<string, SourcePdf>();
+  for (const s of sets) for (const { file } of s.sources ?? []) {
+    if (!files.has(file)) files.set(file, { file, label: s.category === 'past' ? s.title : s.course ?? s.title });
+  }
+  return [...files.values()];
+}
+
+/** 演習は授業回、なければ元のPDFに出てくる順 */
 export function sortSets(sets: ProblemSet[]): ProblemSet[] {
   return [...sets].sort((a, b) => {
     if (a.category === 'past' && b.category === 'past') return (b.year ?? 0) - (a.year ?? 0) || a.exam.localeCompare(b.exam, 'ja');
     const x = a as ExerciseSet, y = b as ExerciseSet;
-    return x.unitOrder - y.unitOrder || (x.session ?? Infinity) - (y.session ?? Infinity) || EXERCISE_KINDS.indexOf(x.kind) - EXERCISE_KINDS.indexOf(y.kind) || a.title.localeCompare(b.title, 'ja');
+    const page = (s: ProblemSet) => s.sources?.[0]?.page ?? 0;
+    return (x.session ?? 999) - (y.session ?? 999) || EXERCISE_KINDS.indexOf(x.kind) - EXERCISE_KINDS.indexOf(y.kind) || page(x) - page(y) || a.title.localeCompare(b.title, 'ja');
   });
 }
 

@@ -3,7 +3,6 @@ subject: linear-algebra
 category: exercise
 kind: 授業演習
 unit: 内積と直交対角化（グラム・シュミット・直交補空間）
-unitOrder: 3
 session: 3
 course: 線形数学2（物理学科）
 title: 演習3

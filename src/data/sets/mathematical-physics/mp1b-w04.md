@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 宿題
 unit: 球座標
-unitOrder: 3
 session: 4
 course: 物理数学1B
 title: 第4週 宿題

@@ -3,7 +3,6 @@ subject: linear-algebra
 category: exercise
 kind: 授業演習
 unit: 一次変換と固有値（表現行列・対角化）
-unitOrder: 2
 session: 2
 course: 線形数学2（物理学科）
 title: 演習2

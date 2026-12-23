@@ -4,7 +4,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: サンプル単元
-unitOrder: 999
 session: 1
 title: 表示確認用サンプル（演習の形式）
 pdf: 演習プリント | sample/sample.pdf

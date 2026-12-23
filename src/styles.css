@@ -71,6 +71,9 @@ progress::-moz-progress-bar { background: var(--accent); }
 .set-meta { color: var(--muted); margin-top: -12px; }
 .pdf-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
 .pdf-links a { padding: 6px 0; }
+.group > .pdf-links { margin: -6px 0 8px; }
+.pdf-list { list-style: none; padding: 0; }
+.pdf-list a { display: block; padding: 10px 0; }
 .remark { margin-top: 12px; padding: 8px 12px; border: 1px dashed var(--muted); border-radius: 8px; font-size: .875rem; }
 .preface { margin-top: 12px; padding: 12px 0; border-block: 1px solid var(--line); }
 .problem { margin-top: 20px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 12px; }

@@ -5,8 +5,8 @@ import { TEX_MACROS, tokenize, type Token } from '../lib/richtext';
 
 const asset = (dir: 'figures' | 'pdfs', path: string) =>
   `./${dir}/${path.split('/').map(encodeURIComponent).join('/')}`;
-export const PdfLink = ({ source: { file, label, page } }: { source: SourcePdf }) => (
-  <a href={asset('pdfs', file) + (page ? `#page=${page}` : '')} target="_blank" rel="noreferrer">元のPDFを見る（{label}{page && ` ${page}ページ`}）</a>
+export const PdfLink = ({ source: { file, label, page }, text }: { source: SourcePdf; text?: string }) => (
+  <a href={asset('pdfs', file) + (page ? `#page=${page}` : '')} target="_blank" rel="noreferrer">{text ?? `元のPDFを見る（${label}${page ? ` ${page}ページ` : ''}）`}</a>
 );
 
 /** 幅に収まらない別行数式を、読める大きさまで縮める。それでも長いものは横スクロールになる。 */

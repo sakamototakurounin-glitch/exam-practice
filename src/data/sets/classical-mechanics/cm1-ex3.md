@@ -3,7 +3,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: 質点系の運動
-unitOrder: 1
 course: 期末試験対策 問題集
 title: 大問3 角運動量・力のモーメント
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 3

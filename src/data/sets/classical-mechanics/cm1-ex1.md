@@ -3,7 +3,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: 質点系の運動
-unitOrder: 1
 course: 期末試験対策 問題集
 title: 大問1 重心・運動量と二質点の運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 1

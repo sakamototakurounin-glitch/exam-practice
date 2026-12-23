@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 宿題
 unit: 勾配・発散・回転・ラプラシアン
-unitOrder: 5
 session: 8
 course: 物理数学1B
 title: 第8週 宿題

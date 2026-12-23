@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 宿題
 unit: グリーン・ガウス・ストークスの定理
-unitOrder: 6
 session: 11
 course: 物理数学1B
 title: 第11週 宿題

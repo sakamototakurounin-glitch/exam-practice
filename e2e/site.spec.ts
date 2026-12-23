@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test.describe.configure({ mode: 'parallel' });
+
 const PAST = '#/s/linear-algebra/set/sample-linear-algebra-past';
 const EXERCISE = '#/s/classical-mechanics/set/sample-classical-mechanics-exercise';
 const problem = (page: Page, id: string) => page.locator(`[data-problem="${id}"]`);
@@ -18,7 +20,7 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await expect(page.locator('.subject h2')).toHaveText(['古典力学', '線形代数', '微分積分学', '物理数学']);
   await page.getByRole('link', { name: /線形代数/ }).click();
   await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '公式一覧']);
-  await page.getByRole('link', { name: /過去問/ }).click();
+  await page.locator('.menu', { hasText: '過去問' }).click();
   await expect(page.locator('.group > h2')).toHaveText(['2000年度']);
   await page.getByRole('link', { name: /大問3/ }).click();
   await expect(problem(page, 'q3')).toBeInViewport();
@@ -57,6 +59,20 @@ test('数式・図・判読不能・元のPDFを表示できる', async ({ page,
   await expect.poll(() => page.locator('figure img').evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
 });
 
+test('まとまった元のPDFを、科目ページと一覧から開ける', async ({ page, request }) => {
+  for (const [path, count] of [['#/s/mathematical-physics', 2], ['#/s/mathematical-physics/exercise', 1]] as const) {
+    await page.goto(`/${path}`);
+    const links = page.locator('.group .pdf-links a, .pdf-list a');
+    await expect(links).toHaveCount(count);
+    for (const link of await links.all()) {
+      const href = (await link.getAttribute('href'))!;
+      expect(href).not.toContain('#page');
+      expect((await request.get(new URL(href, page.url()).href)).headers()['content-type']).toContain('application/pdf');
+    }
+  }
+  await expect(page.locator('.group > h2')).toHaveText(['物理数学1B']);
+});
+
 test('学習済みの記録が残り、進捗と絞り込みに反映される', async ({ page }) => {
   await page.goto(`/${PAST}`);
   await problem(page, 'q2').getByRole('checkbox').check();
@@ -86,10 +102,10 @@ test('公式を単元別に表示し、検索できる', async ({ page }) => {
   await expect(page.locator('.formula h3')).toHaveText(['留数定理']);
 });
 
-test('登録済みの全セットで、数式と図が崩れず、横にはみ出さない', async ({ page }) => {
-  test.setTimeout(120_000);
-  for (const s of ['linear-algebra', 'calculus', 'mathematical-physics']) {
-    await page.goto(`/#/s/${s}/exercise`);
+for (const list of ['classical-mechanics/past', 'classical-mechanics/exercise', 'linear-algebra/exercise', 'calculus/exercise', 'mathematical-physics/past', 'mathematical-physics/exercise']) {
+  test(`登録済みの全セットで、数式と図が崩れず、横にはみ出さない: ${list}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(`/#/s/${list}`);
     await expect(page.locator('.set-title').first()).toBeVisible();
     const links = await page.locator('.set-title').evaluateAll((a) => a.map((e) => e.getAttribute('href')!));
     await fits(page);
@@ -101,11 +117,13 @@ test('登録済みの全セットで、数式と図が崩れず、横にはみ�
       await expect(page.locator('.answer')).toHaveCount(await page.locator('.answer-toggle[aria-controls]').count());
       await expect(page.locator('.katex-error')).toHaveCount(0);
       await expect(page.getByText('解答は未登録です')).toHaveCount(0);
+      // 画面外の図はスクロールするまで読み込まれないので、ここで読み込ませる
+      await page.locator('figure img').evaluateAll((a) => a.forEach((e) => { (e as HTMLImageElement).loading = 'eager'; }));
       await expect.poll(() => page.locator('figure img').evaluateAll((a) => a.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
       await fits(page);
     }
-  }
-});
+  });
+}
 
 test('横にはみ出さず、ダーク表示を切り替えて保存できる', async ({ page }) => {
   for (const path of ['', '#/s/linear-algebra', '#/s/linear-algebra/past', PAST, EXERCISE]) {

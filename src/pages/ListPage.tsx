@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Layout, Progress } from '../components/Layout';
+import { PdfLink } from '../components/RichText';
 import { setsOf } from '../data';
 import type { Category, Subject } from '../data/types';
-import { filterSets, groupOf, problemKeys, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
+import { filterSets, groupOf, originalPdfs, problemKeys, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
 import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
@@ -21,7 +22,11 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
   const hits = filterSets(sets, f, done);
   const groups = new Map<string, Hit[]>();
   hits.forEach((h) => { const g = groupOf(h.set); groups.set(g, [...(groups.get(g) ?? []), h]); });
-  const options = (of: typeof groupOf) => [...new Set(sets.map(of))].map((o) => <option key={o}>{o}</option>);
+  // 選択肢が1つしかない絞り込みは出さない
+  const select = (label: string, of: typeof groupOf, name: 'group' | 'sub') => {
+    const options = [...new Set(sets.map(of))];
+    return options.length > 1 && <label>{label}<select value={f[name]} onChange={(e) => update({ [name]: e.target.value })}><option value="">すべて</option>{options.map((o) => <option key={o}>{o}</option>)}</select></label>;
+  };
   const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
 
   return (
@@ -30,8 +35,8 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
       {sets.length === 0 ? <p className="empty">まだ登録されていません。PDF を追加すると、ここに並びます。</p> : <>
         <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
           <label className="wide">検索<input type="search" value={f.query} placeholder="問題文・分野" onChange={(e) => update({ query: e.target.value })} /></label>
-          <label>{category === 'past' ? '年度' : '単元'}<select value={f.group} onChange={(e) => update({ group: e.target.value })}><option value="">すべて</option>{options(groupOf)}</select></label>
-          <label>{category === 'past' ? '試験区分' : '種別'}<select value={f.sub} onChange={(e) => update({ sub: e.target.value })}><option value="">すべて</option>{options(subOf)}</select></label>
+          {select(category === 'past' ? '年度' : '資料', groupOf, 'group')}
+          {select(category === 'past' ? '試験区分' : '種別', subOf, 'sub')}
           <label>学習状況<select value={f.status} onChange={(e) => update({ status: e.target.value as Status })}><option value="all">すべて</option><option value="todo">未学習あり</option><option value="done">学習済み</option></select></label>
         </form>
         <p className="result-count" role="status">
@@ -41,11 +46,12 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
         {hits.length === 0 && <p className="empty">条件に合う問題はありません。</p>}
         {[...groups].map(([g, list]) => <section key={g} className="group">
           <h2>{g}</h2>
+          <p className="pdf-links">{originalPdfs(list.map((h) => h.set)).map((s, _, all) => <PdfLink key={s.file} source={all.length > 1 ? s : { ...s, label: '全ページ' }} />)}</p>
           {list.map(({ set, problems }) => {
             const keys = setKeys(set);
             return <div className="set-card" key={set.id}>
               <a className="set-title" href={href('s', subject.id, 'set', set.id)}>
-                <strong>{set.title}</strong><span>{[set.course, subOf(set)].filter(Boolean).join(' / ')}</span>
+                <strong>{set.title}</strong><span>{[category === 'past' && set.course, subOf(set)].filter(Boolean).join(' / ')}</span>
               </a>
               <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
               <ul className="set-problems">{problems.map((p) => {

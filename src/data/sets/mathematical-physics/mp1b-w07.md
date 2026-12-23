@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 宿題
 unit: 重積分・線積分・面積分
-unitOrder: 4
 session: 7
 course: 物理数学1B
 title: 第7週 宿題

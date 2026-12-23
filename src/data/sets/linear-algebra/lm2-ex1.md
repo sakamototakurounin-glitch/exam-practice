@@ -3,7 +3,6 @@ subject: linear-algebra
 category: exercise
 kind: 授業演習
 unit: ベクトル空間（一次独立・基底・零空間・和空間）
-unitOrder: 1
 session: 1
 course: 線形数学2（物理学科）
 title: 演習1

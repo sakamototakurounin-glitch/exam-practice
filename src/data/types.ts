@@ -65,9 +65,8 @@ export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 export interface ExerciseSet extends SetBase {
   category: 'exercise';
   kind: ExerciseKind;
-  /** 単元 */
-  unit: string;
-  unitOrder: number;
+  /** 内容（検索と、問題ページの見出しに使う） */
+  unit?: string;
   /** 授業回（なければ省略） */
   session?: number;
 }

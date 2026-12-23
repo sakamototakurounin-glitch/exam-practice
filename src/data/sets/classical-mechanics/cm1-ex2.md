@@ -3,7 +3,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: 質点系の運動
-unitOrder: 1
 course: 期末試験対策 問題集
 title: 大問2 質量の変化・紐の運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 2

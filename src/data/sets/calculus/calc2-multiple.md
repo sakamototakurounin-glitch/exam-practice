@@ -3,7 +3,6 @@ subject: calculus
 category: exercise
 kind: 授業演習
 unit: 重積分
-unitOrder: 3
 course: 微分積分学2（2026年度後期）
 title: 重積分・変数変換・広義積分
 pdf: 問題 | calculus/calc2-exercises.pdf | 3

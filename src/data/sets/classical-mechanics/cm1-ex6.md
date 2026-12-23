@@ -3,7 +3,6 @@ subject: classical-mechanics
 category: exercise
 kind: 授業演習
 unit: 弾性衝突
-unitOrder: 3
 course: 期末試験対策 問題集
 title: 大問6 弾性衝突・スイングバイ
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 6

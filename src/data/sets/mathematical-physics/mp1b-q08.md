@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 小テスト
 unit: 勾配・発散・回転・ラプラシアン
-unitOrder: 5
 session: 8
 course: 物理数学1B
 title: 第8回 小テスト

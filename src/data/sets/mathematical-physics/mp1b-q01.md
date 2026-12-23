@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 小テスト
 unit: ベクトルの微分・曲率
-unitOrder: 1
 session: 1
 course: 物理数学1B
 title: 第1回 小テスト

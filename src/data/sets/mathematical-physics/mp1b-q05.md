@@ -3,7 +3,6 @@ subject: mathematical-physics
 category: exercise
 kind: 小テスト
 unit: 重積分・線積分・面積分
-unitOrder: 4
 session: 5
 course: 物理数学1B
 title: 第5回 小テスト
