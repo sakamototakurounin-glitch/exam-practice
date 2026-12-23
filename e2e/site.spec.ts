@@ -322,3 +322,20 @@ test('クリスマスのデザインでも、横にはみ出さず、解答・�
   await page.getByRole('button', { name: '閉じる' }).click();
   await expect(page.locator('.pdf-dialog')).toHaveCount(0);
 });
+
+test('文字が小のとき、文章は 12px で行間を広げ、短い数式を途中で折らない', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('exam-practice-size', 's'));
+  await page.goto('/#/s/classical-mechanics/set/cm1-ex1');
+  await page.getByRole('button', { name: '解答を見る' }).first().click();
+  const para = page.locator('.problem .para').first();
+  await expect(para).toHaveCSS('font-size', '12px');
+  await expect(para).toHaveCSS('line-height', '22.8px');
+  const broken = await page.locator('.tex-inline.short').evaluateAll((all) => all.filter((e) => {
+    const bases = [...e.querySelectorAll('.base')].map((b) => b.getBoundingClientRect());
+    return bases.some((b) => b.left < bases[0].left - 1);
+  }).length);
+  expect(broken).toBe(0);
+  await fits(page);
+  await page.goto('/#/s/classical-mechanics/formulas');
+  await expect(page.locator('.condition').first()).toHaveCSS('font-size', '12px');
+});

@@ -42,3 +42,7 @@ export function tokenize(src: string): Token[] {
     return { type: 'text', value: s };
   });
 }
+
+/** 文を大まかな文節に分ける。ひらがなの後に漢字・カタカナ・英数字・開き括弧が来るところを切れ目とみなす */
+export const phrases = (text: string): string[] =>
+  text.replace(/([ぁ-ん])([一-龠々ァ-ヶA-Za-z0-9（「])/g, '$1\u200b$2').split('\u200b');

@@ -1,7 +1,7 @@
 import katex from 'katex';
 import { Fragment, memo, useLayoutEffect, useRef, type ReactNode } from 'react';
 import type { Block } from '../data/types';
-import { TEX_MACROS, tokenize, type Token } from '../lib/richtext';
+import { phrases, TEX_MACROS, tokenize, type Token } from '../lib/richtext';
 
 const figure = (path: string) => `./figures/${path.split('/').map(encodeURIComponent).join('/')}`;
 
@@ -36,10 +36,14 @@ function useFit(enabled: boolean, tex: string) {
   return ref;
 }
 
+/** 画面に出る文字数。どの画面幅でも1行に収まる短い数式かどうかの目安にする */
+const SHORT = 24;
+const shownLength = (html: string) => html.slice(html.indexOf('katex-html')).replace(/^[^>]*>|<[^>]*>|[\s\u200b]|&nbsp;/g, '').length;
+
 export const Tex = memo(({ tex, display = false }: { tex: string; display?: boolean }) => {
   const ref = useFit(display, tex);
   const html = katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: 'ignore', macros: TEX_MACROS });
-  return <span ref={ref} className={display ? 'tex-display' : 'tex-inline'} tabIndex={display ? 0 : undefined} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span ref={ref} className={display ? 'tex-display' : shownLength(html) > SHORT ? 'tex-inline' : 'tex-inline short'} tabIndex={display ? 0 : undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 });
 
 // 数式の直後の句読点や閉じ括弧だけが次の行に落ちないよう、数式の側に含める
@@ -57,7 +61,7 @@ export const Text = memo(({ src }: { src: string }) => (
       let text = t.value.slice(all[i - 1]?.type === 'inline' ? closingMark(t).length : 0);
       if (all[i - 1]?.type === 'display') text = text.replace(/^\n/, '');
       if (all[i + 1]?.type === 'display') text = text.replace(/\n$/, '');
-      return <Fragment key={i}>{text}</Fragment>;
+      return <Fragment key={i}>{phrases(text).map((x, k) => <Fragment key={k}>{k > 0 && <wbr />}{x}</Fragment>)}</Fragment>;
     })}
   </>
 ));

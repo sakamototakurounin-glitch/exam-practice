@@ -193,6 +193,15 @@ figcaption { font-size: .875rem; color: var(--muted); }
   .answer { padding: 6px 10px; }
 }
 /* 小でも、補助の文字は 11px を下回らせない */
-:root[data-size='s'] :is(.crumbs, .progress-label, .filters label, .result-count, .set-title span, .set-title small, .topic, .info, .set-meta, .check, .answer h4, .answer-source, .reference, .formula dl, .condition, figcaption, .no-answer) { font-size: 11px; }
+:root[data-size='s'] :is(.crumbs, .progress-label, .filters label, .result-count, .set-title span, .set-title small, .topic, .info, .set-meta, .check, .answer h4, .answer-source, figcaption, .no-answer) { font-size: 11px; }
+/* 小は、行と字の間を広げ、短い数式や語の途中で折らず（文節で折る）、文章は 12px を下回らせない */
+:root[data-size='s'] {
+  & :is(.para, .reference, .formula dl, .condition) { font-size: 1rem; line-height: 1.9; letter-spacing: .035em; word-break: keep-all; }
+  & .katex { letter-spacing: 0; }
+  & .tex-inline.short { white-space: nowrap; }
+  & .para + .para { margin-top: 9px; }
+  & .parts { row-gap: 9px; margin-top: 9px; }
+  & .formula dd { color: var(--ink); }
+}
 .xmas, .sleigh { display: none; }
 @media print { .site-head, .crumbs, .back, .answer-toggle, .check, .pdf-buttons { display: none; } }
