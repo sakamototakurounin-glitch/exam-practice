@@ -3,7 +3,8 @@ subject: linear-algebra
 category: past
 exam: 過去問
 course: 線形数学2（物理学科）
-title: 線形数学2 過去問
+year: 2025
+title: 2025年度 線形数学2 過去問
 pdf: 問題 | linear-algebra/lm2-past-restored.pdf | 1
 pdf: 解答 | linear-algebra/lm2-past-restored.pdf | 2
 answers: pdf

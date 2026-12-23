@@ -3,7 +3,8 @@ subject: calculus
 category: past
 exam: 過去問
 course: 微分積分学2
-title: 微分積分学2 過去問
+year: 2025
+title: 2025年度 微分積分学2 過去問
 pdf: 問題 | calculus/calc2-past-restored.pdf | 1
 pdf: 解答 | calculus/calc2-past-restored.pdf | 3
 answers: pdf
