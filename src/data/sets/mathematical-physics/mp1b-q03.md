@@ -9,6 +9,7 @@ title: 第3回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
 pdf: 解答 | mathematical-physics/mp1b.pdf | 20
 answers: pdf
+important: q1 q3
 ---
 
 # (1) | 極座標の基底

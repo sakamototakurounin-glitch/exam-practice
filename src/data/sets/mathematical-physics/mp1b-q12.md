@@ -9,6 +9,7 @@ title: 第12回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 22
 answers: pdf
+important: q1 q2
 ---
 
 3次元ベクトル場 $\bm A=\bm r/r^3$ について、以下に答えよ。

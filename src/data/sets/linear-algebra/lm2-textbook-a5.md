@@ -8,6 +8,7 @@ title: 第V章 ベクトル空間
 pdf: 問題 | linear-algebra/lm2-textbook-a.pdf | 1-2
 pdf: 解答 | linear-algebra/lm2-textbook-a.pdf | 7-8
 answers: pdf
+important: q5 q8 q9
 ---
 
 ベクトルは特に断らなければ列ベクトルとし、$\langle a_1,\dots,a_r\rangle $ はそれらの張る部分空間を表す。ベクトル空間は有限次元とする。

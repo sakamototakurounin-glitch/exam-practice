@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Layout, Progress } from '../components/Layout';
+import { Stars } from '../components/ProblemView';
 import { PdfButton } from '../components/PdfButton';
 import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
@@ -8,7 +9,7 @@ import { href } from '../lib/router';
 import { useDone } from '../lib/store';
 
 export const categoryName = { past: '過去問', exercise: '授業演習・参考問題' } as const;
-const EMPTY: Filter = { query: '', group: '', sub: '', status: 'all' };
+const EMPTY: Filter = { query: '', group: '', sub: '', status: 'all', stars: '' };
 // 問題を開いて戻ったときに条件が消えないよう、画面を離れても覚えておく
 const remembered = new Map<string, Filter>();
 
@@ -30,8 +31,8 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
   // どの行も同じになる科目名・種別は出さない
   const varies = (of: (s: ProblemSet) => string | undefined) => new Set(sets.map(of)).size > 1;
   const notes = [category === 'past' && varies((s) => s.course) && ((s: ProblemSet) => s.course), varies(subOf) && subOf].filter((x) => !!x);
-  // 大問は、検索や学習状況で探しているときだけ並べる
-  const searching = f.query.trim() !== '' || f.status !== 'all';
+  // 大問は、検索や学習状況・重要度で探しているときだけ並べる
+  const searching = f.query.trim() !== '' || f.status !== 'all' || f.stars !== '';
   const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
 
   return (
@@ -43,6 +44,7 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           {select(category === 'past' ? '年度' : '資料', groupOf, 'group')}
           {select(category === 'past' ? '試験区分' : '種別', subOf, 'sub')}
           <label>学習状況<select value={f.status} onChange={(e) => update({ status: e.target.value as Status })}><option value="all">すべて</option><option value="todo">未学習あり</option><option value="done">学習済み</option></select></label>
+          {category === 'exercise' && <label>重要度<select value={f.stars} onChange={(e) => update({ stars: e.target.value as Filter['stars'] })}><option value="">すべて</option><option value="2">★★</option><option value="1">★☆</option></select></label>}
         </form>
         <p className="result-count" role="status">
           {filtered ? '該当' : '全'} {hits.reduce((n, h) => n + h.problems.length, 0)} 題
@@ -66,7 +68,7 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
               {searching && <ul className="set-problems">{problems.map((p) => {
                 const finished = done.has(progressKey(set.id, p.id));
                 return <li key={p.id}><a href={`${href('s', subject.id, 'set', set.id)}?p=${encodeURIComponent(p.id)}`}>
-                  <span>{p.label}</span>{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
+                  <span>{p.label}</span><Stars of={p} />{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="topic">{p.info}</span>}{finished && <span className="done-mark" role="img" aria-label="学習済み">✓</span>}
                 </a></li>;
               })}</ul>}
             </div>;

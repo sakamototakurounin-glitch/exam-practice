@@ -13,12 +13,20 @@ describe('問題データの読み取り', () => {
       '## (1)', '小問', '@解答', '答', '@途中式', '式', '## (2) {#extra}', '次', '# 問2', '最後', '@解説', '説明');
     expect(set).toMatchObject({ id: 'x', session: 2, sources: [{ label: '問題', file: 'a.pdf', page: 3 }], preface: ['前文'] });
     expect(set.problems).toEqual([
-      { id: 'q1', label: '問1', topic: '分野', info: '10点', body: ['一行目\n二行目', { figure: 'f.png', alt: '図', caption: '図1' }], reference: { title: '定理 A', body: ['注'] }, parts: [
+      { id: 'q1', label: '問1', topic: '分野', info: '10点', stars: 1, body: ['一行目\n二行目', { figure: 'f.png', alt: '図', caption: '図1' }], reference: { title: '定理 A', body: ['注'] }, parts: [
         { id: 'q1-1', label: '(1)', body: ['小問'], answer: { source: 'supplement', result: ['答'], steps: ['式'] } },
         { id: 'extra', label: '(2)', body: ['次'] },
       ] },
-      { id: 'q2', label: '問2', body: ['最後'], answer: { source: 'supplement', note: ['説明'] } },
+      { id: 'q2', label: '問2', stars: 1, body: ['最後'], answer: { source: 'supplement', note: ['説明'] } },
     ]);
+  });
+
+  it('重要度は演習の大問に付き、important に書いたものだけ星2になる', () => {
+    const read = (category: string, ids: string) => parseSet('x', ['---', 'subject: calculus', `category: ${category}`, `important: ${ids}`, '---', '# 大問1', '本文', '## (1)', '小問', '# 例題 {#ex1}', '本文'].join('\n'));
+    expect(read('exercise', 'ex1').problems.map((p) => p.stars)).toEqual([1, 2]);
+    expect(read('exercise', 'ex1').problems[0].parts![0].stars).toBeUndefined();
+    expect(() => read('exercise', 'q9')).toThrow('q9');
+    expect(() => read('past', 'ex1')).toThrow('演習だけ');
   });
 
   it('書き間違いは行番号つきで知らせる', () => {
@@ -34,7 +42,7 @@ const past = (id: string, year: number, exam: string, body: string): ProblemSet 
   problems: [{ id: 'q1', label: '大問1', body: [body], parts: [{ id: 'q1-1', label: '(1)', body: ['小問'] }, { id: 'q1-2', label: '(2)', body: ['小問'], answer: { source: 'pdf', result: ['答えの語'] } }] }, { id: 'q2', label: '大問2', body: ['級数'] }],
 });
 const sets = [past('a', 2022, '前期末', '重積分 ＡＢＣ'), past('b', 2024, '中間', '偏微分')];
-const all: Filter = { query: '', group: '', sub: '', status: 'all' };
+const all: Filter = { query: '', group: '', sub: '', status: 'all', stars: '' };
 
 describe('整理と絞り込み', () => {
   it('過去問は新しい年度から並べる', () => expect(sortSets(sets).map((s) => s.id)).toEqual(['b', 'a']));
@@ -59,6 +67,11 @@ describe('整理と絞り込み', () => {
   it('小問ごとだった記録は、小問がすべて済んだ大問だけを学習済みとして引き継ぐ', () => {
     expect(migrateProgress({ 'a/q1-1': '2026-01-02', 'a/q1-2': '2026-01-01', 'b/q1-1': '2026-01-01', 'b/q2': '2026-01-03', 'なくなった/q1': '2026-01-01' }, sets))
       .toEqual({ 'a/q1': '2026-01-02', 'b/q2': '2026-01-03' });
+  });
+  it('重要度で絞る', () => {
+    const set = { ...sets[0], problems: sets[0].problems.map((p, i) => ({ ...p, stars: (i + 1) as 1 | 2 })) };
+    const f = (stars: Filter['stars']) => filterSets([set], { ...all, stars }, new Set()).flatMap((h) => h.problems.map((p) => p.id));
+    expect([f(''), f('1'), f('2')]).toEqual([['q1', 'q2'], ['q1'], ['q2']]);
   });
   it('学習状況で絞る', () => {
     const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys)).flatMap((h) => h.problems.map((p) => p.id));

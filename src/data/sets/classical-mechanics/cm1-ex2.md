@@ -8,6 +8,7 @@ title: 大問2 質量の変化・紐の運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 2
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 11-12
 answers: pdf
+important: q2
 ---
 
 # A | 水滴の吸収 | 11/18 参考問題2

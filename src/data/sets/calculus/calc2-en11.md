@@ -8,6 +8,7 @@ title: 第11回 重積分・累次積分
 pdf: 問題 | calculus/calc2-enshu.pdf | 21@0-42.9, 21@81.2-93.1, 22@0-47.7, 22@77-96.1
 pdf: 解答 | calculus/calc2-enshu.pdf | 例題11.1=21@42.9-81.2, 例題11.2=22@47.7-77, 39
 answers: pdf
+important: ex1 q1 q3
 ---
 
 # 例題11.1 {#ex1}

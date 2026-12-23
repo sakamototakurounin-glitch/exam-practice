@@ -9,6 +9,7 @@ title: 第9回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 21-22
 answers: pdf
+important: q1 q2 q3
 ---
 
 3次元ベクトル場 $\bm A=(2x^2-y^2z,\ y^2+z^2,\ xyz)$ について、次の量を計算せよ。

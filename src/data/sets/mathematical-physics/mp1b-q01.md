@@ -9,6 +9,7 @@ title: 第1回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
 pdf: 解答 | mathematical-physics/mp1b.pdf | 20
 answers: pdf
+important: q5
 ---
 
 質点の位置ベクトルが $\bm r(t)=R\{\cos(\alpha t^2)\ih+\sin(\alpha t^2)\jh\}$、$\alpha>0$ で与えられる。ここで $\ih=(1,0),\ \jh=(0,1)$ とする。

@@ -8,6 +8,7 @@ title: 第VII章 内積空間
 pdf: 問題 | linear-algebra/lm2-textbook-b.pdf | 3-4
 pdf: 解答 | linear-algebra/lm2-textbook-b.pdf | 9-12
 answers: pdf
+important: q2
 ---
 
 ベクトル空間は有限次元とする。$\mathbb R[x]_n$ は次数 $n$ 以下の実係数多項式の空間、$\langle \cdots\rangle $ は生成する部分空間を表す。

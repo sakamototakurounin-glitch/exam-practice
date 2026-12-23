@@ -8,6 +8,7 @@ title: 第VI章 線形写像
 pdf: 問題 | linear-algebra/lm2-textbook-b.pdf | 2
 pdf: 解答 | linear-algebra/lm2-textbook-b.pdf | 7-8
 answers: pdf
+important: q1
 ---
 
 ベクトル空間は有限次元とする。$\mathbb R[x]_n$ は次数 $n$ 以下の実係数多項式の空間、$\langle \cdots\rangle $ は生成する部分空間を表す。

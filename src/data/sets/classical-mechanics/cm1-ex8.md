@@ -8,6 +8,7 @@ title: 大問8 地球の自転と投射運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 8
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 21-22
 answers: pdf
+important: q1 q2 q3
 ---
 
 # A | 地表の局所座標での運動方程式 | 12/14 課題

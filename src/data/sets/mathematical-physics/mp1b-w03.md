@@ -9,6 +9,7 @@ title: 第3週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 3
 pdf: 解答 | mathematical-physics/mp1b.pdf | 11
 answers: pdf
+important: q2
 ---
 
 # 大問1 | 極座標の基底

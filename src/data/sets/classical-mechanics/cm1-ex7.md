@@ -8,6 +8,7 @@ title: 大問7 回転座標系・見かけの力
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 7
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 19-20
 answers: pdf
+important: q3
 ---
 
 # A | 二次元の回転座標系 | 12/9 参考問題

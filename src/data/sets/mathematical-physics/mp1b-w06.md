@@ -9,6 +9,7 @@ title: 第6週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 4
 pdf: 解答 | mathematical-physics/mp1b.pdf | 13-14
 answers: pdf
+important: q1 q5 q6
 ---
 
 # 大問1 | ヤコビアン

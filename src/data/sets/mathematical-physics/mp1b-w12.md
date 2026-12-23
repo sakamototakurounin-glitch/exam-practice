@@ -9,6 +9,7 @@ title: 第12週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 7
 pdf: 解答 | mathematical-physics/mp1b.pdf | 19
 answers: pdf
+important: q1 q2
 ---
 
 # 大問1 | ガウスの定理

@@ -134,6 +134,21 @@ test('PDFを、いまのページの上に重ねて表示し、閉じると元�
   expect(page.context().pages()).toHaveLength(1);
 });
 
+test('演習の大問に重要度の星が付き、絞り込める', async ({ page }) => {
+  await page.goto('/#/s/linear-algebra/past');
+  await expect(page.getByRole('combobox', { name: '重要度' })).toHaveCount(0);
+  await page.goto('/#/s/linear-algebra/exercise');
+  const stars = page.locator('.set-problems .stars');
+  const count = async (value: string) => { await page.getByRole('combobox', { name: '重要度' }).selectOption(value); return stars.allTextContents(); };
+  const two = await count('2'), one = await count('1');
+  expect(new Set(two)).toEqual(new Set(['★★']));
+  expect(new Set(one)).toEqual(new Set(['★☆']));
+  expect(one.length).toBeGreaterThan(two.length);
+  await fits(page);
+  await page.goto('/#/s/linear-algebra/set/lm2-ex3');
+  await expect(page.locator('.problem h2 .stars')).toHaveText(['★★', '★★', '★★', '★★', '★☆']);
+});
+
 test('学習済みの記録が残り、進捗と絞り込みに反映される', async ({ page }) => {
   await page.goto(`/${PAST}`);
   await problem(page, 'q2').getByRole('checkbox').check();

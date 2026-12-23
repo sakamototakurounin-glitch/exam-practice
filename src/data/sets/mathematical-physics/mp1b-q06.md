@@ -9,6 +9,7 @@ title: 第6回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
 pdf: 解答 | mathematical-physics/mp1b.pdf | 21
 answers: pdf
+important: q1 q3
 ---
 
 # (1) | 面積要素・体積要素

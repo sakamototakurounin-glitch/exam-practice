@@ -9,6 +9,7 @@ title: 第9週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 6
 pdf: 解答 | mathematical-physics/mp1b.pdf | 16-17
 answers: pdf
+important: q3 q4
 ---
 
 # 大問1 | 平面の発散と回転

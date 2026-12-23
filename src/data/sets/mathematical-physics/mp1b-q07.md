@@ -9,6 +9,7 @@ title: 第7回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 21
 answers: pdf
+important: q2
 ---
 
 # (1) | 線積分

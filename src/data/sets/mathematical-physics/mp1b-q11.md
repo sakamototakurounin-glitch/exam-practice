@@ -9,6 +9,7 @@ title: 第11回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 22
 answers: pdf
+important: q1
 ---
 
 # (1) | ガウスの定理・ストークスの定理

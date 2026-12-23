@@ -8,6 +8,7 @@ title: 第4回 整級数・項別積分
 pdf: 問題 | calculus/calc2-enshu.pdf | 7@0-16.7, 7@71.9-80.8, 8@0-22, 8@70.7-90
 pdf: 解答 | calculus/calc2-enshu.pdf | 例題4.1=7@16.7-71.9, 例題4.2=8@22-70.7, 33
 answers: pdf
+important: ex1 q1
 ---
 
 # 例題4.1 {#ex1}

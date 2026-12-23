@@ -3,7 +3,7 @@
   color-scheme: light;
   /* カードの外（夜空の上） */
   --bg: #0f2a4a; --surface: #fffaf0; --ink: #fff8e6; --muted: #c9dcee; --line: #e3c47a;
-  --accent: #ffd97a; --on-accent: #fff; --answer: #b80f22; --answer-bg: #fff0ea; --mark: #ffe08a;
+  --accent: #ffd97a; --on-accent: #fff; --answer: #b80f22; --answer-bg: #fff0ea; --mark: #ffe08a; --star: #c27c00;
 }
 [data-theme='christmas'] {
   /* カードの中（クリーム色の紙の上） */

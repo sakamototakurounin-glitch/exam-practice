@@ -24,7 +24,7 @@ const problemText = (p: Problem): string =>
 export const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[$\\{}*]/g, '');
 
 export type Status = 'all' | 'todo' | 'done';
-export interface Filter { query: string; group: string; sub: string; status: Status }
+export interface Filter { query: string; group: string; sub: string; status: Status; /** 重要度。'' はすべて */ stars: '' | '1' | '2' }
 
 /** 絞り込みの1段目・2段目：過去問は年度・試験区分、演習は資料・種別 */
 export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.course ?? 'その他');
@@ -63,6 +63,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
       const problems = set.problems.filter((p) => {
         const text = normalize(`${head} ${problemText(p)}`);
         if (!words.every((w) => text.includes(w))) return false;
+        if (f.stars && String(p.stars) !== f.stars) return false;
         if (f.status === 'all') return true;
         return done.has(progressKey(set.id, p.id)) === (f.status === 'done');
       });

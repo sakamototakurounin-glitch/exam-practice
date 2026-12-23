@@ -30,6 +30,8 @@ export interface Problem {
   topic?: string;
   /** 配点・出題日など、見出しに添える情報 */
   info?: string;
+  /** 期末対策としての重要度。演習の大問だけに付く */
+  stars?: 1 | 2;
   body: Block[];
   /** 問題に添えられた定理・基本事項。折りたたんで表示する */
   reference?: { title: string; body: Block[] };

@@ -9,6 +9,7 @@ title: 第7週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 4-5
 pdf: 解答 | mathematical-physics/mp1b.pdf | 14-15
 answers: pdf
+important: q5 q8
 ---
 
 # 大問1 | 線積分

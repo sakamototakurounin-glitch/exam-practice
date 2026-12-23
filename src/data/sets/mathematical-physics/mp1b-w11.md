@@ -9,6 +9,7 @@ title: 第11週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 6-7
 pdf: 解答 | mathematical-physics/mp1b.pdf | 18-19
 answers: pdf
+important: q3 q7
 ---
 
 # 大問1 | グリーンの定理

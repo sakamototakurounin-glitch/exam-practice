@@ -8,6 +8,7 @@ title: 第VI章 線形写像
 pdf: 問題 | linear-algebra/lm2-textbook-a.pdf | 3-5
 pdf: 解答 | linear-algebra/lm2-textbook-a.pdf | 9-11
 answers: pdf
+important: q7 q8 q9 q10
 ---
 
 ベクトルは特に断らなければ列ベクトルとし、$\langle a_1,\dots,a_r\rangle $ はそれらの張る部分空間を表す。ベクトル空間は有限次元とする。

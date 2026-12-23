@@ -9,6 +9,7 @@ title: 演習3
 pdf: 問題 | linear-algebra/lm2-exercises-1-3.pdf | 3
 pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 8-10
 answers: pdf
+important: q1 q2 q3 q4
 ---
 
 # 大問1 | グラム・シュミットの直交化

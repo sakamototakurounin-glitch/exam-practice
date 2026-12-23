@@ -9,6 +9,7 @@ title: 第2回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
 pdf: 解答 | mathematical-physics/mp1b.pdf | 20
 answers: pdf
+important: q1 q2
 ---
 
 時刻 $t$ での位置が $\bm r=(t,ct^2)$ で表される質点の2次元運動を考える（$c>0$）。

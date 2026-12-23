@@ -8,6 +8,7 @@ title: 大問3 角運動量・力のモーメント
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 3
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 13
 answers: pdf
+important: q1
 ---
 
 # A | 多質点系の角運動量 | 11/23 参考問題1〜4

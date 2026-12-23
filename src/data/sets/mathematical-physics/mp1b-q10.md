@@ -9,6 +9,7 @@ title: 第10回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 22
 answers: pdf
+important: q2
 ---
 
 原点からの距離 $r$ のみに依存する3次元スカラー関数 $F(r)$ について、$\nabla^2F$ を以下の手順で計算せよ。

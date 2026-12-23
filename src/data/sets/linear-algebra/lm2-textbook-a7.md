@@ -8,6 +8,7 @@ title: 第VII章 内積空間
 pdf: 問題 | linear-algebra/lm2-textbook-a.pdf | 6
 pdf: 解答 | linear-algebra/lm2-textbook-a.pdf | 12-13
 answers: pdf
+important: q3 q4 q5
 ---
 
 ベクトルは特に断らなければ列ベクトルとし、$\langle a_1,\dots,a_r\rangle $ はそれらの張る部分空間を表す。ベクトル空間は有限次元とする。

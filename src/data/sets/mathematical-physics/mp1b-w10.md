@@ -9,6 +9,7 @@ title: 第10週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 6
 pdf: 解答 | mathematical-physics/mp1b.pdf | 17
 answers: pdf
+important: q4
 ---
 
 # 大問1 | 極座標の勾配

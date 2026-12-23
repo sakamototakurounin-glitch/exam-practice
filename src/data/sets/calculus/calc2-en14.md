@@ -8,6 +8,7 @@ title: 第14回 広義重積分
 pdf: 問題 | calculus/calc2-enshu.pdf | 28@0-20, 29@0-19.7, 30@0-33.5
 pdf: 解答 | calculus/calc2-enshu.pdf | 例題14.1=28@20-75.9, 例題14.2=29@19.7-93.2, 41-42
 answers: pdf
+important: ex2 q1 q2
 ---
 
 # 例題14.1 {#ex1}

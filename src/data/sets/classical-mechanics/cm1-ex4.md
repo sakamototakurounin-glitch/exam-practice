@@ -8,6 +8,7 @@ title: 大問4 連成振動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 4
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 14-15
 answers: pdf
+important: q1
 ---
 
 # A | 二質点の連成振動 | 11/30 参考問題1

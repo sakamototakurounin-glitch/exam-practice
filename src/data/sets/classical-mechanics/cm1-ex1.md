@@ -8,6 +8,7 @@ title: 大問1 重心・運動量と二質点の運動
 pdf: 問題 | classical-mechanics/cm1-exercises.pdf | 1
 pdf: 解答 | classical-mechanics/cm1-exercises.pdf | 10
 answers: pdf
+important: q1 q2
 ---
 
 # A | ばねで結ばれた二質点 | 11/16 課題

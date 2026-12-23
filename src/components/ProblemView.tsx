@@ -25,8 +25,12 @@ const AnswerView = ({ id, list }: { id: string; list: Entry[] }) => (
   </div>
 );
 
+/** 期末対策としての重要度 */
+export const Stars = ({ of: { stars } }: { of: Problem }) =>
+  stars ? <span className="stars" role="img" aria-label={`重要度 星${stars}`}>{stars === 2 ? '★★' : '★☆'}</span> : null;
+
 const Heading = ({ p, level: H }: { p: Problem; level: 'h2' | 'h3' }) =>
-  <H>{p.label}{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="info">{p.info}</span>}</H>;
+  <H>{p.label}<Stars of={p} />{p.topic && <span className="topic">{p.topic}</span>}{p.info && <span className="info">{p.info}</span>}</H>;
 
 const Body = ({ p, lead }: { p: Problem; lead?: ReactNode }) => (
   <>

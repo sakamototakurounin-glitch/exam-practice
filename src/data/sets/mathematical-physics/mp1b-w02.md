@@ -9,6 +9,7 @@ title: 第2週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 3
 pdf: 解答 | mathematical-physics/mp1b.pdf | 11
 answers: pdf
+important: q1
 ---
 
 # 大問1 | 曲率半径

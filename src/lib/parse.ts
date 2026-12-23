@@ -42,6 +42,7 @@ export function parseSet(id: string, src: string): ProblemSet {
 
   const meta: Record<string, unknown> = {};
   const sources: SourcePdf[] = [];
+  let important: string[] = [];
   let source: Answer['source'] = 'pdf';
   lines.slice(1, end).forEach((line, i) => {
     if (!line.trim()) return;
@@ -51,6 +52,7 @@ export function parseSet(id: string, src: string): ProblemSet {
       const parts = spec ? pdfParts(spec) ?? fail(i + 2, `ページの書き方が違います: ${spec}`) : undefined;
       sources.push({ label, file, ...(parts && { page: parts[0].page, parts }) });
     } else if (key === 'answers') source = value === 'pdf' || value === 'supplement' ? value : fail(i + 2, 'answers は pdf か supplement');
+    else if (key === 'important') important = value.trim().split(/\s+/);
     else if (key === 'sample') meta.sample = value === 'true';
     else if (KEYS.has(key)) meta[key] = NUMBER_KEYS.has(key) ? Number(value) : value;
     else fail(i + 2, `知らない項目 ${key}`);
@@ -98,6 +100,10 @@ export function parseSet(id: string, src: string): ProblemSet {
     } else buffer.push(line);
   });
   flush();
+
+  for (const x of important) if (!problems.some((p) => p.id === x)) fail(1, `important の ${x} という大問はない`);
+  if (meta.category === 'exercise') for (const p of problems) p.stars = important.includes(p.id) ? 2 : 1;
+  else if (important.length) fail(1, 'important は演習だけに付ける');
 
   return { ...meta, id, ...(sources.length && { sources }), ...(preface.length && { preface }), problems } as unknown as ProblemSet;
 }

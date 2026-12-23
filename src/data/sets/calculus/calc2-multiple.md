@@ -8,6 +8,7 @@ title: 重積分・変数変換・広義積分
 pdf: 問題 | calculus/calc2-exercises.pdf | 3-4
 pdf: 解答 | calculus/calc2-exercises-answers.pdf | 4-6
 answers: pdf
+important: q10 q11 q13 ex2
 ---
 
 # 例題 | 重積分の直接計算 {#ex1}

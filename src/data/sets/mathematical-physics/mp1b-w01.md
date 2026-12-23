@@ -9,6 +9,7 @@ title: 第1週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 3
 pdf: 解答 | mathematical-physics/mp1b.pdf | 10
 answers: pdf
+important: q5
 ---
 
 # 大問1 | 積の微分

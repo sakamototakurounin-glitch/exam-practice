@@ -9,6 +9,7 @@ title: 演習2
 pdf: 問題 | linear-algebra/lm2-exercises-1-3.pdf | 2
 pdf: 解答 | linear-algebra/lm2-exercises-1-3.pdf | 6-7
 answers: pdf
+important: q3 q4 q5
 ---
 
 # 大問1 | 表現行列

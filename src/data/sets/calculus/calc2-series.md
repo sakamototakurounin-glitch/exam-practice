@@ -8,6 +8,7 @@ title: 級数の収束（root test・M-test・収束半径）
 pdf: 問題 | calculus/calc2-exercises.pdf | 1
 pdf: 解答 | calculus/calc2-exercises-answers.pdf | 1
 answers: pdf
+important: q1 q3
 ---
 
 # 大問1 | 正項級数の収束判定 | 9/16 出題 {#q1}

@@ -8,6 +8,7 @@ title: 第9回 極値
 pdf: 問題 | calculus/calc2-enshu.pdf | 17@0-16.5, 17@56.3-68, 18@0-11.3, 18@89.3-93.2
 pdf: 解答 | calculus/calc2-enshu.pdf | 例題9.1=17@16.5-56.3, 例題9.2=18@11.3-89.3, 37-38
 answers: pdf
+important: ex1 q1
 ---
 
 # 例題9.1 | D ≠ 0 の場合 {#ex1}

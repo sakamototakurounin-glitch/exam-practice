@@ -9,6 +9,7 @@ title: 第8回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 9
 pdf: 解答 | mathematical-physics/mp1b.pdf | 21
 answers: pdf
+important: q1 q2
 ---
 
 # (1) | r の関数の勾配

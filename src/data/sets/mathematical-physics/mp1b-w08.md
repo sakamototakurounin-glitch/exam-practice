@@ -9,6 +9,7 @@ title: 第8週 宿題
 pdf: 問題 | mathematical-physics/mp1b.pdf | 5
 pdf: 解答 | mathematical-physics/mp1b.pdf | 15-16
 answers: pdf
+important: q1 q2 q4 q6
 ---
 
 # 大問1 | ベクトル場の図示

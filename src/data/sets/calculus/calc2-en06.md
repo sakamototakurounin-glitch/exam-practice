@@ -8,6 +8,7 @@ title: 第6回 偏導関数・調和関数
 pdf: 問題 | calculus/calc2-enshu.pdf | 11@0-19.7, 11@46.5-57.3, 12@0-32.6, 12@52.9-62.2
 pdf: 解答 | calculus/calc2-enshu.pdf | 例題6.1=11@19.7-46.5, 例題6.2=12@32.6-52.9, 34-35
 answers: pdf
+important: ex1 q1
 ---
 
 # 例題6.1 {#ex1}

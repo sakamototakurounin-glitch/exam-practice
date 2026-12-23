@@ -9,6 +9,7 @@ title: 第4回 小テスト
 pdf: 問題 | mathematical-physics/mp1b.pdf | 8
 pdf: 解答 | mathematical-physics/mp1b.pdf | 20-21
 answers: pdf
+important: q1 q2
 ---
 
 # (1) | 球座標の定義
