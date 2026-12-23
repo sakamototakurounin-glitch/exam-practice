@@ -6,7 +6,8 @@
 - 過去問は年度・試験区分別、授業演習・参考問題は資料ごとに授業回（なければ元の PDF）の順
 - まとまった元の PDF は、一覧から開ける
 - 検索、絞り込み、大問ごとの学習済みチェック（記録はそのブラウザの localStorage に保存）
-- 元の PDF をページの上に重ねて表示（PDF.js）、ダーク表示、PC・iPad・スマートフォン対応
+- 元の PDF をページの上に重ねて表示（PDF.js）、PC・iPad・スマートフォン対応
+- 右上の歯車から、デザイン（ノーマル・ダーク・クリスマス）と文字の大きさ（小・中・大）を選べる。クリスマスの見た目は `src/christmas.css` と `public/christmas/`（イラストは Microsoft の [Fluent Emoji](https://github.com/microsoft/fluentui-emoji)、MIT ライセンス）
 
 構成は React・TypeScript・Vite・KaTeX です。サーバーは使いません。
 

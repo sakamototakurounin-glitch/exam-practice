@@ -1,0 +1,137 @@
+/* クリスマスのデザイン。すべて data-theme='christmas' のときだけ効く */
+:root[data-theme='christmas'] {
+  color-scheme: light;
+  /* カードの外（夜空の上） */
+  --bg: #0f2a4a; --surface: #fffaf0; --ink: #fff8e6; --muted: #c9dcee; --line: #e3c47a;
+  --accent: #ffd97a; --on-accent: #fff; --answer: #b80f22; --answer-bg: #fff0ea; --mark: #ffe08a;
+}
+[data-theme='christmas'] {
+  /* カードの中（クリーム色の紙の上） */
+  & :is(.subject, .menu, .set-card, .problem, .formula, .pdf-dialog, .settings, .filters input, .filters select) {
+    --ink: #2b1a14; --muted: #6d574c; --accent: #14573a;
+    color: var(--ink);
+  }
+  & body { background: linear-gradient(#0a1c3a, #14406b 60%, #2b6a8f) fixed, #0f2a4a; }
+  & button, & .pdf-button, & .back { transition: transform .15s; }
+  & button:active, & .pdf-button:active, & .back:active { transform: scale(.95); }
+
+  /* 背景：月・星・降る雪・雪の丘 */
+  & .xmas { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; background: url('/christmas/stars.svg'), linear-gradient(#0a1c3a, #14406b 60%, #2b6a8f); }
+  & .xmas i { position: absolute; background: center / contain no-repeat; }
+  & .xmas .moon { top: 84px; right: 4%; width: 58px; height: 58px; background-image: url('/christmas/full-moon.webp'); filter: drop-shadow(0 0 18px #ffe9a8); }
+  & .xmas .snow { --tile: 260px; inset: calc(var(--tile) * -1) calc(var(--tile) * -1) 0 0; background: url('/christmas/snow1.svg') 0 0 / var(--tile); animation: snow 22s linear infinite; }
+  & .xmas .s2 { --tile: 340px; background-image: url('/christmas/snow2.svg'); animation-duration: 17s; }
+  & .xmas .s3 { --tile: 460px; background-image: url('/christmas/snow3.svg'); animation-duration: 14s; }
+  & .land { position: absolute; inset: auto 0 0; height: 150px; background: url('/christmas/hills.svg') center / 100% 100% no-repeat; }
+  & .land i { bottom: var(--b, 22px); left: var(--x); width: var(--w); height: var(--w); background-position: bottom; }
+  & .land .fir { --w: 56px; --b: 74px; --x: 6%; background-image: url('/christmas/evergreen-tree.webp'); }
+  & .land .fir + .fir { --w: 42px; --x: 20%; --b: 82px; }
+  & .land .fir + .fir + .fir { --w: 50px; --x: 58%; --b: 84px; }
+  & .land .house { --w: 74px; --x: 32%; --b: 72px; background-image: url('/christmas/house.webp'); }
+  & .land .tree { --w: 118px; --x: calc(100% - 118px); --b: 18px; background-image: url('/christmas/christmas-tree.webp'); filter: drop-shadow(0 0 12px rgb(255 224 130 / .7)); }
+  & .land .snowman { --w: 74px; --x: calc(100% - 262px); --b: 12px; background-image: url('/christmas/snowman.webp'); }
+  & .land .santa { --w: 66px; --x: calc(100% - 184px); --b: 8px; background-image: url('/christmas/santa-claus.webp'); transform-origin: bottom; animation: sway 3s ease-in-out infinite; }
+  & .land .gift { --w: 38px; --x: calc(100% - 40px); --b: 6px; background-image: url('/christmas/wrapped-gift.webp'); }
+  & .land :is(.bear, .deer, .penguin) { display: none; }
+  @media (min-width: 1000px) {
+    & .land { height: 200px; }
+    & .land .deer { display: block; --w: 104px; --x: 10%; --b: 40px; background-image: url('/christmas/deer.webp'); }
+    & .land .penguin { display: block; --w: 60px; --x: 4%; --b: 20px; background-image: url('/christmas/penguin.webp'); }
+    & .land .bear { display: block; --w: 64px; --x: 19%; --b: 14px; background-image: url('/christmas/teddy-bear.webp'); }
+    & .land .tree { --w: 180px; --x: calc(100% - 190px); }
+    & .land .gift { --w: 58px; --x: calc(100% - 66px); }
+    & .land .santa { --w: 92px; --x: calc(100% - 270px); }
+    & .land .snowman { --w: 96px; --x: calc(100% - 380px); }
+  }
+
+  /* 上の帯：夜空を横切るそりと、電飾 */
+  & .site-head { position: relative; border-bottom: 3px solid #e3b84f; background: url('/christmas/stars.svg') 40px 0, linear-gradient(100deg, #7d0d20, #b3152c 50%, #7d0d20); }
+  & .site-head::before, & .site-head::after { content: ''; position: absolute; z-index: 1; inset: 100% 0 auto; height: 30px; background: url('/christmas/lights1.svg') 0 0 repeat-x; pointer-events: none; animation: twinkle 1.6s ease-in-out infinite alternate; }
+  & .site-head::after { background-image: url('/christmas/lights2.svg'); animation-delay: -1.6s; }
+  & .sleigh { display: block; flex: 1; align-self: stretch; overflow: hidden; container-type: inline-size; }
+  & .sleigh::before { content: ''; display: block; width: 140px; height: 40px; margin-top: 2px; background: url('/christmas/sleigh.webp') center / contain no-repeat; animation: fly 14s linear infinite; }
+  & .brand { background: url('/christmas/house.webp') center / 38px no-repeat; }
+  & .brand svg { display: none; }
+  & .gear { position: relative; border-radius: 50%; color: #fff3c9; }
+  & .gear::before { content: ''; position: absolute; z-index: 0; inset: 3px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, #7fd6a0, #1f8a55 45%, #0c4a2c); box-shadow: 0 0 0 2px #e3b84f; }
+  & .gear svg { position: relative; width: 24px; height: 24px; }
+  & main { padding-top: 28px; padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  & h1::before { content: ''; display: inline-block; width: 1.25em; height: 1.25em; margin-right: 6px; vertical-align: -.25em; background: url('/christmas/glowing-star.webp') center / contain no-repeat; }
+
+  /* カード：上に雪が積もる */
+  & :is(.subject, .menu, .problem, .formula) { position: relative; border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 4px 14px rgb(0 0 0 / .28); }
+  & :is(.subject, .menu, .problem, .formula)::before { content: ''; position: absolute; inset: -8px -3px auto; height: 20px; border-radius: 12px 12px 0 0; background: url('/christmas/snowcap.svg') 0 0 repeat-x; pointer-events: none; }
+  & :is(.subjects, .menus) { gap: 18px; }
+  & .subjects { margin-top: 16px; }
+  & :is(.subject, .menu) { padding: 18px 96px 14px 16px; }
+  & :is(.subject, .menu)::after { content: ''; position: absolute; right: 14px; top: 50%; width: 70px; height: 70px; margin-top: -32px; background: center / contain no-repeat; }
+  & .subject::after, & .menu::after { background-image: url('/christmas/santa-claus.webp'); }
+  & :nth-child(2) > .subject::after { background-image: url('/christmas/christmas-tree.webp'); }
+  & :nth-child(3) > .subject::after { background-image: url('/christmas/snowman.webp'); }
+  & :nth-child(4) > .subject::after { background-image: url('/christmas/deer.webp'); }
+  & .menu:nth-child(1)::after { background-image: url('/christmas/wrapped-gift.webp'); }
+  & .menu:nth-child(2)::after { background-image: url('/christmas/teddy-bear.webp'); }
+  & .menu:nth-child(3)::after { background-image: url('/christmas/mrs-claus.webp'); }
+  & :is(.subject, .menu):hover::after { animation: sway .8s ease-in-out infinite; }
+  & .problem { margin-top: 24px; padding-top: 16px; }
+  & .formula { margin: 20px 0 0; padding-top: 16px; }
+  & .problem h2::before { content: ''; display: inline-block; width: 1.3em; height: 1.3em; margin-right: 6px; vertical-align: -.3em; background: url('/christmas/candy.webp') center / contain no-repeat; }
+  /* カードの右上に座る仲間たち */
+  & .problem::after { content: ''; position: absolute; right: 14px; top: -27px; width: 36px; height: 36px; background: url('/christmas/snowman.webp') bottom / contain no-repeat; pointer-events: none; }
+  & .problem:nth-of-type(5n + 2)::after { background-image: url('/christmas/teddy-bear.webp'); }
+  & .problem:nth-of-type(5n + 3)::after { background-image: url('/christmas/penguin.webp'); }
+  & .problem:nth-of-type(5n + 4)::after { background-image: url('/christmas/wrapped-gift.webp'); }
+  & .problem:nth-of-type(5n)::after { background-image: url('/christmas/polar-bear.webp'); }
+  /* 雪の丘に重なっても読めるように、濃い下地を付ける */
+  & .group > h2 { padding: 2px 10px 2px 38px; border-radius: 10px 10px 0 0; background: url('/christmas/bell.webp') 8px center / 24px no-repeat, rgb(10 28 58 / .82); }
+  & :is(h1, .crumbs, .set-meta, .preface, .filters label, .result-count, .empty) { text-shadow: 0 1px 3px #0a1c3a; }
+  & .set-card { padding-left: 9px; background: repeating-linear-gradient(135deg, #d4152f 0 7px, #fff 7px 14px) 0 0 / 9px 100% no-repeat, var(--surface); overflow: hidden; margin-bottom: 8px; box-shadow: 0 3px 10px rgb(0 0 0 / .25); }
+  & .answer { border: 2px dashed #e58a8f; }
+
+  /* 進み具合：キャンディの棒 */
+  & progress { height: 10px; border-radius: 5px; background: #ecdcc0; }
+  & progress::-webkit-progress-bar { background: #ecdcc0; }
+  & progress::-webkit-progress-value { border-radius: 5px; background: repeating-linear-gradient(120deg, #d4152f 0 7px, #fff 7px 12px); }
+  & progress::-moz-progress-bar { border-radius: 5px; background: repeating-linear-gradient(120deg, #d4152f 0 7px, #fff 7px 12px); }
+
+  /* 専用のボタン */
+  /* 解答：キャンディの縁取りとベル */
+  & .answer-toggle { min-height: 42px; padding: 0 16px 0 38px; border: 4px solid transparent; border-radius: 21px; color: #a50f22; background: url('/christmas/bell.webp') 8px center / 24px no-repeat padding-box, linear-gradient(#fffdf6, #ffeccb) padding-box, repeating-linear-gradient(135deg, #d4152f 0 7px, #fff 7px 14px) border-box; box-shadow: 0 2px 6px rgb(90 20 10 / .35); }
+  & .answer-toggle[aria-expanded='true'] { color: #fff; background: url('/christmas/wrapped-gift.webp') 8px center / 24px no-repeat padding-box, linear-gradient(#23905a, #0f5a36) padding-box, repeating-linear-gradient(135deg, #1c7a4a 0 7px, #fff 7px 14px) border-box; }
+  /* PDF：リボンを掛けたプレゼント */
+  & .pdf-buttons { gap: 12px; margin: 18px 0 12px; }
+  & .pdf-button { position: relative; padding-left: 46px; border: 2px solid #ffd97a; border-radius: 10px; background: linear-gradient(90deg, transparent 17px, #ffe08a 17px, #e0a92f 29px, transparent 29px), linear-gradient(#db2039, #a30c22); box-shadow: 0 3px 10px rgb(0 0 0 / .35); }
+  & .pdf-button:nth-child(even) { background: linear-gradient(90deg, transparent 17px, #ffe08a 17px, #e0a92f 29px, transparent 29px), linear-gradient(#23905a, #0c5030); }
+  & .pdf-button::before { content: ''; position: absolute; left: 0; top: -18px; width: 44px; height: 32px; background: url('/christmas/ribbon.webp') center / contain no-repeat; }
+  /* 戻る：トナカイ */
+  & .back { padding-right: 56px; border: 3px solid #fff; background: url('/christmas/deer.webp') calc(100% - 12px) center / auto 36px no-repeat, linear-gradient(#d81e37, #970b20); color: #fff; }
+  /* 学習済み：星が灯る */
+  & .check input { appearance: none; width: 34px; height: 34px; border-radius: 50%; background: url('/christmas/star.webp') center / 22px no-repeat, #f3e6cd; background-blend-mode: luminosity; box-shadow: inset 0 0 0 2px #cdb583; cursor: pointer; }
+  & .check input:checked { background: url('/christmas/glowing-star.webp') center / 30px no-repeat, #14573a; background-blend-mode: normal; box-shadow: inset 0 0 0 2px #e3b84f, 0 0 10px #ffd23f; animation: pop .35s; }
+  & .text-button { color: var(--accent); }
+
+  /* PDF の重ね表示と設定 */
+  & .pdf-frame header { border-bottom: 6px solid; border-image: repeating-linear-gradient(135deg, #d4152f 0 9px, #fff 9px 18px) 6; }
+  & .pdf-body { background: #14395b; }
+  & :is(.filters input, .filters select) { text-shadow: none; }
+  & :is(.pdf-close, .settings header button) { border: 2px solid #ffd97a; border-radius: 22px; background: linear-gradient(#d81e37, #970b20); color: #fff; font-weight: 700; }
+  & .pdf-zoom { border: 2px solid #ffd97a; border-radius: 50%; width: 46px; height: 46px; background: linear-gradient(#23905a, #0c5030); color: #fff; }
+  & .settings { overflow: visible; border: 4px solid transparent; background: linear-gradient(#fffaf0 0 0) padding-box, repeating-linear-gradient(135deg, #d4152f 0 9px, #fff 9px 18px) border-box; }
+  & .settings h2::before { content: ''; display: inline-block; width: 30px; height: 30px; margin-right: 6px; vertical-align: -9px; background: url('/christmas/santa-claus.webp') center / contain no-repeat; }
+
+  @media print {
+    --ink: #111; --muted: #555; --accent: #111;
+    & body { background: none; }
+    & .xmas, & main *::before, & main *::after { display: none !important; }
+    & main { padding: 0; }
+  }
+}
+@keyframes snow { to { transform: translate3d(var(--tile), var(--tile), 0); } }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .45; } }
+@keyframes fly { from { transform: translateX(100cqw); } to { transform: translateX(-140px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes pop { 50% { transform: scale(1.35) rotate(15deg); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='christmas'] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  [data-theme='christmas'] .sleigh::before { margin-left: calc(50cqw - 70px); }
+}

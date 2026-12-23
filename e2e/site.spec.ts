@@ -212,7 +212,7 @@ for (const list of ['classical-mechanics/past', 'classical-mechanics/exercise', 
   });
 }
 
-test('横にはみ出さず、ダーク表示を切り替えて保存できる', async ({ page }) => {
+test('横にはみ出さない', async ({ page }) => {
   for (const path of ['', '#/s/linear-algebra', '#/s/linear-algebra/past', PAST, EXERCISE]) {
     await page.goto(`/${path}`);
     await expect(page.locator('h1')).toBeVisible();
@@ -220,11 +220,46 @@ test('横にはみ出さず、ダーク表示を切り替えて保存できる',
     while (await closed.count()) await closed.first().click();
     await fits(page);
   }
-  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const light = await bg();
-  await page.getByRole('button', { name: 'ダーク表示' }).click();
-  const dark = await bg();
-  expect(dark).not.toBe(light);
-  await page.reload();
-  expect(await bg()).toBe(dark);
+});
+
+test('設定でデザインと文字の大きさを選べて、保存される', async ({ page }) => {
+  const look = () => page.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.documentElement).fontSize]);
+  const looks = new Set<string>();
+  await page.goto('/');
+  for (const [theme, size, px] of [['ダーク', '小', '12px'], ['クリスマス', '大', '16px'], ['ノーマル', '中', '14px']]) {
+    await page.getByRole('button', { name: '設定' }).click();
+    await page.getByText(theme, { exact: true }).click();
+    await page.getByText(size, { exact: true }).click();
+    await page.getByRole('button', { name: '閉じる' }).click();
+    const now = await look();
+    expect(now[1]).toBe(px);
+    looks.add(now[0]);
+    await page.reload();
+    expect(await look()).toEqual(now);
+    await page.getByRole('button', { name: '設定' }).click();
+    await expect(page.getByRole('radio', { name: theme })).toBeChecked();
+    await expect(page.getByRole('radio', { name: size })).toBeChecked();
+    await page.getByRole('button', { name: '閉じる' }).click();
+  }
+  expect(looks.size).toBe(3);
+});
+
+test('クリスマスのデザインでも、横にはみ出さず、解答・学習済み・PDFが使える', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('exam-practice-theme', 'christmas'));
+  for (const path of ['', '#/s/linear-algebra', '#/s/linear-algebra/past', '#/s/linear-algebra/formulas', PAST]) {
+    await page.goto(`/${path}`);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.land')).toBeVisible();
+    await fits(page);
+  }
+  await problem(page, 'q1').getByRole('button', { name: '解答を見る' }).click();
+  await expect(problem(page, 'q1').locator('.answer')).toBeVisible();
+  await problem(page, 'q1').getByRole('checkbox').check();
+  await expect(page.locator('.set-meta .progress-label')).toHaveText('1 / 3 題');
+  await fits(page);
+  await page.goto('/#/s/calculus/set/calc2-en03');
+  await page.getByRole('link', { name: '問題のPDF' }).click();
+  await expect(page.locator('.pdf-count')).toHaveText('1 / 2');
+  await page.getByRole('button', { name: '閉じる' }).click();
+  await expect(page.locator('.pdf-dialog')).toHaveCount(0);
 });
