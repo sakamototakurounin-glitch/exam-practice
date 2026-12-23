@@ -88,7 +88,6 @@ describe('公式データ', () => {
   it.each(subjects)('$name', ({ id }) => {
     expect(formulas[id].length).toBeGreaterThan(0);
     for (const u of formulas[id]) {
-      if (u.source) expect(existsSync(`public/pdfs/${u.source.file}`), u.source.file).toBe(true);
       const names = u.formulas.map((f) => f.name);
       expect(new Set(names).size).toBe(names.length);
       for (const f of u.formulas) {

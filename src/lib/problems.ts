@@ -45,7 +45,9 @@ export function lessonOf(set: ProblemSet, sets: ProblemSet[]): ProblemSet[] {
   if (set.category !== 'exercise' || set.session === undefined) return [set];
   return sortSets(sets.filter((s) => s.category === 'exercise' && s.subject === set.subject && s.course === set.course && s.session === set.session));
 }
-export const lessonTitle = (lesson: ProblemSet[]) => (lesson.length > 1 ? `第${(lesson[0] as ExerciseSet).session}回` : lesson[0].title);
+/** まとめた回の名前（第1回 宿題・小テスト）。種別で絞ったときは shown に残ったものだけを書く */
+export const lessonTitle = (lesson: ProblemSet[], shown = lesson) =>
+  (lesson.length > 1 ? `第${(lesson[0] as ExerciseSet).session}回 ${[...new Set(shown.map(subOf))].join('・')}` : lesson[0].title);
 
 /** まとめた分の PDF。同じ種類（問題・解答）で同じファイルなら、表示する部分をつなげて1つにする */
 export function lessonPdfs(lesson: ProblemSet[]): SourcePdf[] {
@@ -81,7 +83,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
   return sortSets(sets)
     .filter((s) => (!f.group || groupOf(s) === f.group) && (!f.sub || subOf(s) === f.sub))
     .map((set) => {
-      const head = `${set.title} ${lessonTitle(lessonOf(set, sets))} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
+      const head = `${set.title} ${lessonTitle(lessonOf(set, sets), [set])} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
       const problems = set.problems.filter((p) => {
         const text = normalize(`${head} ${problemText(p)}`);
         return words.every((w) => text.includes(w)) && fits(set.id, p, f, done);

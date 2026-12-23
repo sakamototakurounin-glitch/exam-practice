@@ -61,8 +61,9 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
         {[...groups].map(([g, cards]) => <section key={g} className="group">
           <h2>{g}</h2>
           {[...cards.values()].map(({ lesson, hits }) => {
-            const title = lessonTitle(lesson), [{ id }] = lesson;
+            const [{ id }] = lesson;
             const shown = lesson.filter((s) => !narrow.kind || subOf(s) === narrow.kind);
+            const title = lessonTitle(lesson, shown);
             const keys = narrowed ? hits.flatMap((h) => h.problems.map((p) => progressKey(h.set.id, p.id))) : shown.flatMap(setKeys);
             return <div className="set-card" key={id}>
               <a className="set-head" href={href('s', subject.id, 'set', id) + narrowQuery(narrow)}>

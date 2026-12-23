@@ -52,10 +52,11 @@ describe('整理と絞り込み', () => {
     const quiz = ex('quiz', 8, { session: 1, kind: '小テスト' }), home = ex('home', 3, { session: 1 });
     const list = [quiz, home, ex('next', 4, { session: 2 }), ex('other', 1, { session: 1, course: '別の資料' }), ex('none', 5), ex('none2', 6)];
     expect(list.map((s) => lessonOf(s, list).map((x) => x.id))).toEqual([['home', 'quiz'], ['home', 'quiz'], ['next'], ['other'], ['none'], ['none2']]);
-    expect([lessonTitle([home, quiz]), lessonTitle([list[2]])]).toEqual(['第1回', 'next']);
+    expect([lessonTitle([home, quiz]), lessonTitle([home, quiz], [quiz]), lessonTitle([list[2]])]).toEqual(['第1回 宿題・小テスト', '第1回 小テスト', 'next']);
     expect(lessonPdfs([home, quiz])).toEqual([{ label: '問題', file: 'a.pdf', page: 3, parts: [{ page: 3 }, { page: 8 }] }]);
     expect(home.sources![0].parts).toHaveLength(1);
     expect(filterSets(list, { ...all, query: '第1回' }, new Set()).map((h) => h.set.id)).toEqual(['home', 'quiz']);
+    expect(filterSets(list, { ...all, query: '第1回 小テスト' }, new Set()).map((h) => h.set.id)).toEqual(['quiz']);
   });
   it('学習チェックの単位は大問', () => expect(setKeys(sets[0])).toEqual(['a/q1', 'a/q2']));
   it('全角・半角の違いを無視して大問を探す', () => {

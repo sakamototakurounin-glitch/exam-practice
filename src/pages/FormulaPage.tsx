@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Layout } from '../components/Layout';
-import { PdfButton } from '../components/PdfButton';
 import { Tex, Text } from '../components/RichText';
 import { formulas } from '../data';
 import type { Subject } from '../data/types';
@@ -30,7 +29,6 @@ export function FormulaPage({ subject }: { subject: Subject }) {
       {units.length === 0 && <p className="empty">条件に合う公式はありません。</p>}
       {units.map((u) => <section className="group" key={u.unit}>
         <h2>{u.unit}</h2>
-        {u.source && <div className="pdf-buttons"><PdfButton source={u.source} text="元のPDFを見る" /></div>}
         {u.formulas.map((f) => <article className="formula" key={f.name}>
           <h3><Text src={f.name} /></h3>
           <div className="formula-tex">{splitFormula(f.tex).map((t) => <Tex key={t} tex={t} display />)}</div>

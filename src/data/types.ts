@@ -79,4 +79,4 @@ export interface ExerciseSet extends SetBase {
 export type ProblemSet = PastSet | ExerciseSet;
 
 export interface Formula { name: string; tex: string; vars: [symbol: string, meaning: string][]; condition: string }
-export interface FormulaUnit { unit: string; /** 元になった資料（あれば） */ source?: SourcePdf; formulas: Formula[] }
+export interface FormulaUnit { unit: string; formulas: Formula[] }
