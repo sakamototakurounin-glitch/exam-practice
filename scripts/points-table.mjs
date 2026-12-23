@@ -8,7 +8,7 @@ const GRADES = [['S', 90], ['A', 80], ['B', 70], ['C', 60]];
 const need = (goal, y) => Math.ceil((200 * (goal - 5) - 100 * y) / (200 - y));
 
 const row = (y) => `<tr${y % 10 ? '' : ' class="ten"'}><th>${y}</th>${GRADES.map(([, goal]) => `<td>${need(goal, y)}</td>`).join('')}</tr>`;
-const table = (from, to) => `<table><thead><tr><th>小テスト</th>${GRADES.map(([g]) => `<th>${g}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: to - from + 1 }, (_, i) => row(from + i)).join('')}</tbody></table>`;
+const table = (from, to) => `<table><thead><tr><th>小テスト</th>${GRADES.map(([g]) => `<th>${g}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: from - to + 1 }, (_, i) => row(from - i)).join('')}</tbody></table>`;
 const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>小テストの点別 期末の必要点</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=block"><style>
 @page { size: A4; margin: 13mm 13mm 11mm; }
@@ -27,7 +27,7 @@ thead th { background: #111 !important; color: #fff; border-color: #111; } thead
 <h1><span>物理数学1B　参考</span>小テストの点別 期末の必要点</h1>
 <p>期末 x 点、小テスト y 点のとき、<b>評価点 ＝ x ＋ (100 − x) × y ÷ 200 ＋ 5</b></p>
 <p>評定は ${GRADES.map(([g, n]) => `${g}：${n}点`).join('、')}以上。表は必要な期末の点（小数は切り上げ）。</p>
-<div class="tables">${table(0, 33)}${table(34, 67)}${table(68, 100)}</div>
+<div class="tables">${table(100, 67)}${table(66, 33)}${table(32, 0)}</div>
 </body></html>`;
 
 const browser = await chromium.launch();

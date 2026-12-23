@@ -136,7 +136,7 @@ it('期末の必要点の表は、評価点の式と合い、1点でも低いと
   // 小数の誤差が出ないよう 200 倍して比べる
   const score = (x: number, y: number) => 200 * x + (100 - x) * y + 1000;
   for (let y = 0; y <= 100; y++) {
-    const [quiz, ...need] = rows.slice(y * 5, y * 5 + 5);
+    const [quiz, ...need] = rows.slice((100 - y) * 5, (100 - y) * 5 + 5);
     expect(quiz).toBe(y);
     [90, 80, 70, 60].forEach((goal, i) => {
       expect(score(need[i], y), `小テスト${y} 評定${goal}`).toBeGreaterThanOrEqual(goal * 200);
