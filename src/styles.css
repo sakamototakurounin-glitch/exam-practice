@@ -29,7 +29,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .site-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px max(16px, calc((100% - 860px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; padding: 6px 0; }
 .theme { min-height: 40px; padding: 0 14px; background: none; border: 1px solid var(--line); border-radius: 8px; font-size: .875rem; }
-main { max-width: 892px; margin: 0 auto; padding: 12px 16px 48px; }
+main { max-width: 892px; margin: 0 auto; padding: 12px 16px calc(80px + env(safe-area-inset-bottom)); }
+.back { position: fixed; z-index: 1; left: max(12px, env(safe-area-inset-left), calc((100% - 860px) / 2 - 110px)); bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; min-height: 48px; padding: 0 20px 0 14px; border-radius: 24px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+.back::before { content: ''; width: 9px; height: 9px; margin: 0 6px 0 4px; border: solid; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg); }
 .crumbs { display: flex; flex-wrap: wrap; font-size: .875rem; color: var(--muted); margin-bottom: 4px; }
 .crumbs > * { padding: 4px 0; }
 .crumbs > *:not(:last-child)::after { content: '›'; display: inline-block; margin: 0 8px; color: var(--muted); }
@@ -154,7 +156,7 @@ figcaption { font-size: .875rem; color: var(--muted); }
   .progress-label, .menu .progress-label, .subject .progress-label, .filters label, .set-title span, .set-problems .topic, .answer h4, .answer-source { font-size: .86rem; }
   /* 16px 未満の入力欄は iPhone で押したときに画面が拡大される */
   .filters input, .filters select { font-size: 16px; }
-  main { padding: 4px 10px 32px; }
+  main { padding: 4px 10px calc(76px + env(safe-area-inset-bottom)); }
   /* すぐ下の見出しと同じ文字なので省く */
   .crumbs > [aria-current] { display: none; }
   .crumbs > *:nth-last-child(2)::after { display: none; }
@@ -165,4 +167,4 @@ figcaption { font-size: .875rem; color: var(--muted); }
   figure img { max-height: 210px; }
   .answer { padding: 6px 10px; }
 }
-@media print { .site-head, .crumbs, .answer-toggle, .check, .pdf-buttons { display: none; } }
+@media print { .site-head, .crumbs, .back, .answer-toggle, .check, .pdf-buttons { display: none; } }

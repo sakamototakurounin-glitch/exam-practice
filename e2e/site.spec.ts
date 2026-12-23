@@ -29,6 +29,26 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await expect(problem(page, 'q3')).toBeInViewport();
 });
 
+test('戻るボタンが、スクロールしても画面に残り、1つ上のページへ戻る', async ({ page }) => {
+  await page.goto('/#/s/calculus/set/calc2-en03');
+  const back = page.getByRole('link', { name: '戻る', exact: true });
+  await expect(back).toBeInViewport({ ratio: 1 });
+  const top = (await back.boundingBox())!.y;
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  expect((await back.boundingBox())!.y).toBe(top);
+  // 一番下では、最後の問題のボタンに重ならない
+  const last = (await page.locator('.problem').last().boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(top);
+  for (const title of ['授業演習・参考問題', '微分積分学']) {
+    await back.click();
+    await expect(page.locator('h1')).toHaveText(title);
+  }
+  await back.click();
+  await expect(page.locator('.subject')).toHaveCount(4);
+  await expect(back).toHaveCount(0);
+});
+
 test('解答は初期状態で隠れ、大問ごとのボタンで小問の分もまとめて直下に赤で出て、もう一度押すと消える', async ({ page }) => {
   await page.goto(`/${PAST}`);
   await expect(page.locator('.answer')).toHaveCount(0);

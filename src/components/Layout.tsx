@@ -29,6 +29,8 @@ export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: 
       </nav>}
       {children}
     </main>
+    {/* 1つ上のページへ。リンクから直接開いたときも、サイトの外へ出ない */}
+    {crumbs.length > 0 && <a className="back" href={crumbs.filter((c) => c.to).at(-1)?.to ?? href()}>戻る</a>}
   </>
 );
 
