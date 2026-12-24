@@ -162,3 +162,14 @@ npm test
 `dist/` は相対パスで動くので、Cloudflare Pages や Netlify でも、ビルドコマンドを `npm run build`、出力先を `dist` にすれば公開できます。
 
 **公開範囲に注意:** GitHub の無料プランで Pages を使うには、リポジトリを公開にする必要があります。PDF も問題文も誰でも見られます。検索エンジンに載りにくくする指定は入れてありますが、閲覧の制限にはなりません。試験問題や授業資料は、配布してよいものか確認してから追加してください。
+
+## ライセンス
+
+コードは [MIT ライセンス](LICENSE)です。著作権とライセンスの表示を残せば、自由に使用・改変・再配布できます。
+
+**次の内容は対象外です。** 授業資料・試験問題・教科書をもとにしたものを含むため、コピーして使うときは、自分で用意したものに入れ替えてください。
+
+- 問題・解答（`src/data/sets/`）、参考書（`src/data/notes/`）、公式一覧（`src/data/formulas/`）
+- PDF（`public/pdfs/`）、図（`public/figures/`）
+
+`public/christmas/` のイラストは Microsoft の Fluent Emoji をもとにしたもので、[Microsoft の MIT ライセンス](public/christmas/LICENSE.txt)に従います。
