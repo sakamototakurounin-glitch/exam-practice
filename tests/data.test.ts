@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { formulas } from '../src/data';
 import { subjects } from '../src/data/subjects';
 import { EXERCISE_KINDS, type Block, type Problem } from '../src/data/types';
-import { parseNote, type NoteBlock } from '../src/lib/note';
+import { keepTogether, parseNote, type NoteBlock } from '../src/lib/note';
 import { parseSet } from '../src/lib/parse';
 import { splitFormula, TEX_MACROS, tokenize } from '../src/lib/richtext';
 
@@ -166,6 +166,13 @@ describe('講義資料', () => {
     expect(subjects.map((s) => s.id)).toContain(note.subject);
     expect(note.blocks.at(-1)).toMatchObject({ type: 'box', kind: 'まとめ' });
     for (const id of note.sets) expect(ids, id).toContain(id);
+  });
+  it.each(notes)('$path は「である調」で書かれている', ({ path }) => {
+    expect(readFileSync(path, 'utf8')).not.toMatch(/です|ます。|ません|ましょう|でしょう|ください/);
+  });
+  it('数式の後の助詞を行の頭に送らない', () => {
+    expect(keepTogether('第 $n$ 項は $a_n$ である（注）が、$S$ 全体')).toBe('第\u00a0$n$\u00a0項は $a_n$\u00a0である（注）\u2060が、$S$ 全体');
+    expect(keepTogether('$$a$$')).toBe('$$a$$');
   });
   it.each(subjects)('$name の単元の番号が 1 から続く', ({ id }) => {
     const orders = notes.filter((n) => n.note.subject === id).map((n) => n.note.order).sort((a, b) => a - b);

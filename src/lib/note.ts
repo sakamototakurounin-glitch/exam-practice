@@ -8,6 +8,10 @@ export type NoteBlock =
   | { type: 'box'; kind: '例題' | '注意' | 'まとめ'; title: string; blocks: NoteBlock[] };
 export interface Note { id: string; subject: SubjectId; order: number; title: string; summary: string; sets: string[]; blocks: NoteBlock[] }
 
+/** 数式の後の助詞や単位、閉じ括弧の後の助詞が行の頭に来ないよう、前とつなぐ。「第 $n$」の間も切らない */
+export const keepTogether = (s: string) => s.startsWith('$$') ? s : s
+  .replace(/\$ (?=[ぁ-ん次個倍項軸行列級])/g, '$\u00a0').replace(/第 (?=\$)/g, '第\u00a0').replace(/([」）])(?=[ぁ-ん])/g, '$1\u2060');
+
 function parseBlocks(lines: string[], where: string): NoteBlock[] {
   const blocks: NoteBlock[] = [];
   let text: string[] = [], items: string[] = [];
@@ -28,9 +32,9 @@ function parseBlocks(lines: string[], where: string): NoteBlock[] {
       if (end < 0) throw new Error(`${where}: 「${s}」が ::: で閉じていません`);
       blocks.push({ type: 'box', kind: box[1] as '例題', title: box[2], blocks: parseBlocks(lines.slice(i + 1, end), where) });
       i = end;
-    } else if (s.startsWith('- ')) { if (text.length) flush(); items.push(s.slice(2)); }
+    } else if (s.startsWith('- ')) { if (text.length) flush(); items.push(keepTogether(s.slice(2))); }
     else if (/^(:::|#)/.test(s)) throw new Error(`${where}: 読めない行「${s}」`);
-    else { if (items.length) flush(); text.push(s); }
+    else { if (items.length) flush(); text.push(keepTogether(s)); }
   }
   flush();
   return blocks;
