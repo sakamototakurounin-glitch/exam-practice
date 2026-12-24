@@ -63,7 +63,7 @@
   & :is(.subject, .menu, .problem, .formula)::before { content: ''; position: absolute; inset: -8px -3px auto; height: 20px; border-radius: 12px 12px 0 0; background: url('/christmas/snowcap.svg') 0 0 repeat-x; pointer-events: none; }
   & :is(.subjects, .menus) { gap: 18px; }
   & .subjects { margin-top: 16px; }
-  & :is(.subject, .menu) { padding: 18px 96px 14px 16px; }
+  & :is(.subject, .menu) { padding: 18px 96px 14px 16px; border: 3px solid #c79a3a; }
   & .menu { min-height: 92px; }
   & :is(.subject, .menu)::after { content: ''; position: absolute; right: 14px; top: 50%; width: 70px; height: 70px; margin-top: -32px; background: center / contain no-repeat; }
   & .subject::after, & .menu::after { background-image: url('/christmas/santa-claus.webp'); }

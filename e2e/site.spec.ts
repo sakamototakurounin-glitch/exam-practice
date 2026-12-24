@@ -17,7 +17,7 @@ test.afterEach(() => expect(errors).toEqual([]));
 
 test('科目から3つのページへ移動できる', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.subject h2')).toHaveText(['古典力学', '線形代数', '微分積分学', '物理数学']);
+  await expect(page.locator('.subject h2')).toHaveText(['力学', '線形代数', '微分積分学', '物理数学1B']);
   await page.getByRole('link', { name: /線形代数/ }).click();
   await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '参考書', '公式一覧']);
   await page.locator('.menu', { hasText: '過去問' }).click();

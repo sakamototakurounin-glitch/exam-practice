@@ -24,9 +24,10 @@ export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: 
   </>
 );
 
-export const Progress = ({ done, total }: { done: number; total: number }) => total === 0
+/** bar を付けると、「3 / 10 題」の文字を出さず、線だけにする */
+export const Progress = ({ done, total, bar }: { done: number; total: number; bar?: boolean }) => total === 0
   ? <p className="progress-label">問題は未登録です</p>
   : <div className="progress">
       <progress value={done} max={total} aria-label="学習の進み具合" />
-      <span className="progress-label">{done} / {total} 題</span>
+      {!bar && <span className="progress-label">{done} / {total} 題</span>}
     </div>;

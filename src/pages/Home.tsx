@@ -14,8 +14,8 @@ export function Home() {
         {subjects.map((s) => {
           const keys = setsOf(s.id).flatMap(setKeys);
           return <li key={s.id}><a className="subject" href={href('s', s.id)}>
-            <h2>{s.name}</h2><p>{s.summary}</p>
-            <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
+            <h2>{s.name}</h2>
+            <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} bar />
           </a></li>;
         })}
       </ul>

@@ -2,7 +2,7 @@ export type SubjectId = 'classical-mechanics' | 'linear-algebra' | 'calculus' | 
 export type Category = 'past' | 'exercise';
 
 export interface Subject {
-  id: SubjectId; name: string; summary: string;
+  id: SubjectId; name: string;
   /** 過去問の一覧の下に出す参考の PDF。label はボタンの文字、file は public/pdfs/ からの相対パス */
   references?: SourcePdf[];
 }
