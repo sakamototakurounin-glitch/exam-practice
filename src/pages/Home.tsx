@@ -9,7 +9,7 @@ export function Home() {
   const done = useDone();
   return (
     <Layout>
-      <h1>科目を選ぶ</h1>
+      <h1 className="home-title">科目を選ぶ</h1>
       <ul className="subjects">
         {subjects.map((s) => {
           const keys = setsOf(s.id).flatMap(setKeys);

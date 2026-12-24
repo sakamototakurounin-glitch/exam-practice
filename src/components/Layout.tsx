@@ -7,7 +7,7 @@ export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: 
   <>
     <header className="site-head">
       <a className="brand" href={href()} aria-label="ホーム">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z" /></svg>
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z" /></svg>
       </a>
       <span className="sleigh" aria-hidden="true" />
       <Settings />
