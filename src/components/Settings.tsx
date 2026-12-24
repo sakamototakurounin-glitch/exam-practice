@@ -4,9 +4,9 @@ import { useRef, useState } from 'react';
 const THEMES = [['light', 'ノーマル'], ['dark', 'ダーク'], ['christmas', 'クリスマス']] as const;
 const SIZES = [['s', '小'], ['m', '中'], ['l', '大']] as const;
 const root = document.documentElement;
-// 選んでいないあいだは、端末のダーク設定と画面の幅に合わせる
+// 選んでいないあいだは、端末のダーク設定に合わせ、文字は中にする
 const currentTheme = () => root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-const currentSize = () => root.dataset.size ?? (matchMedia('(max-width: 640px)').matches ? 'm' : 'l');
+const currentSize = () => root.dataset.size ?? 'm';
 
 const apply = (name: 'theme' | 'size', value: string) => {
   root.dataset[name] = value;

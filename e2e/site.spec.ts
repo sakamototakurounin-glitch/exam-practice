@@ -35,7 +35,7 @@ test('戻るボタンが、スクロールしても画面に残り、1つ上の�
   await expect(back).toBeInViewport({ ratio: 1 });
   const top = (await back.boundingBox())!.y;
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
   expect((await back.boundingBox())!.y).toBe(top);
   // 一番下では、最後の問題のボタンに重ならない
   const last = (await page.locator('.problem').last().boundingBox())!;
@@ -332,6 +332,11 @@ test('設定でデザインと文字の大きさを選べて、保存される',
   const look = () => page.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.documentElement).fontSize]);
   const looks = new Set<string>();
   await page.goto('/');
+  // 選んでいなければ、どの端末でも「中」
+  expect((await look())[1]).toBe('14px');
+  await page.getByRole('button', { name: '設定' }).click();
+  await expect(page.getByRole('radio', { name: '中' })).toBeChecked();
+  await page.getByRole('button', { name: '閉じる' }).click();
   for (const [theme, size, px] of [['ダーク', '小', '12px'], ['クリスマス', '大', '16px'], ['ノーマル', '中', '14px']]) {
     await page.getByRole('button', { name: '設定' }).click();
     await page.getByText(theme, { exact: true }).click();

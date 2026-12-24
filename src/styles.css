@@ -16,8 +16,8 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-/* 文字の大きさ 小・中・大（12・14・16px）。選んでいなければ、スマホは中、ほかは大 */
+html { -webkit-text-size-adjust: 100%; font-size: 87.5%; }
+/* 文字の大きさ 小・中・大（12・14・16px）。選んでいなければ中 */
 :root[data-size='s'] { font-size: 75%; }
 :root[data-size='m'] { font-size: 87.5%; }
 :root[data-size='l'] { font-size: 100%; }
@@ -189,7 +189,9 @@ figcaption { font-size: .875rem; color: var(--muted); }
 .note { max-width: 720px; margin: 0 auto; }
 .note-lead { margin-bottom: 8px; color: var(--muted); }
 /* 行の高さは段落の間の見た目の空きにも効くので、広げすぎない */
-.note .para, .note li, :root[data-size='s'] .note .para { line-height: 1.6; }
+.note .para, .note li, :root[data-size='s'] .note .para { line-height: 1.6; letter-spacing: 0; }
+/* 1行に入るだけ文字を入れて、字の間を広げない */
+.note .para { text-wrap: wrap; line-break: normal; }
 .note .para + .para, :root[data-size='s'] .note .para + .para { margin-top: 3px; }
 .note h2 { margin: 16px 0 5px; padding-bottom: 3px; border-bottom: 2px solid var(--accent); font-size: 1.2rem; }
 /* 数式の読み上げ用の隠し文字が、画面の外へはみ出さないようにする */
@@ -215,10 +217,10 @@ figcaption { font-size: .875rem; color: var(--muted); }
 .note-nav a:only-child { grid-column: 1 / -1; }
 .note-nav span { display: block; color: var(--muted); font-size: .8125rem; }
 
+/* 補助の文字は、中のとき 12px を下回らせない */
+.progress-label, .filters label, .set-title span, .set-problems .topic, .answer h4, .answer-source { font-size: .86rem; }
+
 @media (max-width: 640px) {
-  /* 1行に入る文字を増やして、文の途中の改行を減らす。補助の文字は 12px を下回らせない */
-  html { font-size: 87.5%; }
-  .progress-label, .filters label, .set-title span, .set-problems .topic, .answer h4, .answer-source { font-size: .86rem; }
   main { padding: 4px 10px calc(76px + env(safe-area-inset-bottom)); }
   /* すぐ下の見出しと同じ文字なので省く */
   .crumbs > [aria-current] { display: none; }

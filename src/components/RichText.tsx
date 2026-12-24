@@ -48,12 +48,15 @@ export const Tex = memo(({ tex, display = false }: { tex: string; display?: bool
 
 // 数式の直後の句読点や閉じ括弧だけが次の行に落ちないよう、数式の側に含める
 const closingMark = (t?: Token) => (t?.type === 'text' && t.value.match(/^[、。，．）」：]+/)?.[0]) || '';
+// 開き括弧だけが行の終わりに残らないよう、同じく数式の側に含める
+const OPENING = /[（「]$/;
+const opening = (t?: Token) => { const mark = t?.type === 'text' && t.value.match(OPENING)?.[0]; return mark ? `\\text{${mark}}` : ''; };
 const closing = (t?: Token) => { const mark = closingMark(t); return mark && `\\text{${mark}}`; };
 
 export const Text = memo(({ src }: { src: string }) => (
   <>
     {tokenize(src).map((t, i, all) => {
-      if (t.type === 'inline') return <Tex key={i} tex={t.value + closing(all[i + 1])} />;
+      if (t.type === 'inline') return <Tex key={i} tex={opening(all[i - 1]) + t.value + closing(all[i + 1])} />;
       if (t.type === 'display') return <Tex key={i} tex={t.value} display />;
       if (t.type === 'bold') return <strong key={i}><Text src={t.value} /></strong>;
       if (t.type === 'illegible') return <mark key={i} className="illegible">判読不能{t.value && `：${t.value}`}</mark>;
@@ -61,6 +64,7 @@ export const Text = memo(({ src }: { src: string }) => (
       let text = t.value.slice(all[i - 1]?.type === 'inline' ? closingMark(t).length : 0);
       if (all[i - 1]?.type === 'display') text = text.replace(/^\n/, '');
       if (all[i + 1]?.type === 'display') text = text.replace(/\n$/, '');
+      if (all[i + 1]?.type === 'inline') text = text.replace(OPENING, '');
       return <Fragment key={i}>{text}</Fragment>;
     })}
   </>
