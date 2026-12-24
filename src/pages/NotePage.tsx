@@ -21,13 +21,13 @@ const Body = ({ blocks }: { blocks: NoteBlock[] }) => blocks.map((b, i) => {
   }
 });
 
-/** 講義資料。id がなければ単元の一覧 */
+/** 参考書。id がなければ単元の一覧 */
 export default function NotePage({ subject, id }: { subject: Subject; id?: string }) {
   const notes = notesOf(subject.id);
   const crumbs = [{ label: subject.name, to: href('s', subject.id) }];
   if (!id) return (
-    <Layout crumbs={[...crumbs, { label: '講義資料' }]}>
-      <h1>講義資料</h1>
+    <Layout crumbs={[...crumbs, { label: '参考書' }]}>
+      <h1>参考書</h1>
       <ol className="note-list">{notes.map((n) => <li key={n.id} className="set-card">
         <a href={href('s', subject.id, 'notes', n.id)}><strong>{n.order}. {n.title}</strong><span>{n.summary}</span></a>
       </li>)}</ol>
@@ -35,14 +35,14 @@ export default function NotePage({ subject, id }: { subject: Subject; id?: strin
   );
   const at = notes.findIndex((n) => n.id === id), note = notes[at];
   const back = href('s', subject.id, 'notes');
-  if (!note) return <Layout crumbs={[...crumbs, { label: '講義資料', to: back }]}><h1>ページが見つかりません</h1></Layout>;
+  if (!note) return <Layout crumbs={[...crumbs, { label: '参考書', to: back }]}><h1>ページが見つかりません</h1></Layout>;
   // 宿題と小テストのように1つのページにまとまるものは、1回だけ出す
   const links = new Map(note.sets.map((s) => {
     const set = findSet(s)!, lesson = lessonOf(set, setsOf(subject.id, set.category));
     return [lesson[0].id, `${set.course?.startsWith('教科書演習') ? `${set.course} ` : ''}${lessonTitle(lesson)}`];
   }));
   return (
-    <Layout crumbs={[...crumbs, { label: '講義資料', to: back }, { label: note.title }]}>
+    <Layout crumbs={[...crumbs, { label: '参考書', to: back }, { label: note.title }]}>
       <article className="note">
         <h1>{note.order}. {note.title}</h1>
         <p className="note-lead">{note.summary}</p>

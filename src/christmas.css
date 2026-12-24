@@ -76,7 +76,7 @@
   & :is(.subject, .menu):hover::after { animation: sway .8s ease-in-out infinite; }
   & .problem { margin-top: 24px; padding-top: 16px; }
   & .formula { margin: 20px 0 0; padding-top: 16px; }
-  /* 講義資料：長い文章は、紙の上に載せる */
+  /* 参考書：長い文章は、紙の上に載せる */
   & .note { padding: 16px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 4px 14px rgb(0 0 0 / .28); }
   & .note h1 { text-shadow: none; }
   & :is(.note-box, .note-links a) { background: #fff; }

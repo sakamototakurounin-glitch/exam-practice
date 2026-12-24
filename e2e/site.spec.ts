@@ -19,7 +19,7 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.subject h2')).toHaveText(['古典力学', '線形代数', '微分積分学', '物理数学']);
   await page.getByRole('link', { name: /線形代数/ }).click();
-  await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '講義資料', '公式一覧']);
+  await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '参考書', '公式一覧']);
   await page.locator('.menu', { hasText: '過去問' }).click();
   await expect(page.locator('.group > h2')).toHaveText(['2025年度', '2000年度']);
   // 一覧には大問を並べず、検索したときだけ該当する大問へ直接移動できる
@@ -95,10 +95,10 @@ test('物理数学と微分積分学の過去問に、参考PDFがある', async
   await expect(page.locator('.pdf-button')).toHaveCount(0);
 });
 
-test('講義資料を単元ごとに読み、前後の単元と問題へ進める', async ({ page }) => {
+test('参考書を単元ごとに読み、前後の単元と問題へ進める', async ({ page }) => {
   await page.goto('/#/s/calculus');
-  await page.locator('.menu', { hasText: '講義資料' }).click();
-  await expect(page.locator('h1')).toHaveText('講義資料');
+  await page.locator('.menu', { hasText: '参考書' }).click();
+  await expect(page.locator('h1')).toHaveText('参考書');
   await expect(page.locator('.note-list li')).toHaveCount(9);
   await page.getByRole('link', { name: '級数の収束判定' }).click();
   await expect(page.locator('h1')).toHaveText('1. 級数の収束判定');
@@ -111,7 +111,7 @@ test('講義資料を単元ごとに読み、前後の単元と問題へ進め�
   await expect(page.locator('.problem').first()).toBeVisible();
 });
 
-test('講義資料は、どの単元も横にはみ出さず、図と数式が出る', async ({ page }) => {
+test('参考書は、どの単元も横にはみ出さず、図と数式が出る', async ({ page }) => {
   test.setTimeout(120_000);
   for (const [subject, n] of [['classical-mechanics', 8], ['linear-algebra', 8], ['calculus', 9], ['mathematical-physics', 8]] as const) {
     await page.goto(`/#/s/${subject}/notes`);
@@ -387,7 +387,7 @@ test('文字が小のとき、文章は 12px で行間を広げ、短い数式�
   await expect(page.locator('.condition').first()).toHaveCSS('font-size', '12px');
 });
 
-for (const size of ['s', 'm', 'l']) test(`文字が ${size} でも、講義資料の文章は左右の端がそろう`, async ({ page }) => {
+for (const size of ['s', 'm', 'l']) test(`文字が ${size} でも、参考書の文章は左右の端がそろう`, async ({ page }) => {
   await page.addInitScript((s) => localStorage.setItem('exam-practice-size', s), size);
   await page.goto('/#/s/classical-mechanics/notes/4-coupled-oscillation');
   await page.locator('.note h1').waitFor();

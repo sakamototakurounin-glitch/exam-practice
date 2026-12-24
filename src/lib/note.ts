@@ -1,6 +1,6 @@
 import type { SubjectId } from '../data/types';
 
-/** 講義資料の1かたまり。box は例題・注意・まとめの囲み */
+/** 参考書の1かたまり。box は例題・注意・まとめの囲み */
 export type NoteBlock =
   | { type: 'h2' | 'h3' | 'p'; text: string }
   | { type: 'list'; items: string[] }

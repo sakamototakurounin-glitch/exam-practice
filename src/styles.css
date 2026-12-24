@@ -180,7 +180,7 @@ figcaption { font-size: .875rem; color: var(--muted); }
 .condition { margin-top: 4px; font-size: .9rem; }
 .condition strong { margin-right: 10px; color: var(--accent); }
 
-/* 講義資料 */
+/* 参考書 */
 .note-list { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .note-list .set-card { margin: 0; }
 .note-list a { display: block; padding: 10px 14px; text-decoration: none; }

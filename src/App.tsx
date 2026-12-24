@@ -9,7 +9,7 @@ import { ListPage } from './pages/ListPage';
 import { SetPage } from './pages/SetPage';
 import { SubjectPage } from './pages/SubjectPage';
 
-// 文章が多いので、講義資料を開いたときに読み込む
+// 文章が多いので、参考書を開いたときに読み込む
 const NotePage = lazy(() => import('./pages/NotePage'));
 
 export function App() {

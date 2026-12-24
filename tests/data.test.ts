@@ -150,7 +150,7 @@ it('参考PDFのファイルがある', () => {
   for (const s of subjects) for (const { file } of s.references ?? []) expect(existsSync(`public/pdfs/${file}`), file).toBe(true);
 });
 
-describe('講義資料', () => {
+describe('参考書', () => {
   const notes = files('src/data/notes').map((path) => ({ path, note: parseNote(path, readFileSync(path, 'utf8')) }));
   const ids = new Set(sets.map((s) => s.set.id));
   it.each(notes)('$path', ({ path, note }) => {

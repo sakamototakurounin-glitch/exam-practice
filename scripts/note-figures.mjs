@@ -1,4 +1,4 @@
-// 講義資料の説明図（SVG）を作る: node scripts/note-figures.mjs
+// 参考書の説明図（SVG）を作る: node scripts/note-figures.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const OUT = 'public/figures/notes';
