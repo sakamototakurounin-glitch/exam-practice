@@ -113,6 +113,8 @@ npm run pdf:make -- calc2-en01 mp1b-w01
 
 いまこの方法で作っているのは、微積演習（`calc2-en*`）と物理数学1B の宿題・小テスト（`mp1b-w*` `mp1b-q*`）です。元の PDF は `calculus/calc2-enshu.pdf` と `mathematical-physics/mp1b.pdf` に残しています。
 
+**講義資料** … `src/data/notes/<科目ID>/<番号>-<名前>.md` を置くと、番号順に並びます。先頭の `---` の間に `title`（単元名）、`summary`（1行の説明）、`sets`（関連する問題のセット ID をカンマで区切る）を書きます。本文は空行で段落を分け、`##` `###` が見出し、`- ` が箇条書き、`![説明](notes/図.svg)` が図です。`:::例題 題名` `:::注意 題名` `:::まとめ` から `:::` までは囲みになります。説明図は `node scripts/note-figures.mjs` で作り直せます。
+
 **参考PDF** … 過去問の一覧の下に出す PDF は、`src/data/subjects.ts` の `references` に書きます。物理数学の「期末の必要点」の表は `node scripts/points-table.mjs` で作り直せます（評定の点や式はこのファイルの先頭）。微分積分学の「後期試験の問題のヒント」は `node scripts/calc2-hints.mjs` です。
 
 本文:

@@ -42,7 +42,7 @@ $x^2+y^2$ が式や領域に現れたら、極座標を考えるのが合図で�
 
 :::例題 ななめの正方形
 $D:|x+y|\le1,\ |x-y|\le1$ で $\iint_D(x+y)^2\,\dd x\,\dd y$ を求めます。$u=x+y$、$v=x-y$ とすると、$x=\frac{u+v}2$、$y=\frac{u-v}2$ なので
-$$\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{bmatrix}\frac12&\frac12\\\frac12&-\frac12\end{bmatrix}=-\frac12$$
+$$\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{bmatrix}\frac12&\frac12\\[1ex]\frac12&-\frac12\end{bmatrix}=-\frac12$$
 です。絶対値をとって $\frac12$ を使います。領域は $-1\le u\le1$、$-1\le v\le1$ の正方形になります。
 $$\frac12\int_{-1}^1u^2\,\dd u\int_{-1}^1\dd v=\frac12\cdot\frac23\cdot2=\frac23$$
 :::

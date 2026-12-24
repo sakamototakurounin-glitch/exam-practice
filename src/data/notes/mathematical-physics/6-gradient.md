@@ -62,7 +62,7 @@ $$\bm E=k\left\{\frac{3(\bm p\cdot\bm r)\bm r}{r^5}-\frac{\bm p}{r^3}\right\}$$
 $$\nabla f=\frac{\partial f}{\partial r}\eh_r+\frac1r\frac{\partial f}{\partial\theta}\eh_\theta$$
 です。角度の微分には $\frac1r$ がつきます。球座標なら、同じ考え方で
 $$\nabla f=\frac{\partial f}{\partial r}\eh_r+\frac1r\frac{\partial f}{\partial\theta}\eh_\theta+\frac1{r\sin\theta}\frac{\partial f}{\partial\varphi}\eh_\varphi$$
-となります。割る数は、前の章で見た「実際に動く長さ」の係数です。
+となります。割る数は、球座標の章で見た「実際に動く長さ」の係数です。
 
 ## 保存力とポテンシャル
 

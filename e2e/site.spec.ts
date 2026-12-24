@@ -19,7 +19,7 @@ test('科目から3つのページへ移動できる', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.subject h2')).toHaveText(['古典力学', '線形代数', '微分積分学', '物理数学']);
   await page.getByRole('link', { name: /線形代数/ }).click();
-  await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '公式一覧']);
+  await expect(page.locator('.menu strong')).toHaveText(['過去問', '授業演習・参考問題', '講義資料', '公式一覧']);
   await page.locator('.menu', { hasText: '過去問' }).click();
   await expect(page.locator('.group > h2')).toHaveText(['2025年度', '2000年度']);
   // 一覧には大問を並べず、検索したときだけ該当する大問へ直接移動できる
@@ -93,6 +93,38 @@ test('物理数学と微分積分学の過去問に、参考PDFがある', async
   await page.goto('/#/s/linear-algebra/past');
   await expect(page.locator('.set-card').first()).toBeVisible();
   await expect(page.locator('.pdf-button')).toHaveCount(0);
+});
+
+test('講義資料を単元ごとに読み、前後の単元と問題へ進める', async ({ page }) => {
+  await page.goto('/#/s/calculus');
+  await page.locator('.menu', { hasText: '講義資料' }).click();
+  await expect(page.locator('h1')).toHaveText('講義資料');
+  await expect(page.locator('.note-list li')).toHaveCount(9);
+  await page.getByRole('link', { name: '級数の収束判定' }).click();
+  await expect(page.locator('h1')).toHaveText('1. 級数の収束判定');
+  await expect(page.locator('.note-box.summary')).toBeVisible();
+  await fits(page);
+  await page.locator('.note-nav a').click();
+  await expect(page.locator('h1')).toHaveText('2. 絶対収束と一様収束');
+  await expect(page.locator('.note-nav a')).toHaveCount(2);
+  await page.locator('.note-links a').first().click();
+  await expect(page.locator('.problem').first()).toBeVisible();
+});
+
+test('講義資料は、どの単元も横にはみ出さず、図と数式が出る', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const [subject, n] of [['classical-mechanics', 8], ['linear-algebra', 8], ['calculus', 9], ['mathematical-physics', 8]] as const) {
+    await page.goto(`/#/s/${subject}/notes`);
+    const links = page.locator('.note-list a');
+    await expect(links).toHaveCount(n);
+    for (const url of await links.evaluateAll((a) => a.map((x) => x.getAttribute('href')!))) {
+      await page.goto(`/${url}`);
+      await expect(page.locator('.note h1')).toBeVisible();
+      await fits(page);
+      await expect(page.locator('.katex-error')).toHaveCount(0);
+      expect(await page.locator('.note img').evaluateAll((a) => Promise.all(a.map(async (i) => { const img = new Image(); img.src = (i as HTMLImageElement).src; await img.decode(); return img.naturalWidth; })))).not.toContain(0);
+    }
+  }
 });
 
 test('PDFのボタンは、問題のページだけに出す', async ({ page }) => {

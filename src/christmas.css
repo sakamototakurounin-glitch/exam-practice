@@ -7,7 +7,7 @@
 }
 [data-theme='christmas'] {
   /* カードの中（クリーム色の紙の上） */
-  & :is(.subject, .menu, .set-card, .problem, .formula, .pdf-dialog, .settings, .filters input, .filters select) {
+  & :is(.subject, .menu, .set-card, .problem, .formula, .note, .note-nav a, .pdf-dialog, .settings, .filters input, .filters select) {
     --ink: #2b1a14; --muted: #6d574c; --accent: #14573a;
     color: var(--ink);
   }
@@ -64,6 +64,7 @@
   & :is(.subjects, .menus) { gap: 18px; }
   & .subjects { margin-top: 16px; }
   & :is(.subject, .menu) { padding: 18px 96px 14px 16px; }
+  & .menu { min-height: 92px; }
   & :is(.subject, .menu)::after { content: ''; position: absolute; right: 14px; top: 50%; width: 70px; height: 70px; margin-top: -32px; background: center / contain no-repeat; }
   & .subject::after, & .menu::after { background-image: url('/christmas/santa-claus.webp'); }
   & :nth-child(2) > .subject::after { background-image: url('/christmas/christmas-tree.webp'); }
@@ -71,10 +72,14 @@
   & :nth-child(4) > .subject::after { background-image: url('/christmas/deer.webp'); }
   & .menu:nth-child(1)::after { background-image: url('/christmas/wrapped-gift.webp'); }
   & .menu:nth-child(2)::after { background-image: url('/christmas/teddy-bear.webp'); }
-  & .menu:nth-child(3)::after { background-image: url('/christmas/mrs-claus.webp'); }
+  & .menu:nth-child(4)::after { background-image: url('/christmas/mrs-claus.webp'); }
   & :is(.subject, .menu):hover::after { animation: sway .8s ease-in-out infinite; }
   & .problem { margin-top: 24px; padding-top: 16px; }
   & .formula { margin: 20px 0 0; padding-top: 16px; }
+  /* 講義資料：長い文章は、紙の上に載せる */
+  & .note { padding: 16px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 4px 14px rgb(0 0 0 / .28); }
+  & .note h1 { text-shadow: none; }
+  & :is(.note-box, .note-links a) { background: #fff; }
   & .problem h2::before { content: ''; display: inline-block; width: 1.3em; height: 1.3em; margin-right: 6px; vertical-align: -.3em; background: url('/christmas/candy.webp') center / contain no-repeat; }
   /* カードの右上に座る仲間たち */
   & .problem::after { content: ''; position: absolute; right: 14px; top: -27px; width: 36px; height: 36px; background: url('/christmas/snowman.webp') bottom / contain no-repeat; pointer-events: none; }

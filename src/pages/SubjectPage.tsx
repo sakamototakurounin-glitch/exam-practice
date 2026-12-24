@@ -21,6 +21,9 @@ export function SubjectPage({ subject }: { subject: Subject }) {
       <div className="menus">
         {row('past', '過去問', '年度・試験区分別')}
         {row('exercise', '授業演習・参考問題', '資料・授業回の順')}
+        <a className="menu" href={href('s', subject.id, 'notes')}>
+          <strong>講義資料</strong><span>単元ごとの解説</span>
+        </a>
         <a className="menu" href={href('s', subject.id, 'formulas')}>
           <strong>公式一覧</strong><span>単元別</span><p className="progress-label">{count} 項目</p>
         </a>

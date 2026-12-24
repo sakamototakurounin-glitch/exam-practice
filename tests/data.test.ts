@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { formulas } from '../src/data';
 import { subjects } from '../src/data/subjects';
 import { EXERCISE_KINDS, type Block, type Problem } from '../src/data/types';
+import { parseNote, type NoteBlock } from '../src/lib/note';
 import { parseSet } from '../src/lib/parse';
 import { splitFormula, TEX_MACROS, tokenize } from '../src/lib/richtext';
 
@@ -147,4 +148,28 @@ it('期末の必要点の表は、評価点の式と合い、1点でも低いと
 
 it('参考PDFのファイルがある', () => {
   for (const s of subjects) for (const { file } of s.references ?? []) expect(existsSync(`public/pdfs/${file}`), file).toBe(true);
+});
+
+describe('講義資料', () => {
+  const notes = files('src/data/notes').map((path) => ({ path, note: parseNote(path, readFileSync(path, 'utf8')) }));
+  const ids = new Set(sets.map((s) => s.set.id));
+  it.each(notes)('$path', ({ path, note }) => {
+    const check = (blocks: NoteBlock[]) => {
+      for (const b of blocks) {
+        if (b.type === 'figure') expect(existsSync(`public/figures/${b.file}`), b.file).toBe(true);
+        else if (b.type === 'box') { if (b.kind !== 'まとめ') checkText(b.title, path); check(b.blocks); }
+        else if (b.type === 'list') b.items.forEach((x) => checkText(x, path));
+        else checkText(b.text, path);
+      }
+    };
+    check(note.blocks);
+    expect(subjects.map((s) => s.id)).toContain(note.subject);
+    expect(note.blocks.at(-1)).toMatchObject({ type: 'box', kind: 'まとめ' });
+    for (const id of note.sets) expect(ids, id).toContain(id);
+  });
+  it.each(subjects)('$name の単元の番号が 1 から続く', ({ id }) => {
+    const orders = notes.filter((n) => n.note.subject === id).map((n) => n.note.order).sort((a, b) => a - b);
+    expect(orders.length).toBeGreaterThan(0);
+    expect(orders).toEqual(orders.map((_, i) => i + 1));
+  });
 });
