@@ -188,19 +188,20 @@ figcaption { font-size: .875rem; color: var(--muted); }
 .note-list span { color: var(--muted); font-size: .875rem; }
 .note { max-width: 720px; margin: 0 auto; }
 .note-lead { margin-bottom: 8px; color: var(--muted); }
-.note .para, .note li { line-height: 1.9; }
+/* 行の高さは段落の間の見た目の空きにも効くので、広げすぎない */
+.note .para, .note li, :root[data-size='s'] .note .para { line-height: 1.6; }
 .note .para + .para, :root[data-size='s'] .note .para + .para { margin-top: 3px; }
-.note h2 { margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--accent); font-size: 1.2rem; }
+.note h2 { margin: 16px 0 5px; padding-bottom: 3px; border-bottom: 2px solid var(--accent); font-size: 1.2rem; }
 /* 数式の読み上げ用の隠し文字が、画面の外へはみ出さないようにする */
 .note :is(h2, h3) { overflow: hidden; }
 .note > h3 { margin: 12px 0 3px; font-size: 1.05rem; }
 .note ul { margin: 3px 0; padding-left: 1.3em; list-style: disc; }
 .note li + li { margin-top: 1px; }
-.note .tex-display { margin: 2px 0; }
+.note .tex-display { margin: -2px 0 1px; padding-block: 5px 2px; line-height: 1.2; }
 .note figure { margin: 8px 0; }
 .note figure img { width: 100%; max-width: 440px; max-height: 340px; object-fit: contain; }
 .note figcaption { margin-top: 4px; }
-.note-box { margin: 10px 0; padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); line-height: 1.85; }
+.note-box { margin: 10px 0; padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .note-box h3 { margin-bottom: 3px; font-size: 1.05rem; }
 .note-box h3 > .kind { margin-right: 10px; padding: 2px 9px; border-radius: 5px; background: var(--accent); color: var(--on-accent); font-size: .8125rem; }
 .note-box.caution { border-left: 5px solid #c1121f; }
