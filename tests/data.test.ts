@@ -144,3 +144,7 @@ it('期末の必要点の表は、評価点の式と合い、1点でも低いと
     });
   }
 });
+
+it('参考PDFのファイルがある', () => {
+  for (const s of subjects) for (const { file } of s.references ?? []) expect(existsSync(`public/pdfs/${file}`), file).toBe(true);
+});

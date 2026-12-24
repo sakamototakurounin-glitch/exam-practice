@@ -1,6 +1,5 @@
 // 物理数学の「小テストの点別 期末の必要点」の PDF を作る: node scripts/points-table.mjs
-import { writeFileSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { FONT, printPdf } from './print-pdf.mjs';
 
 const OUT = 'public/pdfs/mathematical-physics/mp1b-points-table.pdf';
 const GRADES = [['S', 90], ['A', 80], ['B', 70], ['C', 60]];
@@ -10,7 +9,7 @@ const need = (goal, y) => Math.ceil((200 * (goal - 5) - 100 * y) / (200 - y));
 const row = (y) => `<tr${y % 10 ? '' : ' class="ten"'}><th>${y}</th>${GRADES.map(([, goal]) => `<td>${need(goal, y)}</td>`).join('')}</tr>`;
 const table = (from, to) => `<table><thead><tr><th>小テスト</th>${GRADES.map(([g]) => `<th>${g}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: from - to + 1 }, (_, i) => row(from - i)).join('')}</tbody></table>`;
 const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>小テストの点別 期末の必要点</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=block"><style>
+${FONT}<style>
 @page { size: A4; margin: 13mm 13mm 11mm; }
 * { box-sizing: border-box; }
 body { margin: 0; color: #111; font: 11.5pt/1.6 'Noto Sans JP', sans-serif; }
@@ -30,15 +29,4 @@ thead th { background: #111 !important; color: #fff; border-color: #111; } thead
 <div class="tables">${table(100, 67)}${table(66, 33)}${table(32, 0)}</div>
 </body></html>`;
 
-const browser = await chromium.launch();
-try {
-  const page = await browser.newPage();
-  // 太さごとの普通のフォント（TrueType）をもらう。可変フォントだと PDF の中で文字が図形になる
-  await page.route('**/css2?*', async (r) => r.fulfill({ response: await r.fetch({ headers: { 'user-agent': 'curl/8' } }) }));
-  await page.setContent(html, { waitUntil: 'networkidle' });
-  await page.evaluate(() => document.fonts.ready);
-  if (!await page.evaluate(() => document.fonts.check("700 12pt 'Noto Sans JP'", '点'))) throw new Error('フォントを読めない');
-  writeFileSync(OUT, await page.pdf({ preferCSSPageSize: true, printBackground: true }));
-} finally {
-  await browser.close();
-}
+await printPdf(OUT, html);
