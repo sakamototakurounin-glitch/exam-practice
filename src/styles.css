@@ -141,13 +141,16 @@ h2 .topic, h3 .topic, .info { margin-left: 10px; }
 .check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: .875rem; white-space: nowrap; cursor: pointer; }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
 .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
-.para { white-space: pre-line; text-wrap: pretty; }
+/* 文章は、行の左右の端をページの端にそろえる。短い数式の中では折らず、見出しの字の間は広げない */
+.para { white-space: pre-line; }
+:is(.para, .note-lead, .reference, .condition) { text-align: justify; line-break: strict; text-wrap: pretty; }
+.para .tex-inline.short { white-space: nowrap; }
 .para + .para, .para + figure, figure + .para { margin-top: 6px; }
 .answer-toggle { min-height: 38px; padding: 0 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); color: var(--accent); font-weight: 600; }
 .answer-toggle[aria-expanded='true'] { background: var(--accent); color: var(--on-accent); }
 .no-answer { font-size: .875rem; color: var(--muted); }
 .answer { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--answer-bg); color: var(--answer); }
-.para > h2, .para > h3, .para > h4 { display: inline; margin-right: 10px; }
+.para > :is(h2, h3, h4) { display: inline-block; margin-right: 10px; text-align: left; }
 .answer-part section + section { margin-top: 4px; }
 .answer h4 { font-size: .8125rem; }
 .answer h3 { font-size: 1rem; }
@@ -185,9 +188,7 @@ figcaption { font-size: .875rem; color: var(--muted); }
 .note-list span { color: var(--muted); font-size: .875rem; }
 .note { max-width: 720px; margin: 0 auto; }
 .note-lead { margin-bottom: 14px; color: var(--muted); }
-/* 語の途中や短い数式の中で行を折らず、文節で折る。段落は間を空けて区切る */
-.note { word-break: keep-all; overflow-wrap: anywhere; }
-.note .tex-inline.short { white-space: nowrap; }
+/* 段落は間を空けて区切る */
 .note .para, .note li { line-height: 1.9; }
 .note > .para + .para, .note-box > .para + .para { margin-top: 1.1em; }
 .note h2 { margin: 30px 0 10px; padding-bottom: 3px; border-bottom: 2px solid var(--accent); font-size: 1.2rem; }
@@ -231,11 +232,10 @@ figcaption { font-size: .875rem; color: var(--muted); }
 }
 /* 小でも、補助の文字は 11px を下回らせない */
 :root[data-size='s'] :is(.crumbs, .progress-label, .filters label, .result-count, .set-title span, .set-title small, .topic, .info, .set-meta, .check, .answer h4, .answer-source, figcaption, .no-answer) { font-size: 11px; }
-/* 小は、行と字の間を広げ、短い数式や語の途中で折らず（文節で折る）、文章は 12px を下回らせない */
+/* 小は、行と字の間を広げ、短い数式の途中で折らず、文章は 12px を下回らせない */
 :root[data-size='s'] {
-  & :is(.para, .reference, .formula dl, .condition) { font-size: 1rem; line-height: 1.9; letter-spacing: .035em; word-break: keep-all; }
+  & :is(.para, .reference, .formula dl, .condition) { font-size: 1rem; line-height: 1.9; letter-spacing: .035em; }
   & .katex { letter-spacing: 0; }
-  & .tex-inline.short { white-space: nowrap; }
   & .para + .para { margin-top: 9px; }
   & .parts { row-gap: 9px; margin-top: 9px; }
   & .formula dd { color: var(--ink); }

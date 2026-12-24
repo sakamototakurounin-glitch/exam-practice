@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ProblemSet } from '../src/data/types';
 import { filterSets, givenDates, lessonOf, lessonPdfs, lessonTitle, migrateProgress, narrowQuery, readNarrow, setKeys, sortSets, type Filter } from '../src/lib/problems';
 import { parseSet, pdfParts } from '../src/lib/parse';
-import { phrases, splitFormula, tokenize } from '../src/lib/richtext';
+import { splitFormula, tokenize } from '../src/lib/richtext';
 
 describe('問題データの読み取り', () => {
   const head = ['---', 'subject: calculus', 'category: exercise', 'session: 2', 'pdf: 問題 | a.pdf | 3', 'answers: supplement', '---'];
@@ -113,10 +113,4 @@ it('大問の日付をまとめる', () => {
   expect(dates('11/16 課題', '11/18 参考問題1', '11/18 参考問題3')).toEqual(['11/16 課題', '11/18 参考問題1・3']);
   expect(dates('11/23 参考問題1〜4', '11/23 参考問題5・課題1（統合）', '11/23 課題2')).toEqual(['11/23 参考問題1〜4・5・課題1・2']);
   expect(dates(undefined, '30点')).toEqual([]);
-});
-
-it('文節の切れ目で分け、文章は変えない', () => {
-  expect(phrases('を計算し、向きに沿って質点Pの速度を求めよ。')).toEqual(['を', '計算し、向きに', '沿って', '質点Pの', '速度を', '求めよ。']);
-  expect(phrases('項が打ち消し合う求め方を示す')).toEqual(['項が', '打ち消し合う', '求め方を', '示す']);
-  expect(phrases('')).toEqual(['']);
 });

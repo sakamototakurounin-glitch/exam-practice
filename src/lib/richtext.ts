@@ -42,11 +42,3 @@ export function tokenize(src: string): Token[] {
     return { type: 'text', value: s };
   });
 }
-
-/**
- * 文を大まかな文節に分ける。ひらがなの後に漢字・カタカナ・英数字・開き括弧が来るところを切れ目とみなす。
- * 「打ち消す」「求め方」のような複合語の中では切らない
- */
-export const phrases = (text: string): string[] =>
-  text.replace(/([ぁ-ん])([一-龠々ァ-ヶA-Za-z0-9（「])/g, '$1\u200b$2')
-    .replace(/([いきぎしちりみびえけせめれべげ])\u200b(?=[方消除返込替換直合切])/g, '$1').split('\u200b');

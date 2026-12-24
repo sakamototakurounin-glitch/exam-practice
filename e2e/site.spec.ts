@@ -386,3 +386,20 @@ test('文字が小のとき、文章は 12px で行間を広げ、短い数式�
   await page.goto('/#/s/classical-mechanics/formulas');
   await expect(page.locator('.condition').first()).toHaveCSS('font-size', '12px');
 });
+
+for (const size of ['s', 'm', 'l']) test(`文字が ${size} でも、講義資料の文章は左右の端がそろう`, async ({ page }) => {
+  await page.addInitScript((s) => localStorage.setItem('exam-practice-size', s), size);
+  await page.goto('/#/s/classical-mechanics/notes/4-coupled-oscillation');
+  await page.locator('.note h1').waitFor();
+  // 数式のない段落で、最後の行を除くすべての行の右端が、段落の右端に来ている
+  const gaps = await page.locator('.note .para').evaluateAll((all) => all.filter((e) => !e.querySelector('.katex')).flatMap((e) => {
+    const range = document.createRange();
+    range.selectNodeContents(e);
+    const lines = new Map<number, number>();
+    for (const r of range.getClientRects()) { const y = Math.round(r.bottom / 10); lines.set(y, Math.max(lines.get(y) ?? 0, r.right)); }
+    return [...lines].sort((a, b) => a[0] - b[0]).slice(0, -1).map(([, right]) => e.getBoundingClientRect().right - right);
+  }));
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(Math.max(...gaps)).toBeLessThan(3);
+  await fits(page);
+});
