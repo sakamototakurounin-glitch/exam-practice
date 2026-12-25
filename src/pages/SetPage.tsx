@@ -14,6 +14,8 @@ import { categoryName } from './ListPage';
 export function SetPage({ subject, set, params }: { subject: Subject; set: ProblemSet; params: URLSearchParams }) {
   const done = useDone();
   const target = params.get('p');
+  // 参考書から来たときは、「戻る」でその単元の、問題を選んだ所へ戻る
+  const note = params.get('note');
   // 一覧で絞った条件に合う大問だけを出す。開いた時点で決め、学習済みを付けてもその場では消さない
   const [{ lesson, title, sections, pdfs }] = useState(() => {
     const f = readNarrow(params), lesson = lessonOf(set, setsOf(subject.id, set.category));
@@ -26,12 +28,12 @@ export function SetPage({ subject, set, params }: { subject: Subject; set: Probl
   const total = lesson.reduce((n, s) => n + s.problems.length, 0);
   useEffect(() => { if (target) document.getElementById(`p-${set.id}-${target}`)?.scrollIntoView(); }, [set.id, target]);
   return (
-    <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[set.category], to: href('s', subject.id, set.category) }, { label: title }]}>
+    <Layout crumbs={[{ label: subject.name, to: href('s', subject.id) }, { label: categoryName[set.category], to: href('s', subject.id, set.category) }, { label: title }]} back={note ? `${href('s', subject.id, 'notes', note)}?p=problems` : undefined}>
       <h1>{title}</h1>
       <div className="set-meta">
         <span>{setSubtitle(set, merged)}</span>
         <Progress done={keys.filter((k) => done.has(k)).length} total={keys.length} />
-        {keys.length < total && <a className="show-all" href={href('s', subject.id, 'set', set.id)}>全{total}題を表示</a>}
+        {keys.length < total && <a className="show-all" href={href('s', subject.id, 'set', set.id) + (note ? `?note=${encodeURIComponent(note)}` : '')}>全{total}題を表示</a>}
       </div>
       {pdfs.length > 0 && <div className="pdf-buttons">{pdfs.map((s) => <PdfButton key={s.file + s.label} source={s} text={`${s.label}のPDF`} />)}</div>}
       {sections.length === 0 && <p className="empty">条件に合う問題はありません。</p>}

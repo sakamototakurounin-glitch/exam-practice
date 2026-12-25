@@ -3,7 +3,8 @@ import { href } from '../lib/router';
 import { Settings } from './Settings';
 
 export type Crumb = { label: string; to?: string };
-export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: ReactNode }) => (
+/** back は「戻る」の行き先。なければ1つ上のページ */
+export const Layout = ({ crumbs = [], back, children }: { crumbs?: Crumb[]; back?: string; children: ReactNode }) => (
   <>
     <header className="site-head">
       <a className="brand" href={href()} aria-label="ホーム">
@@ -20,7 +21,7 @@ export const Layout = ({ crumbs = [], children }: { crumbs?: Crumb[]; children: 
       {children}
     </main>
     {/* 1つ上のページへ。リンクから直接開いたときも、サイトの外へ出ない */}
-    {crumbs.length > 0 && <a className="back" href={crumbs.filter((c) => c.to).at(-1)?.to ?? href()}>戻る</a>}
+    {crumbs.length > 0 && <a className="back" href={back ?? crumbs.filter((c) => c.to).at(-1)?.to ?? href()}>戻る</a>}
   </>
 );
 

@@ -109,6 +109,13 @@ test('参考書を単元ごとに読み、前後の単元と問題へ進める',
   await expect(page.locator('.note-nav a')).toHaveCount(2);
   await page.locator('.note-links a').first().click();
   await expect(page.locator('.problem').first()).toBeVisible();
+  // 参考書から来たときの「戻る」は、元の単元の、問題を選んだ所へ。もう一度押すと単元の一覧へ
+  const back = page.getByRole('link', { name: '戻る', exact: true });
+  await back.click();
+  await expect(page.locator('h1')).toHaveText('2. 絶対収束と一様収束');
+  await expect(page.locator('.note-links a').first()).toBeInViewport();
+  await back.click();
+  await expect(page.locator('h1')).toHaveText('参考書');
 });
 
 test('参考書は、どの単元も横にはみ出さず、図と数式が出る', async ({ page }) => {

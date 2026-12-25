@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Layout } from '../components/Layout';
 import { Text } from '../components/RichText';
 import { findSet, setsOf } from '../data';
@@ -22,7 +23,22 @@ const Body = ({ blocks }: { blocks: NoteBlock[] }) => blocks.map((b, i) => {
 });
 
 /** 参考書。id がなければ単元の一覧 */
-export default function NotePage({ subject, id }: { subject: Subject; id?: string }) {
+export default function NotePage({ subject, id, target }: { subject: Subject; id?: string; target?: string | null }) {
+  // 図が後から出ると位置がずれるので、図がそろってからもう一度合わせる
+  useEffect(() => {
+    const el = target && document.getElementById(target);
+    if (!el) return;
+    let on = true;
+    const stop = () => { on = false; };
+    const go = () => { if (on) el.scrollIntoView(); };
+    go();
+    const images = [...document.querySelectorAll<HTMLImageElement>('.note img')];
+    Promise.allSettled(images.map((i) => { i.loading = 'eager'; return i.decode(); })).then(go);
+    // 先に自分で動かしたら、もう動かさない
+    const events = ['wheel', 'touchstart', 'keydown'];
+    events.forEach((e) => window.addEventListener(e, stop, { once: true }));
+    return () => { stop(); events.forEach((e) => window.removeEventListener(e, stop)); };
+  }, [target]);
   const notes = notesOf(subject.id);
   const crumbs = [{ label: subject.name, to: href('s', subject.id) }];
   if (!id) return (
@@ -47,7 +63,7 @@ export default function NotePage({ subject, id }: { subject: Subject; id?: strin
         <h1>{note.order}. {note.title}</h1>
         <p className="note-lead">{note.summary}</p>
         <Body blocks={note.blocks} />
-        {links.size > 0 && <><h2>この単元の問題</h2><div className="note-links">{[...links].map(([s, title]) => <a key={s} href={href('s', subject.id, 'set', s)}>{title}</a>)}</div></>}
+        {links.size > 0 && <><h2 id="problems">この単元の問題</h2><div className="note-links">{[...links].map(([s, title]) => <a key={s} href={`${href('s', subject.id, 'set', s)}?note=${encodeURIComponent(note.id)}`}>{title}</a>)}</div></>}
       </article>
       <nav className="note-nav" aria-label="前後の単元">
         {[at - 1, at + 1].map((k) => notes[k] && <a key={k} href={href('s', subject.id, 'notes', notes[k].id)}><span>{k < at ? '前の単元' : '次の単元'}</span>{notes[k].title}</a>)}
