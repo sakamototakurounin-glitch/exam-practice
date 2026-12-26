@@ -415,3 +415,21 @@ for (const size of ['s', 'm', 'l']) test(`文字が ${size} でも、参考書�
   expect(Math.max(...gaps)).toBeLessThan(3);
   await fits(page);
 });
+
+test('問題の右上のハートでいいねでき、保存される', async ({ page }) => {
+  await page.goto('/#/s/classical-mechanics/set/cm1-ex1');
+  const card = page.locator('.problem').first(), like = card.getByRole('button', { name: 'Aにいいね' });
+  await expect(like).toHaveAttribute('aria-pressed', 'false');
+  await like.click();
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.getByRole('checkbox')).not.toBeChecked();
+  const box = (await like.boundingBox())!, frame = (await card.boundingBox())!;
+  expect(frame.x + frame.width - box.x - box.width).toBeLessThan(4);
+  expect(Math.abs(box.y - frame.y)).toBeLessThan(8);
+  await page.reload();
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.like[aria-pressed=true]')).toHaveCount(1);
+  await like.click();
+  await page.reload();
+  await expect(like).toHaveAttribute('aria-pressed', 'false');
+});

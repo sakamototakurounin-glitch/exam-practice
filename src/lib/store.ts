@@ -14,25 +14,30 @@ function load(key: string): Record<string, string> | null {
     return v && typeof v.done === 'object' && v.done ? v.done : null;
   } catch { return null; }
 }
-const save = (value: Record<string, string>) => localStorage.setItem(PROGRESS_KEY, JSON.stringify({ version: 2, done: value } satisfies Saved));
-const read = () => load(PROGRESS_KEY) ?? {};
+const save = (key: string, value: Record<string, string>) => localStorage.setItem(key, JSON.stringify({ version: 2, done: value } satisfies Saved));
 
-const old = load(PROGRESS_KEY) ? null : load(OLD_KEY);
-let done = old ? migrateProgress(old, allSets) : read();
-if (old) try { save(done); } catch { /* 保存できなければ次に開いたときにもう一度移す */ }
-let snapshot: ReadonlySet<string> = new Set(Object.keys(done));
-const listeners = new Set<() => void>();
-const emit = () => { snapshot = new Set(Object.keys(done)); listeners.forEach((l) => l()); };
-
-window.addEventListener('storage', (e) => { if (e.key === PROGRESS_KEY || e.key === null) { done = read(); emit(); } });
-
-export function setDone(key: string, value: boolean) {
-  done = read(); // 別タブでの変更を消さない
-  if (value) done[key] ??= new Date().toISOString(); else delete done[key];
-  try { save(done); }
-  catch { alert('学習記録を保存できませんでした。ブラウザの保存領域を確認してください。'); done = read(); }
-  emit();
+/** 大問ごとの印（学習済み・いいね）を localStorage に保存する */
+function createMarks(key: string, name: string, first?: Record<string, string>) {
+  const read = () => load(key) ?? {};
+  let marks = first ?? read();
+  let snapshot: ReadonlySet<string> = new Set(Object.keys(marks));
+  const listeners = new Set<() => void>();
+  const emit = () => { snapshot = new Set(Object.keys(marks)); listeners.forEach((l) => l()); };
+  window.addEventListener('storage', (e) => { if (e.key === key || e.key === null) { marks = read(); emit(); } });
+  return {
+    set(id: string, value: boolean) {
+      marks = read(); // 別タブでの変更を消さない
+      if (value) marks[id] ??= new Date().toISOString(); else delete marks[id];
+      try { save(key, marks); }
+      catch { alert(`${name}を保存できませんでした。ブラウザの保存領域を確認してください。`); marks = read(); }
+      emit();
+    },
+    use: () => useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l); }; }, () => snapshot),
+  };
 }
 
-export const useDone = () =>
-  useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l); }; }, () => snapshot);
+const old = load(PROGRESS_KEY) ? null : load(OLD_KEY);
+const moved = old ? migrateProgress(old, allSets) : undefined;
+if (moved) try { save(PROGRESS_KEY, moved); } catch { /* 保存できなければ次に開いたときにもう一度移す */ }
+export const { set: setDone, use: useDone } = createMarks(PROGRESS_KEY, '学習記録', moved);
+export const { set: setLiked, use: useLiked } = createMarks('exam-practice-likes-v1', 'いいね');

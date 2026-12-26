@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { Answer, Problem } from '../data/types';
 import { progressKey } from '../lib/problems';
-import { setDone, useDone } from '../lib/store';
+import { setDone, setLiked, useDone, useLiked } from '../lib/store';
 import { Blocks } from './RichText';
 
 const SECTIONS = [['result', '解答'], ['steps', '途中式'], ['note', '解説']] as const;
@@ -55,11 +55,15 @@ function MainProblem({ setId, p }: { setId: string; p: Problem }) {
   const list = entries(p);
   const key = progressKey(setId, p.id);
   const done = useDone().has(key);
+  const liked = useLiked().has(key);
   const heading = <Heading p={p} level="h2" />;
   const inline = !p.topic && !p.info; // 番号だけの見出しは問題文と同じ行に置く
   return (
     <article className="problem" id={`p-${setId}-${p.id}`} data-problem={p.id}>
-      {inline ? <Body p={p} lead={heading} /> : <>{heading}<Body p={p} /></>}
+      <button type="button" className="like" aria-pressed={liked} aria-label={`${p.label}にいいね`} onClick={() => setLiked(key, !liked)}>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" /></svg>
+      </button>
+      {inline ? <Body p={p} lead={<><span className="like-space" />{heading}</>} /> : <>{heading}<Body p={p} /></>}
       <div className="actions">
         {list.some((e) => e.answer)
           ? <button type="button" className="answer-toggle" aria-expanded={open} aria-controls={uid} onClick={() => setOpen(!open)}>{open ? '解答を隠す' : '解答を見る'}</button>

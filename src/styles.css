@@ -124,8 +124,17 @@ progress::-moz-progress-bar { background: var(--accent); }
 .reference summary { padding: 5px 0; color: var(--accent); cursor: pointer; }
 .reference[open] { padding-bottom: 8px; }
 .preface { margin-top: 6px; }
-.problem { margin-top: 10px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 8px; }
+.problem { position: relative; margin-top: 10px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 8px; }
 .problem h2 { font-size: 1.1rem; }
+.problem > h2 { padding-right: 34px; }
+/* 右上のハート。問題文と重ならないよう、1行目だけ場所を空ける */
+.like { position: absolute; z-index: 1; top: -5px; right: 0; display: grid; place-items: center; width: 46px; height: 44px; padding: 0; border: 0; background: none; }
+.like path { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; }
+.like[aria-pressed='true'] path { fill: #e8193c; stroke: #e8193c; }
+.like[aria-pressed='true'] svg { animation: like .25s; }
+.like-space { float: right; width: 34px; height: 1em; }
+@keyframes like { 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .like svg { animation: none !important; } }
 /* 小問は中身の幅だけを使って横に並べる。長いものは1行を占める */
 .parts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; margin-top: 6px; }
 .part { display: flex; align-items: baseline; gap: 8px; max-width: 100%; scroll-margin-top: 8px; }
@@ -137,7 +146,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .stars { color: var(--star); font-size: .95em; font-weight: 400; letter-spacing: -.05em; }
 h2 .stars { margin-left: 8px; }
 h2 .topic, h3 .topic, .info { margin-left: 10px; }
-.info { font-size: .875rem; font-weight: 400; color: var(--muted); }
+.info { display: inline-block; font-size: .875rem; font-weight: 400; color: var(--muted); }
 .check { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: .875rem; white-space: nowrap; cursor: pointer; }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
 .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; }
@@ -243,4 +252,4 @@ figcaption { font-size: .875rem; color: var(--muted); }
   & .formula dd { color: var(--ink); }
 }
 .xmas, .sleigh { display: none; }
-@media print { .site-head, .crumbs, .back, .answer-toggle, .check, .pdf-buttons { display: none; } }
+@media print { .site-head, .crumbs, .back, .answer-toggle, .check, .like, .pdf-buttons { display: none; } }
