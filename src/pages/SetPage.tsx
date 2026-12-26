@@ -7,20 +7,20 @@ import type { ProblemSet, Subject } from '../data/types';
 import { setsOf } from '../data';
 import { fits, lessonOf, lessonPdfs, lessonTitle, progressKey, readNarrow, setSubtitle, subOf } from '../lib/problems';
 import { href } from '../lib/router';
-import { useDone } from '../lib/store';
+import { useDone, useLiked } from '../lib/store';
 import { categoryName } from './ListPage';
 
 /** 1回分の問題。同じ授業回の宿題と小テストは、このページに続けて出す */
 export function SetPage({ subject, set, params }: { subject: Subject; set: ProblemSet; params: URLSearchParams }) {
-  const done = useDone();
+  const done = useDone(), liked = useLiked();
   const target = params.get('p');
   // 参考書から来たときは、「戻る」でその単元の、問題を選んだ所へ戻る
   const note = params.get('note');
-  // 一覧で絞った条件に合う大問だけを出す。開いた時点で決め、学習済みを付けてもその場では消さない
+  // 一覧で絞った条件に合う大問だけを出す。開いた時点で決め、学習済みやいいねを変えてもその場では消さない
   const [{ lesson, title, sections, pdfs }] = useState(() => {
     const f = readNarrow(params), lesson = lessonOf(set, setsOf(subject.id, set.category));
     const shown = lesson.filter((s) => !f.kind || subOf(s) === f.kind);
-    const sections = shown.map((s) => ({ set: s, problems: s.problems.filter((p) => fits(s.id, p, f, done)) })).filter((s) => s.problems.length > 0);
+    const sections = shown.map((s) => ({ set: s, problems: s.problems.filter((p) => fits(s.id, p, f, done, liked)) })).filter((s) => s.problems.length > 0);
     return { lesson, title: lessonTitle(lesson, shown), sections, pdfs: lessonPdfs(shown) };
   });
   const merged = lesson.length > 1;

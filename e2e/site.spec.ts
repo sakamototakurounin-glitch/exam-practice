@@ -433,3 +433,24 @@ test('問題の右上のハートでいいねでき、保存される', async ({
   await page.reload();
   await expect(like).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('いいねした問題だけに絞り込める', async ({ page }) => {
+  await page.goto('/#/s/linear-algebra/set/lm2-ex2');
+  await expect(page.locator('.problem')).toHaveCount(5);
+  await page.locator('.like').nth(1).click();
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
+  const liked = page.getByRole('combobox', { name: 'いいね' });
+  await liked.selectOption('1');
+  await expect(page.locator('.result-count')).toContainText('該当 1 題');
+  await expect(page.locator('.set-card')).toHaveCount(1);
+  await fits(page);
+  await page.locator('.set-card a').click();
+  await expect(page.locator('.problem')).toHaveCount(1);
+  // 外しても、開いている間は消えない。一覧に戻ると条件から外れる
+  await page.locator('.like').click();
+  await expect(page.locator('.problem')).toHaveCount(1);
+  await page.getByRole('link', { name: '戻る', exact: true }).click();
+  await expect(page.locator('.empty')).toHaveText('条件に合う問題はありません。');
+  await page.goto('/#/s/linear-algebra/past');
+  await expect(liked).toBeVisible();
+});

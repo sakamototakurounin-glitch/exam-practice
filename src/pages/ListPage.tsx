@@ -6,21 +6,21 @@ import { setsOf } from '../data';
 import type { Category, ProblemSet, Subject } from '../data/types';
 import { filterSets, givenDates, groupOf, lessonOf, lessonTitle, narrowQuery, progressKey, setKeys, sortSets, subOf, type Filter, type Hit, type Status } from '../lib/problems';
 import { href } from '../lib/router';
-import { useDone } from '../lib/store';
+import { useDone, useLiked } from '../lib/store';
 
 export const categoryName = { past: '過去問', exercise: '授業演習・参考問題' } as const;
-const EMPTY: Filter = { query: '', group: '', sub: '', status: 'all', stars: '' };
+const EMPTY: Filter = { query: '', group: '', sub: '', status: 'all', stars: '', liked: '' };
 // 問題を開いて戻ったときに条件が消えないよう、画面を離れても覚えておく
 const remembered = new Map<string, Filter>();
 
 export function ListPage({ subject, category }: { subject: Subject; category: Category }) {
-  const done = useDone();
+  const done = useDone(), liked = useLiked();
   const key = `${subject.id}/${category}`;
   const [f, setF] = useState<Filter>(() => remembered.get(key) ?? EMPTY);
   const update = (patch: Partial<Filter>) => { const next = { ...f, ...patch }; remembered.set(key, next); setF(next); };
 
   const sets = sortSets(setsOf(subject.id, category));
-  const hits = filterSets(sets, f, done);
+  const hits = filterSets(sets, f, done, liked);
   // 資料ごとに分け、その中で同じ授業回のもの（宿題と小テストなど）を1つにまとめる
   const groups = new Map<string, Map<string, { lesson: ProblemSet[]; hits: Hit[] }>>();
   for (const h of hits) {
@@ -38,8 +38,8 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
   const notes = [category === 'past' && varies((s) => s.course) && ((s: ProblemSet) => s.course), varies(subOf) && subOf].filter((x) => !!x);
   // 大問は、検索しているときだけ並べる
   const searching = f.query.trim() !== '';
-  // 学習状況か重要度で絞っているときは、問題数も問題ページも、条件に合う大問だけにする
-  const narrowed = f.status !== 'all' || f.stars !== '';
+  // 学習状況・重要度・いいねで絞っているときは、問題数も問題ページも、条件に合う大問だけにする
+  const narrowed = f.status !== 'all' || f.stars !== '' || f.liked !== '';
   const narrow = { ...f, kind: category === 'exercise' ? f.sub : '' };
   const filtered = JSON.stringify(f) !== JSON.stringify(EMPTY);
 
@@ -53,6 +53,7 @@ export function ListPage({ subject, category }: { subject: Subject; category: Ca
           {select(category === 'past' ? '試験区分' : '種別', subOf, 'sub')}
           <label>学習状況<select value={f.status} onChange={(e) => update({ status: e.target.value as Status })}><option value="all">すべて</option><option value="todo">未学習あり</option><option value="done">学習済み</option></select></label>
           {category === 'exercise' && <label>重要度<select value={f.stars} onChange={(e) => update({ stars: e.target.value as Filter['stars'] })}><option value="">すべて</option><option value="2">★★</option><option value="1">★☆</option></select></label>}
+          <label>いいね<select value={f.liked} onChange={(e) => update({ liked: e.target.value as Filter['liked'] })}><option value="">すべて</option><option value="1">いいねした問題</option></select></label>
         </form>
         <p className="result-count" role="status">
           {filtered ? '該当' : '全'} {hits.reduce((n, h) => n + h.problems.length, 0)} 題

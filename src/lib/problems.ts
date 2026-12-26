@@ -24,7 +24,7 @@ const problemText = (p: Problem): string =>
 export const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[$\\{}*]/g, '');
 
 export type Status = 'all' | 'todo' | 'done';
-export interface Filter { query: string; group: string; sub: string; status: Status; /** 重要度。'' はすべて */ stars: '' | '1' | '2' }
+export interface Filter { query: string; group: string; sub: string; status: Status; /** 重要度。'' はすべて */ stars: '' | '1' | '2'; /** '1' はいいねした大問だけ */ liked: '' | '1' }
 
 /** 絞り込みの1段目・2段目：過去問は年度・試験区分、演習は資料・種別 */
 export const groupOf = (s: ProblemSet) => (s.category === 'past' ? (s.year ? `${s.year}年度` : '年度不明') : s.course ?? 'その他');
@@ -60,25 +60,25 @@ export function lessonPdfs(lesson: ProblemSet[]): SourcePdf[] {
   return pdfs;
 }
 
-/** 大問が、学習状況と重要度の条件に合うか */
-export const fits = (setId: string, p: Problem, f: Pick<Filter, 'status' | 'stars'>, done: ReadonlySet<string>) =>
-  (!f.stars || String(p.stars) === f.stars) && (f.status === 'all' || done.has(progressKey(setId, p.id)) === (f.status === 'done'));
+/** 大問が、学習状況・重要度・いいねの条件に合うか */
+export const fits = (setId: string, p: Problem, f: Pick<Filter, 'status' | 'stars' | 'liked'>, done: ReadonlySet<string>, liked: ReadonlySet<string>) =>
+  (!f.liked || liked.has(progressKey(setId, p.id))) && (!f.stars || String(p.stars) === f.stars) && (f.status === 'all' || done.has(progressKey(setId, p.id)) === (f.status === 'done'));
 
 /** 条件を問題ページへ引き継ぐ URL の後ろの部分と、その読み取り。種別は演習だけ */
-export type Narrow = Pick<Filter, 'status' | 'stars'> & { kind: string };
-export function narrowQuery({ status, stars, kind }: Narrow, target?: string): string {
-  const q = new URLSearchParams({ ...(target && { p: target }), ...(kind && { kind }), ...(stars && { stars }), ...(status !== 'all' && { status }) }).toString();
+export type Narrow = Pick<Filter, 'status' | 'stars' | 'liked'> & { kind: string };
+export function narrowQuery({ status, stars, liked, kind }: Narrow, target?: string): string {
+  const q = new URLSearchParams({ ...(target && { p: target }), ...(kind && { kind }), ...(stars && { stars }), ...(status !== 'all' && { status }), ...(liked && { liked }) }).toString();
   return q && `?${q}`;
 }
 export function readNarrow(params: URLSearchParams): Narrow {
   const stars = params.get('stars'), status = params.get('status');
-  return { kind: params.get('kind') ?? '', stars: stars === '1' || stars === '2' ? stars : '', status: status === 'todo' || status === 'done' ? status : 'all' };
+  return { kind: params.get('kind') ?? '', stars: stars === '1' || stars === '2' ? stars : '', status: status === 'todo' || status === 'done' ? status : 'all', liked: params.get('liked') === '1' ? '1' : '' };
 }
 
 export interface Hit { set: ProblemSet; problems: Problem[] }
 
 /** 検索はセット名か大問の本文に全語が含まれるものを残す。解答の文章は対象にしない。 */
-export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<string>): Hit[] {
+export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<string>, liked: ReadonlySet<string>): Hit[] {
   const words = normalize(f.query).split(/\s+/).filter(Boolean);
   return sortSets(sets)
     .filter((s) => (!f.group || groupOf(s) === f.group) && (!f.sub || subOf(s) === f.sub))
@@ -86,7 +86,7 @@ export function filterSets(sets: ProblemSet[], f: Filter, done: ReadonlySet<stri
       const head = `${set.title} ${lessonTitle(lessonOf(set, sets), [set])} ${set.course ?? ''} ${groupOf(set)} ${subOf(set)}`;
       const problems = set.problems.filter((p) => {
         const text = normalize(`${head} ${problemText(p)}`);
-        return words.every((w) => text.includes(w)) && fits(set.id, p, f, done);
+        return words.every((w) => text.includes(w)) && fits(set.id, p, f, done, liked);
       });
       return { set, problems };
     })

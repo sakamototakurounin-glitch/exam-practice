@@ -42,7 +42,8 @@ const past = (id: string, year: number, exam: string, body: string): ProblemSet 
   problems: [{ id: 'q1', label: '大問1', body: [body], parts: [{ id: 'q1-1', label: '(1)', body: ['小問'] }, { id: 'q1-2', label: '(2)', body: ['小問'], answer: { source: 'pdf', result: ['答えの語'] } }] }, { id: 'q2', label: '大問2', body: ['級数'] }],
 });
 const sets = [past('a', 2022, '前期末', '重積分 ＡＢＣ'), past('b', 2024, '中間', '偏微分')];
-const all: Filter = { query: '', group: '', sub: '', status: 'all', stars: '' };
+const all: Filter = { query: '', group: '', sub: '', status: 'all', stars: '', liked: '' };
+const none: ReadonlySet<string> = new Set();
 
 describe('整理と絞り込み', () => {
   it('過去問は新しい年度から並べる', () => expect(sortSets(sets).map((s) => s.id)).toEqual(['b', 'a']));
@@ -55,18 +56,18 @@ describe('整理と絞り込み', () => {
     expect([lessonTitle([home, quiz]), lessonTitle([home, quiz], [quiz]), lessonTitle([list[2]])]).toEqual(['第1回 宿題・小テスト', '第1回 小テスト', 'next']);
     expect(lessonPdfs([home, quiz])).toEqual([{ label: '問題', file: 'a.pdf', page: 3, parts: [{ page: 3 }, { page: 8 }] }]);
     expect(home.sources![0].parts).toHaveLength(1);
-    expect(filterSets(list, { ...all, query: '第1回' }, new Set()).map((h) => h.set.id)).toEqual(['home', 'quiz']);
-    expect(filterSets(list, { ...all, query: '第1回 小テスト' }, new Set()).map((h) => h.set.id)).toEqual(['quiz']);
+    expect(filterSets(list, { ...all, query: '第1回' }, none, none).map((h) => h.set.id)).toEqual(['home', 'quiz']);
+    expect(filterSets(list, { ...all, query: '第1回 小テスト' }, none, none).map((h) => h.set.id)).toEqual(['quiz']);
   });
   it('学習チェックの単位は大問', () => expect(setKeys(sets[0])).toEqual(['a/q1', 'a/q2']));
   it('全角・半角の違いを無視して大問を探す', () => {
-    const hits = filterSets(sets, { ...all, query: 'abc 重積分' }, new Set());
+    const hits = filterSets(sets, { ...all, query: 'abc 重積分' }, none, none);
     expect(hits.map((h) => [h.set.id, h.problems.map((p) => p.id)])).toEqual([['a', ['q1']]]);
   });
-  it('解答の文章は検索に掛からない', () => expect(filterSets(sets, { ...all, query: '答えの語' }, new Set())).toEqual([]));
+  it('解答の文章は検索に掛からない', () => expect(filterSets(sets, { ...all, query: '答えの語' }, none, none)).toEqual([]));
   it('年度・試験区分で絞る', () => {
-    expect(filterSets(sets, { ...all, group: '2022年度' }, new Set()).map((h) => h.set.id)).toEqual(['a']);
-    expect(filterSets(sets, { ...all, sub: '中間' }, new Set()).map((h) => h.set.id)).toEqual(['b']);
+    expect(filterSets(sets, { ...all, group: '2022年度' }, none, none).map((h) => h.set.id)).toEqual(['a']);
+    expect(filterSets(sets, { ...all, sub: '中間' }, none, none).map((h) => h.set.id)).toEqual(['b']);
   });
   it('小問ごとだった記録は、小問がすべて済んだ大問だけを学習済みとして引き継ぐ', () => {
     expect(migrateProgress({ 'a/q1-1': '2026-01-02', 'a/q1-2': '2026-01-01', 'b/q1-1': '2026-01-01', 'b/q2': '2026-01-03', 'なくなった/q1': '2026-01-01' }, sets))
@@ -74,17 +75,22 @@ describe('整理と絞り込み', () => {
   });
   it('重要度で絞る', () => {
     const set = { ...sets[0], problems: sets[0].problems.map((p, i) => ({ ...p, stars: (i + 1) as 1 | 2 })) };
-    const f = (stars: Filter['stars']) => filterSets([set], { ...all, stars }, new Set()).flatMap((h) => h.problems.map((p) => p.id));
+    const f = (stars: Filter['stars']) => filterSets([set], { ...all, stars }, none, none).flatMap((h) => h.problems.map((p) => p.id));
     expect([f(''), f('1'), f('2')]).toEqual([['q1', 'q2'], ['q1'], ['q2']]);
+  });
+  it('いいねした大問だけに絞る', () => {
+    const f = (liked: Filter['liked']) => filterSets(sets, { ...all, liked }, none, new Set(['a/q2'])).flatMap((h) => h.problems.map((p) => `${h.set.id}/${p.id}`));
+    expect(f('')).toContain('a/q1');
+    expect(f('1')).toEqual(['a/q2']);
   });
   it('絞った条件を URL で問題ページへ引き継ぐ', () => {
     expect(narrowQuery({ ...all, kind: '' })).toBe('');
-    expect(narrowQuery({ kind: '宿題', stars: '2', status: 'todo' }, 'q1')).toBe(`?p=q1&kind=${encodeURIComponent('宿題')}&stars=2&status=todo`);
-    expect(readNarrow(new URLSearchParams('kind=宿題&stars=2&status=todo'))).toEqual({ kind: '宿題', stars: '2', status: 'todo' });
-    expect(readNarrow(new URLSearchParams('stars=9&status=x'))).toEqual({ kind: '', stars: '', status: 'all' });
+    expect(narrowQuery({ kind: '宿題', stars: '2', status: 'todo', liked: '1' }, 'q1')).toBe(`?p=q1&kind=${encodeURIComponent('宿題')}&stars=2&status=todo&liked=1`);
+    expect(readNarrow(new URLSearchParams('kind=宿題&stars=2&status=todo&liked=1'))).toEqual({ kind: '宿題', stars: '2', status: 'todo', liked: '1' });
+    expect(readNarrow(new URLSearchParams('stars=9&status=x&liked=2'))).toEqual({ kind: '', stars: '', status: 'all', liked: '' });
   });
   it('学習状況で絞る', () => {
-    const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys)).flatMap((h) => h.problems.map((p) => p.id));
+    const f = (keys: string[], status: Filter['status']) => filterSets([sets[0]], { ...all, status }, new Set(keys), none).flatMap((h) => h.problems.map((p) => p.id));
     expect(f(['a/q1'], 'done')).toEqual(['q1']);
     expect(f(['a/q1'], 'todo')).toEqual(['q2']);
   });
